@@ -7,7 +7,7 @@
     "**/*.css"
   ],
   "exports": {
-    "./components/*": "./src/components/*.tsx",
+    "./components/*": "./src/components/ui/*.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./eira.css": "./src/styles/eira.css",
     "./theme/*": "./src/theme/*.ts"

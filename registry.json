@@ -123,9 +123,54 @@
       "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
       "files": [
         {
-          "path": "packages/ui/src/components/button.tsx",
+          "path": "packages/ui/src/components/ui/button.tsx",
           "type": "registry:ui",
           "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, description and animated error message wired to one form control.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text input with sizes, icon slots and a shake when it turns invalid. Joins a Field automatically.",
+      "dependencies": ["class-variance-authority", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/field"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Navigation sidebar that collapses to an icon rail or off-canvas, with groups, badges, sub-menus and a sliding active highlight.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/button"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.tsx"
         }
       ]
     }

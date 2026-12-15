@@ -22,7 +22,7 @@ packages/ui/          Component source (what the registry ships)
   src/lib/motion.ts     Motion tokens: durations, easings, springs, presets
   src/lib/utils.ts      cn() class merging
   src/theme/            Theme generator, presets and WCAG contrast helpers
-  src/components/       Components + tests
+  src/components/ui/    Components + tests (same layout as a shadcn app)
 apps/docs/            Docs and showcase site (Next.js)
   app/themes/           Theme playground
 registry.json         shadcn registry definition → apps/docs/public/r/*.json
@@ -81,8 +81,10 @@ Eira installs into any Tailwind v4 app that uses the shadcn CLI (`pnpm dlx shadc
 3. Add components:
 
    ```bash
-   pnpm dlx shadcn add @eira/button
+   pnpm dlx shadcn add @eira/button @eira/input
    ```
+
+   Available: `button`, `field`, `input` (installs `field` too), `sidebar`, `motion`, `theme`.
 
 Step 2 is optional. Every component depends on `@eira/theme`, so installing one adds the
 tokens it needs (surface colours, motion) but **keeps the app's existing palette**. Without

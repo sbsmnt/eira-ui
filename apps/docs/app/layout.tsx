@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased motion-safe:scroll-smooth`}
     >
       <body>
         <Script id="eira-theme" strategy="beforeInteractive">

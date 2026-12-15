@@ -1,6 +1,8 @@
 "use client";
 
 import { Button } from "@eira/ui/components/button";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@eira/ui/components/field";
+import { Input } from "@eira/ui/components/input";
 import { spring } from "@eira/ui/lib/motion";
 import { cn } from "@eira/ui/lib/utils";
 import { type TokenSet, toStyleVariables } from "@eira/ui/theme/generate";
@@ -140,7 +142,6 @@ function PricingCard() {
 }
 
 function FormPanel() {
-  const emailId = useId();
   const planId = useId();
   const termsId = useId();
   const [email, setEmail] = useState("hello@eira");
@@ -155,27 +156,17 @@ function FormPanel() {
   return (
     <Panel title="Form">
       <div className="grid gap-3">
-        <div className="grid gap-1.5">
-          <label htmlFor={emailId} className="text-sm font-medium">
-            Email
-          </label>
-          <div className="relative">
-            <Mail className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
-            <input
-              id={emailId}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              aria-invalid={invalid}
-              className={cn(
-                field,
-                "pl-9 aria-invalid:border-destructive aria-invalid:ring-destructive/20",
-              )}
-            />
-          </div>
-          <p className={cn("text-xs", invalid ? "text-destructive" : "text-muted-foreground")}>
-            {invalid ? "Enter a valid email address." : "We'll never share it."}
-          </p>
-        </div>
+        <Field invalid={invalid}>
+          <FieldLabel>Email</FieldLabel>
+          <Input
+            size="sm"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            startIcon={<Mail />}
+          />
+          <FieldDescription>We'll never share it.</FieldDescription>
+          <FieldError>Enter a valid email address.</FieldError>
+        </Field>
         <div className="grid gap-1.5">
           <label htmlFor={planId} className="text-sm font-medium">
             Plan
@@ -192,7 +183,7 @@ function FormPanel() {
         </label>
       </div>
       <p className="mt-3 text-xs text-muted-foreground italic">
-        Native inputs styled with Eira tokens; Input, Select and Checkbox components are next.
+        Email uses Eira's Field and Input. Select and checkbox are native for now.
       </p>
     </Panel>
   );

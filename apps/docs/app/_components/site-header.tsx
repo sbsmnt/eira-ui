@@ -21,7 +21,7 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
           wide ? "max-w-7xl" : "max-w-4xl",
         )}
       >
-        <div className="flex items-center gap-6">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-6">
           <Link href="/" className="font-semibold tracking-tight">
             eira
           </Link>
@@ -31,7 +31,7 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className="rounded-md px-3 py-1.5 text-muted-foreground transition-colors duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground aria-[current=page]:text-foreground aria-[current=page]:font-medium"
+                className="rounded-md px-2.5 py-1.5 whitespace-nowrap text-muted-foreground transition-colors sm:px-3 duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground aria-[current=page]:text-foreground aria-[current=page]:font-medium"
               >
                 {link.label}
               </Link>
@@ -43,7 +43,7 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
             href="https://github.com/sbsmnt/eira-ui"
             target="_blank"
             rel="noreferrer"
-            className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground"
+            className="hidden rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground sm:block"
           >
             GitHub
           </a>

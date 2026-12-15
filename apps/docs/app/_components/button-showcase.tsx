@@ -5,26 +5,9 @@ import { spring } from "@eira/ui/lib/motion";
 import { ArrowRight, Check, Download, Plus, Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { Demo } from "~/app/_components/demo";
 
 const variants = ["primary", "secondary", "outline", "ghost", "destructive", "link"] as const;
-
-function Demo({
-  title,
-  description,
-  children,
-}: {
-  title: string;
-  description: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="rounded-xl border bg-surface p-6 shadow-xs">
-      <h3 className="font-semibold">{title}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-      <div className="mt-6 flex flex-wrap items-center gap-3">{children}</div>
-    </section>
-  );
-}
 
 function SaveDemo() {
   const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
@@ -63,8 +46,9 @@ function SaveDemo() {
 
 export function ButtonShowcase() {
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
       <Demo
+        wide
         title="Variants"
         description="Six variants for every level of emphasis. Press and hold to feel the spring."
       >
