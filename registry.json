@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "eira",
+  "homepage": "https://github.com/sbsmnt/eira-ui",
+  "items": [
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Motion tokens",
+      "description": "Eira's durations, easings and spring presets for Motion.",
+      "dependencies": ["motion"],
+      "files": [{ "path": "packages/ui/src/lib/motion.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button with spring press feedback, a width-stable loading state and asChild support.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "motion"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "packages/ui/src/components/button.tsx", "type": "registry:ui" },
+        { "path": "packages/ui/src/lib/motion.ts", "type": "registry:lib" }
+      ]
+    }
+  ]
+}

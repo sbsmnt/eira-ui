@@ -1,0 +1,24 @@
+{
+  "name": "eira",
+  "private": true,
+  "description": "Eira — a motion-first React design system distributed as a shadcn-compatible registry.",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=docs",
+    "build": "pnpm registry:build && turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "format": "biome format --write",
+    "registry:build": "shadcn build -o apps/docs/public/r"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "shadcn": "^4.24.1",
+    "turbo": "^2.11.14"
+  }
+}
