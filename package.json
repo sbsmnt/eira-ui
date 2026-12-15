@@ -9,15 +9,17 @@
   "scripts": {
     "dev": "turbo run dev --filter=docs",
     "build": "pnpm registry:build && turbo run build",
-    "test": "turbo run test",
+    "test": "pnpm registry:check && turbo run test",
     "typecheck": "turbo run typecheck",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "format": "biome format --write",
-    "registry:build": "shadcn build -o apps/docs/public/r"
+    "registry:build": "node scripts/build-theme.mjs && biome format --write registry.json && shadcn build -o apps/docs/public/r",
+    "registry:check": "node scripts/build-theme.mjs --check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
+    "postcss": "^8.5.35",
     "shadcn": "^4.24.1",
     "turbo": "^2.11.14"
   }

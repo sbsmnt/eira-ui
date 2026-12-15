@@ -18,12 +18,15 @@ Vitest + Testing Library · Biome · pnpm + Turborepo
 
 ```
 packages/ui/          Component source (what the registry ships)
-  src/styles/eira.css   Colour, radius and motion tokens (Tailwind v4 @theme)
+  src/styles/eira.css   Colour, radius and motion tokens; source of the @eira/theme item
   src/lib/motion.ts     Motion tokens: durations, easings, springs, presets
   src/lib/utils.ts      cn() class merging
+  src/theme/            Theme generator, presets and WCAG contrast helpers
   src/components/       Components + tests
 apps/docs/            Docs and showcase site (Next.js)
+  app/themes/           Theme playground
 registry.json         shadcn registry definition → apps/docs/public/r/*.json
+scripts/build-theme.mjs  Generates the `theme` item in registry.json from eira.css
 ```
 
 Component source imports `@/lib/...`, the same aliases a shadcn app uses, so files ship
@@ -34,25 +37,62 @@ through the registry unchanged. The docs app maps `@/*` to `packages/ui/src/*`.
 ```bash
 pnpm install
 pnpm dev              # docs site on http://localhost:3000
-pnpm test             # Vitest
+pnpm test             # registry check + Vitest
 pnpm typecheck
 pnpm lint             # Biome
-pnpm registry:build   # writes apps/docs/public/r/*.json
+pnpm registry:build   # regenerates the theme item, writes apps/docs/public/r/*.json
+pnpm registry:check   # fails if registry.json is out of date with eira.css
 pnpm build            # registry + docs production build
 ```
 
-## Installing a component in another app
+## Theme playground
 
-With the docs site deployed:
+`pnpm dev`, then open `/themes`. Tune brand hue, colourfulness, primary lightness, neutral
+tint, corner radius, motion speed and spring feel, and see them on real components in light
+and dark mode side by side. It also shows WCAG contrast for every text/background pair,
+marks colours outside sRGB, and can simulate reduced motion. Settings live in the URL, so
+options can be bookmarked and compared.
 
-```bash
-pnpm dlx shadcn add https://<docs-url>/r/button.json
-```
+To ship a theme, export the CSS and paste it over the `:root` and `.dark` blocks in
+`eira.css`, set `defaultThemeConfig` in `src/theme/generate.ts` to the exported config (a
+test checks the two match), then run `pnpm registry:build`.
+
+## Installing in another app
+
+Eira installs into any Tailwind v4 app that uses the shadcn CLI (`pnpm dlx shadcn init`).
+
+1. Register the `@eira` namespace in `components.json`:
+
+   ```json
+   {
+     "registries": {
+       "@eira": "https://<docs-url>/r/{name}.json"
+     }
+   }
+   ```
+
+2. Apply the Eira theme (colour palette, radius and motion tokens). This overwrites the
+   app's existing colour variables:
+
+   ```bash
+   pnpm dlx shadcn add @eira/theme
+   ```
+
+3. Add components:
+
+   ```bash
+   pnpm dlx shadcn add @eira/button
+   ```
+
+Step 2 is optional. Every component depends on `@eira/theme`, so installing one adds the
+tokens it needs (surface colours, motion) but **keeps the app's existing palette**. Without
+step 2, Eira components take on the app's own colours.
 
 ## Motion principles
 
-- **Tokens, not magic numbers.** CSS uses `--duration-*` and `ease-spring`/`ease-bounce`
-  (spring curves approximated with CSS `linear()`); JS uses the matching `spring.*` presets.
+- **Tokens, not magic numbers.** CSS uses `--duration-*` and `--ease-*` variables
+  (`duration-(--duration-fast) ease-(--ease-spring)`; spring curves are approximated with
+  CSS `linear()`). JS uses the matching `duration`, `ease` and `spring` presets.
 - **CSS first.** Hover, press and colour changes are CSS transitions; Motion handles
   enter/exit, layout and gestures.
 - **Reduced motion is the default contract.** Durations collapse to 0 under

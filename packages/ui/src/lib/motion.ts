@@ -3,7 +3,7 @@ import type { Transition } from "motion/react";
 /**
  * Eira motion tokens for Motion (motion/react).
  *
- * They mirror the CSS tokens in styles/eira.css (`--duration-*`, `ease-spring`),
+ * They mirror the CSS tokens in styles/eira.css (`--duration-*`, `--ease-*`),
  * so CSS-only and JS-driven animations feel like one system.
  * Wrap your app in `<MotionConfig reducedMotion="user">` so these honour
  * the user's reduced-motion preference.
@@ -17,9 +17,10 @@ export const duration = {
   slow: 0.36,
 } as const;
 
+/** Cubic-bézier easings, matching `--ease-smooth` and `--ease-emphasized`. */
 export const ease = {
-  out: [0.22, 1, 0.36, 1],
-  inOut: [0.65, 0, 0.35, 1],
+  smooth: [0.22, 1, 0.36, 1],
+  emphasized: [0.65, 0, 0.35, 1],
 } as const;
 
 export const spring = {
@@ -37,7 +38,7 @@ export const presets = {
     initial: { opacity: 0 },
     animate: { opacity: 1 },
     exit: { opacity: 0 },
-    transition: { duration: duration.fast, ease: ease.out },
+    transition: { duration: duration.fast, ease: ease.smooth },
   },
   pop: {
     initial: { opacity: 0, scale: 0.6 },

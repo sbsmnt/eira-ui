@@ -13,7 +13,7 @@ const buttonVariants = cva(
     "whitespace-nowrap rounded-md font-medium",
     // Colours ease out quickly; transform uses the spring easing so a release
     // springs back with a slight overshoot.
-    "[transition:transform_var(--duration-slow)_var(--ease-spring),background-color_var(--duration-fast)_var(--ease-out),color_var(--duration-fast)_var(--ease-out),box-shadow_var(--duration-base)_var(--ease-out),opacity_var(--duration-fast)_var(--ease-out)]",
+    "[transition:transform_var(--duration-slow)_var(--ease-spring),background-color_var(--duration-fast)_var(--ease-smooth),color_var(--duration-fast)_var(--ease-smooth),box-shadow_var(--duration-base)_var(--ease-smooth),opacity_var(--duration-fast)_var(--ease-smooth)]",
     // Press feedback: a quick squash while held.
     "active:scale-[0.96] active:[transition-duration:var(--duration-instant)]",
     "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",

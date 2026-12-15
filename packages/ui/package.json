@@ -9,7 +9,8 @@
   "exports": {
     "./components/*": "./src/components/*.tsx",
     "./lib/*": "./src/lib/*.ts",
-    "./eira.css": "./src/styles/eira.css"
+    "./eira.css": "./src/styles/eira.css",
+    "./theme/*": "./src/theme/*.ts"
   },
   "scripts": {
     "test": "vitest run",

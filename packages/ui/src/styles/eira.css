@@ -7,8 +7,10 @@
  *
  * Three layers:
  *   1. Semantic colour variables (:root / .dark) — what themes override.
- *   2. Motion tokens — durations and easings, collapsed under reduced motion.
- *   3. @theme inline — maps both into Tailwind utilities (bg-primary, ease-spring, …).
+ *   2. Motion tokens (:root) — durations and easings; durations collapse under reduced motion.
+ *   3. @theme inline — maps colours and radii into Tailwind utilities (bg-primary, rounded-lg, …).
+ *
+ * This file is also the source of the `@eira/theme` registry item (scripts/build-theme.mjs).
  */
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -16,14 +18,14 @@
 :root {
   --radius: 0.625rem;
 
-  --background: oklch(0.99 0.002 250);
-  --foreground: oklch(0.2 0.02 260);
+  --background: oklch(0.99 0.002 262);
+  --foreground: oklch(0.2 0.02 262);
   --surface: oklch(1 0 0);
-  --surface-foreground: oklch(0.2 0.02 260);
-  --muted: oklch(0.96 0.006 250);
-  --muted-foreground: oklch(0.5 0.02 260);
-  --border: oklch(0.91 0.008 250);
-  --input: oklch(0.88 0.01 250);
+  --surface-foreground: oklch(0.2 0.02 262);
+  --muted: oklch(0.96 0.006 262);
+  --muted-foreground: oklch(0.5 0.02 262);
+  --border: oklch(0.91 0.008 262);
+  --input: oklch(0.88 0.01 262);
   --ring: oklch(0.58 0.2 262);
 
   /* Azulejo blue — Eira's signature hue. */
@@ -36,20 +38,61 @@
   --destructive: oklch(0.58 0.22 25);
   --destructive-foreground: oklch(0.99 0.01 25);
 
-  /* Motion */
+  /* Motion. Plain variables (not Tailwind theme values) so they never shadow Tailwind's
+   * own ease-* defaults. Use them as `duration-(--duration-fast) ease-(--ease-spring)`.
+   * `spring` and `bounce` approximate physical springs with CSS linear(), so CSS-only
+   * interactions share the feel of the Motion springs in lib/motion.ts. */
   --duration-instant: 80ms;
   --duration-fast: 140ms;
   --duration-base: 220ms;
   --duration-slow: 360ms;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-emphasized: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: linear(
+    0,
+    0.06 2.4%,
+    0.231 5.2%,
+    0.495 8.6%,
+    0.761 12.6%,
+    0.927 16.6%,
+    1.022 21%,
+    1.054 24.6%,
+    1.059 28.2%,
+    1.044 33%,
+    1.012 41.6%,
+    0.998 50.8%,
+    0.996 60%,
+    1
+  );
+  --ease-bounce: linear(
+    0,
+    0.035 2.1%,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.077 20.4%,
+    1.149 24.3%,
+    1.163 27%,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1
+  );
 }
 
 .dark {
   --background: oklch(0.16 0.015 262);
-  --foreground: oklch(0.96 0.006 250);
+  --foreground: oklch(0.96 0.006 262);
   --surface: oklch(0.2 0.018 262);
-  --surface-foreground: oklch(0.96 0.006 250);
+  --surface-foreground: oklch(0.96 0.006 262);
   --muted: oklch(0.25 0.018 262);
-  --muted-foreground: oklch(0.7 0.02 260);
+  --muted-foreground: oklch(0.7 0.02 262);
   --border: oklch(0.3 0.02 262);
   --input: oklch(0.34 0.02 262);
   --ring: oklch(0.68 0.17 262);
@@ -96,52 +139,6 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-}
-
-/* Static so the variables are always emitted: components reference them
- * directly in multi-property transitions. */
-@theme static {
-  /* Easings. `spring` and `bounce` are CSS linear() approximations of physical
-   * springs, so CSS-only interactions share the feel of the Motion springs in
-   * lib/motion.ts. */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: linear(
-    0,
-    0.06 2.4%,
-    0.231 5.2%,
-    0.495 8.6%,
-    0.761 12.6%,
-    0.927 16.6%,
-    1.022 21%,
-    1.054 24.6%,
-    1.059 28.2%,
-    1.044 33%,
-    1.012 41.6%,
-    0.998 50.8%,
-    0.996 60%,
-    1
-  );
-  --ease-bounce: linear(
-    0,
-    0.035 2.1%,
-    0.281 6.7%,
-    0.723 12.9%,
-    0.938 16.7%,
-    1.077 20.4%,
-    1.149 24.3%,
-    1.163 27%,
-    1.154 29.9%,
-    1.129 32.8%,
-    1.051 39.6%,
-    1.017 43.1%,
-    0.977 51%,
-    0.974 53.8%,
-    0.975 57.1%,
-    0.997 69.8%,
-    1.003 76.9%,
-    1
-  );
 }
 
 @layer base {

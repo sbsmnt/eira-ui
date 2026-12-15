@@ -11,6 +11,9 @@ importers:
       '@biomejs/biome':
         specifier: 2.5.15
         version: 2.5.15
+      postcss:
+        specifier: ^8.5.35
+        version: 8.5.35
       shadcn:
         specifier: ^4.24.1
         version: 4.24.1
