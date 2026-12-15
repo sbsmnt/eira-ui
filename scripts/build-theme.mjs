@@ -38,7 +38,7 @@ function toCssObject(node) {
   const out = {};
   node.each((child) => {
     if (child.type === "decl") out[child.prop] = clean(child.value);
-    else if (child.type === "rule") out[child.selector] = toCssObject(child);
+    else if (child.type === "rule") out[clean(child.selector)] = toCssObject(child);
     else if (child.type === "atrule") out[`@${child.name} ${child.params}`] = toCssObject(child);
   });
   return out;
@@ -61,7 +61,7 @@ export function buildThemeItem(source) {
     } else if (node.type === "atrule") {
       css[`@${node.name} ${node.params}`.trim()] = toCssObject(node);
     } else if (node.type === "rule") {
-      css[node.selector] = toCssObject(node);
+      css[clean(node.selector)] = toCssObject(node);
     }
   });
 
