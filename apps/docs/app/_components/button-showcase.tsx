@@ -2,7 +2,19 @@
 
 import { Button } from "@eira/ui/components/button";
 import { spring } from "@eira/ui/lib/motion";
-import { ArrowRight, Check, Download, Plus, Trash2 } from "lucide-react";
+import {
+  ArrowRight,
+  Bell,
+  Check,
+  Download,
+  ExternalLink,
+  Heart,
+  Plus,
+  RefreshCw,
+  Settings,
+  Sparkles,
+  Trash2,
+} from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Demo } from "~/app/_components/demo";
@@ -81,6 +93,40 @@ export function ButtonShowcase() {
       </Demo>
 
       <Demo
+        wide
+        title="Icon motion"
+        description='Hover or tab to a button. Lucide icons pick a motion from their name: arrows nudge, gears turn, bells and bins wiggle, everything else pops. Change it with data-icon-motion, or turn it off with data-icon-motion="none".'
+      >
+        <Button variant="outline">
+          Continue <ArrowRight />
+        </Button>
+        <Button variant="outline">
+          <Download /> Download
+        </Button>
+        <Button variant="outline">
+          Docs <ExternalLink />
+        </Button>
+        <Button variant="outline">
+          <Settings /> Settings
+        </Button>
+        <Button variant="outline">
+          <RefreshCw /> Refresh
+        </Button>
+        <Button variant="outline">
+          <Bell /> Notify me
+        </Button>
+        <Button variant="outline">
+          <Trash2 /> Delete
+        </Button>
+        <Button variant="outline">
+          <Heart /> Like
+        </Button>
+        <Button variant="outline" data-icon-motion="none">
+          <Sparkles /> No motion
+        </Button>
+      </Demo>
+
+      <Demo
         title="Loading"
         description="The spinner pops in over the label, so the button keeps its width. Clicks are ignored while it's busy."
       >
@@ -96,7 +142,7 @@ export function ButtonShowcase() {
       >
         <Button asChild variant="outline">
           <a href="https://github.com/sbsmnt/eira-ui" target="_blank" rel="noreferrer">
-            View on GitHub <ArrowRight />
+            View on GitHub <ExternalLink />
           </a>
         </Button>
       </Demo>

@@ -84,7 +84,9 @@ Eira installs into any Tailwind v4 app that uses the shadcn CLI (`pnpm dlx shadc
    pnpm dlx shadcn add @eira/button @eira/input
    ```
 
-   Available: `button`, `field`, `input` (installs `field` too), `sidebar`, `motion`, `theme`.
+   Available: `button`, `field`, `input` (installs `field` too), `sidebar`, `motion`, `theme`,
+   and animated icons as `icon-<name>` (for example `icon-bell`, `icon-trash-2`; each
+   installs the `animated-icon` core into `components/ui/` and itself into `components/ui/icons/`).
 
 Step 2 is optional. Every component depends on `@eira/theme`, so installing one adds the
 tokens it needs (surface colours, motion) but **keeps the app's existing palette**. Without
@@ -99,3 +101,13 @@ step 2, Eira components take on the app's own colours.
   enter/exit, layout and gestures.
 - **Reduced motion is the default contract.** Durations collapse to 0 under
   `prefers-reduced-motion`, and apps wrap in `<MotionConfig reducedMotion="user">`.
+- **Icons answer the hover.** Lucide icons inside a button, link or menu item move when it is
+  hovered or keyboard-focused, with a motion picked from the icon's name: arrows nudge,
+  gears turn, bells and bins wiggle, anything else pops. Set
+  `data-icon-motion="pop|nudge-right|nudge-left|nudge-up|nudge-down|nudge-up-right|turn|turn-back|wiggle|none"`
+  on the icon or an element around it to change it. Other SVGs move only with that attribute.
+  It's plain CSS in `eira.css`, so it ships with `@eira/theme`.
+- **Animated icons go further.** `@eira/icon-*` are Lucide icons rebuilt with Motion so
+  their parts move (a bell that swings, a lid that lifts, strokes that draw). Import them in
+  place of `lucide-react`'s and the JSX stays the same; pick an `animation`, `loop` it, or play
+  it on `tap`, in `view` or from app state with `animate`. The shapes are Lucide's (ISC).

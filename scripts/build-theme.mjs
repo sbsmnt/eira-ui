@@ -33,13 +33,28 @@ function declarations(node, { stripDashes }) {
   return out;
 }
 
+/** Adds a block under key, merging it into an earlier block with the same selector or at-rule. */
+function addBlock(target, key, block) {
+  const existing = target[key];
+  if (existing && typeof existing === "object") {
+    for (const [childKey, value] of Object.entries(block)) {
+      if (typeof value === "object") addBlock(existing, childKey, value);
+      else existing[childKey] = value;
+    }
+  } else {
+    target[key] = block;
+  }
+}
+
+const atRuleKey = (node) => clean(`@${node.name} ${node.params}`.trim());
+
 /** Turns a rule or at-rule body into the nested-object shape of the `css` field. */
 function toCssObject(node) {
   const out = {};
   node.each((child) => {
     if (child.type === "decl") out[child.prop] = clean(child.value);
-    else if (child.type === "rule") out[clean(child.selector)] = toCssObject(child);
-    else if (child.type === "atrule") out[`@${child.name} ${child.params}`] = toCssObject(child);
+    else if (child.type === "rule") addBlock(out, clean(child.selector), toCssObject(child));
+    else if (child.type === "atrule") addBlock(out, atRuleKey(child), toCssObject(child));
   });
   return out;
 }
@@ -59,9 +74,9 @@ export function buildThemeItem(source) {
     } else if (node.type === "atrule" && node.name === "custom-variant") {
       // Provided by the consumer's shadcn setup.
     } else if (node.type === "atrule") {
-      css[`@${node.name} ${node.params}`.trim()] = toCssObject(node);
+      addBlock(css, atRuleKey(node), toCssObject(node));
     } else if (node.type === "rule") {
-      css[clean(node.selector)] = toCssObject(node);
+      addBlock(css, clean(node.selector), toCssObject(node));
     }
   });
 

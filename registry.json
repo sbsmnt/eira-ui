@@ -118,6 +118,151 @@
               "scrollbar-width": "thin",
               "scrollbar-color": "color-mix(in oklab, var(--color-muted-foreground) 40%, transparent) transparent"
             }
+          },
+          ":where(.lucide, svg[data-icon-motion])": {
+            "--eira-icon-transform": "scale(1.15)",
+            "--eira-icon-animation": "none",
+            "transition": "transform var(--duration-slow) var(--ease-spring)"
+          },
+          ":where(.lucide-arrow-right, .lucide-chevron-right, .lucide-chevrons-right, .lucide-move-right, .lucide-arrow-right-to-line, .lucide-log-in)": {
+            "--eira-icon-transform": "translateX(2px)"
+          },
+          ":where(.lucide-arrow-left, .lucide-chevron-left, .lucide-chevrons-left, .lucide-move-left, .lucide-log-out)": {
+            "--eira-icon-transform": "translateX(-2px)"
+          },
+          ":where(.lucide-arrow-up, .lucide-chevron-up, .lucide-chevrons-up, .lucide-upload, .lucide-arrow-up-to-line)": {
+            "--eira-icon-transform": "translateY(-2px)"
+          },
+          ":where(.lucide-arrow-down, .lucide-chevron-down, .lucide-chevrons-down, .lucide-download, .lucide-arrow-down-to-line)": {
+            "--eira-icon-transform": "translateY(2px)"
+          },
+          ":where(.lucide-arrow-up-right, .lucide-external-link, .lucide-send, .lucide-move-up-right)": {
+            "--eira-icon-transform": "translate(1.5px, -1.5px)"
+          },
+          ":where(.lucide-settings, .lucide-settings-2, .lucide-cog, .lucide-rotate-cw, .lucide-refresh-cw, .lucide-sun, .lucide-plus, .lucide-x)": {
+            "--eira-icon-transform": "rotate(90deg)"
+          },
+          ":where(.lucide-rotate-ccw, .lucide-refresh-ccw, .lucide-undo, .lucide-undo-2, .lucide-history)": {
+            "--eira-icon-transform": "rotate(-90deg)"
+          },
+          ":where(.lucide-bell, .lucide-bell-ring, .lucide-trash, .lucide-moon, .lucide-alarm-clock, .lucide-hand)": {
+            "--eira-icon-transform": "none",
+            "--eira-icon-animation": "eira-icon-wiggle"
+          },
+          ":where(.lucide-bell, .lucide-bell-ring)": {
+            "transform-origin": "50% 15%"
+          },
+          ":where(.lucide-loader, .lucide-loader-circle, .lucide-loader-pinwheel, .animate-spin)": {
+            "--eira-icon-transform": "none"
+          },
+          "[data-icon-motion=\"pop\"] :where(svg)": {
+            "--eira-icon-transform": "scale(1.15)",
+            "--eira-icon-animation": "none"
+          },
+          "[data-icon-motion=\"nudge-right\"] :where(svg)": {
+            "--eira-icon-transform": "translateX(2px)",
+            "--eira-icon-animation": "none"
+          },
+          "[data-icon-motion=\"nudge-left\"] :where(svg)": {
+            "--eira-icon-transform": "translateX(-2px)",
+            "--eira-icon-animation": "none"
+          },
+          "[data-icon-motion=\"nudge-up\"] :where(svg)": {
+            "--eira-icon-transform": "translateY(-2px)",
+            "--eira-icon-animation": "none"
+          },
+          "[data-icon-motion=\"nudge-down\"] :where(svg)": {
+            "--eira-icon-transform": "translateY(2px)",
+            "--eira-icon-animation": "none"
+          },
+          "[data-icon-motion=\"nudge-up-right\"] :where(svg)": {
+            "--eira-icon-transform": "translate(1.5px, -1.5px)",
+            "--eira-icon-animation": "none"
+          },
+          "[data-icon-motion=\"turn\"] :where(svg)": {
+            "--eira-icon-transform": "rotate(90deg)",
+            "--eira-icon-animation": "none"
+          },
+          "[data-icon-motion=\"turn-back\"] :where(svg)": {
+            "--eira-icon-transform": "rotate(-90deg)",
+            "--eira-icon-animation": "none"
+          },
+          "[data-icon-motion=\"wiggle\"] :where(svg)": {
+            "--eira-icon-transform": "none",
+            "--eira-icon-animation": "eira-icon-wiggle"
+          },
+          "[data-icon-motion=\"none\"] :where(svg)": {
+            "--eira-icon-transform": "none",
+            "--eira-icon-animation": "none"
+          },
+          "svg[data-icon-motion=\"pop\"]": {
+            "--eira-icon-transform": "scale(1.15)",
+            "--eira-icon-animation": "none"
+          },
+          "svg[data-icon-motion=\"nudge-right\"]": {
+            "--eira-icon-transform": "translateX(2px)",
+            "--eira-icon-animation": "none"
+          },
+          "svg[data-icon-motion=\"nudge-left\"]": {
+            "--eira-icon-transform": "translateX(-2px)",
+            "--eira-icon-animation": "none"
+          },
+          "svg[data-icon-motion=\"nudge-up\"]": {
+            "--eira-icon-transform": "translateY(-2px)",
+            "--eira-icon-animation": "none"
+          },
+          "svg[data-icon-motion=\"nudge-down\"]": {
+            "--eira-icon-transform": "translateY(2px)",
+            "--eira-icon-animation": "none"
+          },
+          "svg[data-icon-motion=\"nudge-up-right\"]": {
+            "--eira-icon-transform": "translate(1.5px, -1.5px)",
+            "--eira-icon-animation": "none"
+          },
+          "svg[data-icon-motion=\"turn\"]": {
+            "--eira-icon-transform": "rotate(90deg)",
+            "--eira-icon-animation": "none"
+          },
+          "svg[data-icon-motion=\"turn-back\"]": {
+            "--eira-icon-transform": "rotate(-90deg)",
+            "--eira-icon-animation": "none"
+          },
+          "svg[data-icon-motion=\"wiggle\"]": {
+            "--eira-icon-transform": "none",
+            "--eira-icon-animation": "eira-icon-wiggle"
+          },
+          "svg[data-icon-motion=\"none\"]": {
+            "--eira-icon-transform": "none",
+            "--eira-icon-animation": "none"
+          },
+          "@media (prefers-reduced-motion: no-preference)": {
+            ":is(a[href], button, summary, [role=\"button\"], [role=\"link\"], [role=\"menuitem\"], [role=\"tab\"], [role=\"option\"]):not(:disabled, [aria-disabled=\"true\"]):focus-visible :is(.lucide, svg[data-icon-motion])": {
+              "transform": "var(--eira-icon-transform)",
+              "animation": "var(--eira-icon-animation) calc(var(--duration-slow) * 1.6) var(--ease-smooth)"
+            },
+            "@media (hover: hover)": {
+              ":is(a[href], button, summary, [role=\"button\"], [role=\"link\"], [role=\"menuitem\"], [role=\"tab\"], [role=\"option\"]):not(:disabled, [aria-disabled=\"true\"]):hover :is(.lucide, svg[data-icon-motion])": {
+                "transform": "var(--eira-icon-transform)",
+                "animation": "var(--eira-icon-animation) calc(var(--duration-slow) * 1.6) var(--ease-smooth)"
+              }
+            }
+          },
+          "@keyframes eira-icon-wiggle": {
+            "0%, 100%": {
+              "transform": "rotate(0deg)"
+            },
+            "20%": {
+              "transform": "rotate(-14deg)"
+            },
+            "40%": {
+              "transform": "rotate(11deg)"
+            },
+            "60%": {
+              "transform": "rotate(-7deg)"
+            },
+            "80%": {
+              "transform": "rotate(3deg)"
+            }
           }
         }
       }
@@ -193,6 +338,273 @@
           "path": "packages/ui/src/components/ui/sidebar.tsx",
           "type": "registry:ui",
           "target": "@ui/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animated-icon",
+      "type": "registry:ui",
+      "title": "Animated icon",
+      "description": "Core of Eira animated icons: Lucide shapes with Motion animations per part, played on hover, tap, view or on demand. Installed with any icon.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/animated-icon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/animated-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-arrow-right",
+      "type": "registry:ui",
+      "title": "Arrow Right icon",
+      "description": "Lucide arrow-right, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/arrow-right.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/arrow-right.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-bell",
+      "type": "registry:ui",
+      "title": "Bell icon",
+      "description": "Lucide bell, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/bell.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/bell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-check",
+      "type": "registry:ui",
+      "title": "Check icon",
+      "description": "Lucide check, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/check.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-copy",
+      "type": "registry:ui",
+      "title": "Copy icon",
+      "description": "Lucide copy, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/copy.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/copy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-download",
+      "type": "registry:ui",
+      "title": "Download icon",
+      "description": "Lucide download, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/download.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/download.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-external-link",
+      "type": "registry:ui",
+      "title": "External Link icon",
+      "description": "Lucide external-link, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/external-link.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/external-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-eye",
+      "type": "registry:ui",
+      "title": "Eye icon",
+      "description": "Lucide eye, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/eye.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/eye.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-heart",
+      "type": "registry:ui",
+      "title": "Heart icon",
+      "description": "Lucide heart, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/heart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/heart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-lock",
+      "type": "registry:ui",
+      "title": "Lock icon",
+      "description": "Lucide lock, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/lock.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/lock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-moon",
+      "type": "registry:ui",
+      "title": "Moon icon",
+      "description": "Lucide moon, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/moon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/moon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-plus",
+      "type": "registry:ui",
+      "title": "Plus icon",
+      "description": "Lucide plus, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/plus.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/plus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-refresh-cw",
+      "type": "registry:ui",
+      "title": "Refresh Cw icon",
+      "description": "Lucide refresh-cw, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/refresh-cw.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/refresh-cw.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-search",
+      "type": "registry:ui",
+      "title": "Search icon",
+      "description": "Lucide search, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/search.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-send",
+      "type": "registry:ui",
+      "title": "Send icon",
+      "description": "Lucide send, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/send.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/send.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-settings",
+      "type": "registry:ui",
+      "title": "Settings icon",
+      "description": "Lucide settings, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/settings.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-sparkles",
+      "type": "registry:ui",
+      "title": "Sparkles icon",
+      "description": "Lucide sparkles, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/sparkles.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/sparkles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-sun",
+      "type": "registry:ui",
+      "title": "Sun icon",
+      "description": "Lucide sun, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/sun.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/sun.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-trash-2",
+      "type": "registry:ui",
+      "title": "Trash 2 icon",
+      "description": "Lucide trash-2, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/trash-2.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/trash-2.tsx"
         }
       ]
     }

@@ -21,6 +21,7 @@ import {
   MousePointerClick,
   Palette,
   PanelLeft,
+  Shapes,
   TextCursorInput,
 } from "lucide-react";
 import Link from "next/link";
@@ -42,6 +43,7 @@ const groups: { label: string; items: SectionLink[] }[] = [
       { id: "button", label: "Button", icon: MousePointerClick },
       { id: "input", label: "Input & Field", icon: TextCursorInput },
       { id: "sidebar", label: "Sidebar", icon: PanelLeft },
+      { id: "icons", label: "Animated icons", icon: Shapes },
     ],
   },
 ];

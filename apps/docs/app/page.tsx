@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ButtonShowcase } from "~/app/_components/button-showcase";
 import { DocsMobileNav, DocsSidebar } from "~/app/_components/docs-sidebar";
+import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
 import { SiteHeader } from "~/app/_components/site-header";
@@ -84,7 +85,9 @@ export default function Home() {
                 <p className="text-muted-foreground">
                   3. Add components. Skip step 2 and they take on your app's own colours instead.
                 </p>
-                <Code>pnpm dlx shadcn add @eira/button @eira/input @eira/sidebar</Code>
+                <Code>
+                  pnpm dlx shadcn add @eira/button @eira/input @eira/sidebar @eira/icon-bell
+                </Code>
               </li>
             </ol>
           </DocSection>
@@ -111,6 +114,14 @@ export default function Home() {
             description="Navigation with groups, collapsible sections, badges and sub-menus. The highlight slides to the active item with a spring."
           >
             <SidebarShowcase />
+          </DocSection>
+
+          <DocSection
+            id="icons"
+            title="Animated icons"
+            description="Lucide icons rebuilt with Motion, so their parts move: a bell that swings, a bin whose lid lifts, a check that draws itself. Install them one by one; each needs the small animated-icon core, which comes with it."
+          >
+            <IconsShowcase />
           </DocSection>
         </main>
       </div>
