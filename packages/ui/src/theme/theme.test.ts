@@ -1,7 +1,15 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { contrastRatio, isInSrgbGamut, parseOklch, rateContrast } from "./color";
+import {
+  contrastRatio,
+  hexToOklch,
+  isInSrgbGamut,
+  oklchToHex,
+  parseHex,
+  parseOklch,
+  rateContrast,
+} from "./color";
 import { defaultThemeConfig, generateTheme, themePresets, toCss } from "./generate";
 
 /** Reads the custom properties declared directly in a top-level block of eira.css. */
@@ -73,5 +81,61 @@ describe("colour helpers", () => {
   it("detects colours outside the sRGB gamut", () => {
     expect(isInSrgbGamut({ l: 0.52, c: 0.2, h: 262 })).toBe(true);
     expect(isInSrgbGamut({ l: 0.7, c: 0.37, h: 150 })).toBe(false);
+  });
+});
+
+describe("hex conversion", () => {
+  it("parses #rgb and #rrggbb, with or without #, and rejects anything else", () => {
+    expect(parseHex("#fff")).toEqual([1, 1, 1]);
+    expect(parseHex("000000")).toEqual([0, 0, 0]);
+    expect(parseHex(" #FF0000 ")).toEqual([1, 0, 0]);
+    for (const bad of ["", "#ff", "#ffff", "#gggggg", "red", "#1234567"]) {
+      expect(parseHex(bad), bad).toBeNull();
+    }
+  });
+
+  it("converts known colours to OKLCH", () => {
+    const white = hexToOklch("#ffffff");
+    expect(white?.l).toBeCloseTo(1, 3);
+    expect(white?.c).toBeCloseTo(0, 3);
+    const red = hexToOklch("#ff0000");
+    expect(red?.l).toBeCloseTo(0.628, 3);
+    expect(red?.c).toBeCloseTo(0.258, 3);
+    expect(red?.h).toBeCloseTo(29.23, 1);
+  });
+
+  it("matches Eira's default primary both ways", () => {
+    expect(oklchToHex({ l: 0.52, c: 0.2, h: 262 })).toBe("#1f5ed9");
+    const primary = hexToOklch("#1f5ed9");
+    expect(primary?.l).toBeCloseTo(0.52, 2);
+    expect(primary?.c).toBeCloseTo(0.2, 2);
+    expect(primary?.h).toBeCloseTo(262, 0);
+  });
+
+  it("keeps a typed brand colour through to the generated primary", () => {
+    for (const hex of ["#d0f95f", "#e11d48", "#16a34a"]) {
+      const color = hexToOklch(hex);
+      if (!color) throw new Error(hex);
+      const theme = generateTheme({
+        ...defaultThemeConfig,
+        hue: color.h,
+        chroma: color.c,
+        lightness: color.l,
+      });
+      const primary = parseOklch(theme.light.primary);
+      if (!primary) throw new Error(theme.light.primary);
+      expect(oklchToHex(primary), hex).toBe(hex);
+    }
+  });
+
+  it("round-trips sRGB colours", () => {
+    for (let i = 0; i < 500; i++) {
+      const hex = `#${Math.floor(Math.random() * 0xffffff)
+        .toString(16)
+        .padStart(6, "0")}`;
+      const color = hexToOklch(hex);
+      if (!color) throw new Error(hex);
+      expect(oklchToHex(color), hex).toBe(hex);
+    }
   });
 });

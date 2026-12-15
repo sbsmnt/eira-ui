@@ -3,6 +3,7 @@
 import { Button } from "@eira/ui/components/button";
 import { cn } from "@eira/ui/lib/utils";
 import {
+  brandLimits,
   defaultThemeConfig,
   generateTheme,
   type SpringFeel,
@@ -15,6 +16,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ContrastTable } from "./contrast-table";
 import { ControlGroup, RangeControl, SegmentedControl, SwitchControl } from "./controls";
 import { ExportPanel } from "./export-panel";
+import { HexColorControl } from "./hex-control";
 import { ThemePreview } from "./theme-preview";
 
 type PreviewMode = "light" | "dark" | "both";
@@ -58,7 +60,8 @@ function readUrl(): PlaygroundState {
   };
 }
 
-function writeUrl({ config, preview, reducedMotion }: PlaygroundState) {
+/** The playground's URL for a state: only settings that differ from the defaults. */
+function urlFor({ config, preview, reducedMotion }: PlaygroundState) {
   const params = new URLSearchParams();
   for (const [key, field] of Object.entries(numberParams)) {
     if (config[field] !== defaultThemeConfig[field]) params.set(key, String(config[field]));
@@ -67,8 +70,12 @@ function writeUrl({ config, preview, reducedMotion }: PlaygroundState) {
   if (preview !== "both") params.set("mode", preview);
   if (reducedMotion) params.set("rm", "1");
   const query = params.toString();
-  window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
+  return `${window.location.pathname}${query ? `?${query}` : ""}`;
 }
+
+// Safari throws a SecurityError past 100 history.replaceState calls in 10 seconds, and a slider
+// drag changes the state on every tick, so the URL follows once the controls settle.
+const URL_SYNC_DELAY = 300;
 
 const sameConfig = (a: ThemeConfig, b: ThemeConfig) =>
   (Object.keys(a) as (keyof ThemeConfig)[]).every((key) => a[key] === b[key]);
@@ -83,7 +90,14 @@ export function ThemePlayground() {
   }, []);
 
   useEffect(() => {
-    if (ready) writeUrl(state);
+    if (!ready) return;
+    const timeout = window.setTimeout(() => {
+      const url = urlFor(state);
+      if (url !== `${window.location.pathname}${window.location.search}`) {
+        window.history.replaceState(null, "", url);
+      }
+    }, URL_SYNC_DELAY);
+    return () => window.clearTimeout(timeout);
   }, [state, ready]);
 
   const { config, preview, reducedMotion } = state;
@@ -136,21 +150,27 @@ export function ThemePlayground() {
           </ControlGroup>
 
           <ControlGroup title="Colour">
+            <HexColorControl
+              value={{ hue: config.hue, chroma: config.chroma, lightness: config.lightness }}
+              onChange={(brand) =>
+                setState((current) => ({ ...current, config: { ...current.config, ...brand } }))
+              }
+            />
             <RangeControl
               label="Brand hue"
               value={config.hue}
               min={0}
               max={360}
               step={1}
-              format={(v) => `${v}°`}
+              format={(v) => `${Math.round(v)}°`}
               trackStyle={hueTrack}
               onChange={(v) => update("hue", v)}
             />
             <RangeControl
               label="Colourfulness"
               value={config.chroma}
-              min={0}
-              max={0.3}
+              min={brandLimits.chroma[0]}
+              max={brandLimits.chroma[1]}
               step={0.005}
               format={(v) => v.toFixed(3)}
               hint="OKLCH chroma. High values may fall outside standard screens (marked P3)."
@@ -159,8 +179,8 @@ export function ThemePlayground() {
             <RangeControl
               label="Primary lightness"
               value={config.lightness}
-              min={0.2}
-              max={0.85}
+              min={brandLimits.lightness[0]}
+              max={brandLimits.lightness[1]}
               step={0.01}
               format={(v) => v.toFixed(2)}
               hint="Button text switches between light and dark to stay readable."
@@ -276,7 +296,11 @@ export function ThemePlayground() {
           ))}
         </div>
 
-        <ExportPanel theme={theme} config={config} />
+        <ExportPanel
+          theme={theme}
+          config={config}
+          getShareUrl={() => new URL(urlFor(state), window.location.origin).href}
+        />
       </div>
     </div>
   );

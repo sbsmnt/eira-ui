@@ -21,6 +21,13 @@ import { Sparkles } from "@eira/ui/components/icons/sparkles";
 import { Sun } from "@eira/ui/components/icons/sun";
 import { Trash2 } from "@eira/ui/components/icons/trash-2";
 import { cn } from "@eira/ui/lib/utils";
+import {
+  LucideArrowRight,
+  LucideBell,
+  LucideHeart,
+  LucideSettings,
+  LucideSparkles,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { Demo } from "~/app/_components/demo";
 import { SwitchControl } from "~/app/themes/_components/controls";
@@ -295,6 +302,28 @@ export function IconsShowcase() {
             <Sparkles animateOn="view" loop size={20} className="text-primary" />
             New this week
           </span>
+        </Demo>
+
+        <Demo
+          wide
+          title="Plain Lucide icons"
+          description='Icons straight from lucide-react move too, with no extra code: the theme picks a whole-icon motion from the name (arrows nudge, gears turn, bells and bins wiggle, everything else pops). Change it with data-icon-motion, or turn it off with data-icon-motion="none".'
+        >
+          <Button variant="outline">
+            Continue <LucideArrowRight />
+          </Button>
+          <Button variant="outline">
+            <LucideSettings /> Settings
+          </Button>
+          <Button variant="outline">
+            <LucideBell /> Notify me
+          </Button>
+          <Button variant="outline">
+            <LucideHeart /> Like
+          </Button>
+          <Button variant="outline" data-icon-motion="none">
+            <LucideSparkles /> No motion
+          </Button>
         </Demo>
       </div>
 

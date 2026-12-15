@@ -46,7 +46,16 @@ function CopyButton({
   );
 }
 
-export function ExportPanel({ theme, config }: { theme: ThemeTokens; config: ThemeConfig }) {
+export function ExportPanel({
+  theme,
+  config,
+  getShareUrl,
+}: {
+  theme: ThemeTokens;
+  config: ThemeConfig;
+  /** The link to the current settings; the address bar can lag behind while controls move. */
+  getShareUrl: () => string;
+}) {
   const [format, setFormat] = useState<Format>("css");
   const text = format === "css" ? toCss(theme) : `${JSON.stringify(config, null, 2)}\n`;
 
@@ -65,7 +74,7 @@ export function ExportPanel({ theme, config }: { theme: ThemeTokens; config: The
           />
         </div>
         <div className="flex gap-2">
-          <CopyButton label="Copy link" icon={<Link2 />} getText={() => window.location.href} />
+          <CopyButton label="Copy link" icon={<Link2 />} getText={getShareUrl} />
           <CopyButton
             label={format === "css" ? "Copy CSS" : "Copy config"}
             icon={<Copy />}

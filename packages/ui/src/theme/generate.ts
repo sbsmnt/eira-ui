@@ -25,6 +25,15 @@ export type ThemeConfig = {
   springFeel: SpringFeel;
 };
 
+/**
+ * The brand colour range the generator supports: wide enough for every sRGB colour from very
+ * dark to near white, at full colourfulness (sRGB tops out at about 0.32).
+ */
+export const brandLimits = {
+  lightness: [0.1, 0.99],
+  chroma: [0, 0.33],
+} as const satisfies Record<string, readonly [number, number]>;
+
 export const defaultThemeConfig: ThemeConfig = {
   hue: 262,
   chroma: 0.2,
@@ -126,7 +135,7 @@ export function generateTheme(config: ThemeConfig): ThemeTokens {
   const lightOnBrand: Oklch = { l: 0.99, c: 0.005, h };
   const darkOnBrand: Oklch = { l: 0.15, c: c * 0.15, h };
 
-  const primaryLight: Oklch = { l: clamp(lightness, 0.1, 0.95), c, h };
+  const primaryLight: Oklch = { l: clamp(lightness, ...brandLimits.lightness), c, h };
   const primaryDark: Oklch = { l: clamp(lightness + 0.14, 0.1, 0.95), c: c * 0.85, h };
 
   const light: TokenSet = {
