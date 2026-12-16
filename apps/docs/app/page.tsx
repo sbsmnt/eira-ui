@@ -46,6 +46,7 @@ import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
+import { RatingShowcase } from "~/app/_components/rating-showcase";
 import { ResizableShowcase } from "~/app/_components/resizable-showcase";
 import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
@@ -62,10 +63,12 @@ import { TableShowcase } from "~/app/_components/table-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
 import { TagInputShowcase } from "~/app/_components/tag-input-showcase";
 import { TextareaShowcase } from "~/app/_components/textarea-showcase";
+import { TimelineShowcase } from "~/app/_components/timeline-showcase";
 import { ToastShowcase } from "~/app/_components/toast-showcase";
 import { ToggleShowcase } from "~/app/_components/toggle-showcase";
 import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
 import { TraceShowcase } from "~/app/_components/trace-showcase";
+import { TreeViewShowcase } from "~/app/_components/tree-view-showcase";
 
 function Code({ children }: { children: string }) {
   return (
@@ -520,6 +523,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="rating"
+            title="Rating"
+            description="Stars to give a score, or to show one. Halves, any icon, and a read-only display."
+          >
+            <RatingShowcase />
+          </DocSection>
+
+          <DocSection
             id="resizable"
             title="Resizable"
             description="Panels with handles between them that you drag to resize."
@@ -640,6 +651,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="timeline"
+            title="Timeline"
+            description="Events in order: an activity feed, an order&apos;s journey, a release pipeline."
+          >
+            <TimelineShowcase />
+          </DocSection>
+
+          <DocSection
             id="toast"
             title="Toast"
             description={
@@ -675,6 +694,14 @@ export default function Home() {
             description="What an AI agent did on the way to its answer, step by step, as it happens."
           >
             <TraceShowcase />
+          </DocSection>
+
+          <DocSection
+            id="tree-view"
+            title="Tree view"
+            description="Nested items that open in place: files, categories, permissions. Full keyboard support and optional checkboxes."
+          >
+            <TreeViewShowcase />
           </DocSection>
 
           <DocSection
