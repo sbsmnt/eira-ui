@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useAnimate, useReducedMotionConfig } from "motion/react";
 import * as React from "react";
 import { spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 
 type FieldContextValue = {
   controlId: string;
+  labelId: string;
   descriptionId: string;
   errorId: string;
   invalid: boolean;
@@ -37,6 +38,25 @@ const FieldContext = React.createContext<FieldContextValue | null>(null);
 /** The surrounding Field's state, or null outside a Field. */
 export function useField() {
   return React.useContext(FieldContext);
+}
+
+/**
+ * Shakes the returned scope once each time `invalid` turns true, unless motion is reduced.
+ * Every Eira form control uses it, so an error looks the same wherever it appears.
+ */
+export function useShakeOnInvalid<T extends Element>(invalid: boolean) {
+  const [scope, animate] = useAnimate<T>();
+  const reducedMotion = useReducedMotionConfig();
+  const wasInvalid = React.useRef(invalid);
+
+  React.useEffect(() => {
+    if (invalid && !wasInvalid.current && !reducedMotion && scope.current) {
+      animate(scope.current, { x: [0, -6, 5, -3, 2, 0] }, { duration: 0.36, ease: "easeOut" });
+    }
+    wasInvalid.current = invalid;
+  }, [invalid, reducedMotion, animate, scope]);
+
+  return scope;
 }
 
 /** Props a form control should spread to join its Field. Explicit props win. */
@@ -96,6 +116,7 @@ function Field({
   const value = React.useMemo<FieldContextValue>(
     () => ({
       controlId: id,
+      labelId: `${id}-label`,
       descriptionId: `${id}-description`,
       errorId: `${id}-error`,
       invalid,
@@ -127,6 +148,7 @@ function FieldLabel({ className, children, ...props }: React.ComponentProps<"lab
   return (
     <label
       data-slot="field-label"
+      id={field?.labelId}
       htmlFor={field?.controlId}
       className={cn(
         "flex w-fit items-center gap-1 text-sm leading-none font-medium select-none",

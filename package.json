@@ -1,7 +1,7 @@
 {
   "name": "eira",
   "private": true,
-  "description": "Eira — a motion-first React design system distributed as a shadcn-compatible registry.",
+  "description": "Eira \u2014 a motion-first React design system distributed as a shadcn-compatible registry.",
   "packageManager": "pnpm@10.33.4",
   "engines": {
     "node": ">=22.13.0"
@@ -14,8 +14,9 @@
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "format": "biome format --write",
+    "icons:generate": "node scripts/icons/generate.mjs",
     "registry:build": "node scripts/build-theme.mjs && biome format --write registry.json && shadcn build -o apps/docs/public/r",
-    "registry:check": "node scripts/build-theme.mjs --check"
+    "registry:check": "node scripts/build-theme.mjs --check && node scripts/icons/generate.mjs --check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",

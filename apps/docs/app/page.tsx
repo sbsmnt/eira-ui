@@ -1,10 +1,28 @@
 import Link from "next/link";
+import { AvatarShowcase } from "~/app/_components/avatar-showcase";
+import { BadgeShowcase } from "~/app/_components/badge-showcase";
 import { ButtonShowcase } from "~/app/_components/button-showcase";
+import { CardShowcase } from "~/app/_components/card-showcase";
+import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
+import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
+import { DialogShowcase } from "~/app/_components/dialog-showcase";
 import { DocsMobileNav, DocsSidebar } from "~/app/_components/docs-sidebar";
+import { DrawerShowcase } from "~/app/_components/drawer-showcase";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
+import { ListShowcase } from "~/app/_components/list-showcase";
+import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
+import { PopoverShowcase } from "~/app/_components/popover-showcase";
+import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
+import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
 import { SiteHeader } from "~/app/_components/site-header";
+import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
+import { SliderShowcase } from "~/app/_components/slider-showcase";
+import { SwitchShowcase } from "~/app/_components/switch-showcase";
+import { TabsShowcase } from "~/app/_components/tabs-showcase";
+import { TextareaShowcase } from "~/app/_components/textarea-showcase";
+import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
 
 function Code({ children }: { children: string }) {
   return (
@@ -86,7 +104,7 @@ export default function Home() {
                   3. Add components. Skip step 2 and they take on your app's own colours instead.
                 </p>
                 <Code>
-                  pnpm dlx shadcn add @eira/button @eira/input @eira/sidebar @eira/icon-bell
+                  pnpm dlx shadcn add @eira/button @eira/input @eira/checkbox @eira/icon-bell
                 </Code>
               </li>
             </ol>
@@ -106,6 +124,150 @@ export default function Home() {
             }
           >
             <InputShowcase />
+          </DocSection>
+
+          <DocSection
+            id="textarea"
+            title="Textarea"
+            description="Multi-line text that can grow as you type. Like Input, it joins a Field and shakes when it turns invalid."
+          >
+            <TextareaShowcase />
+          </DocSection>
+
+          <DocSection
+            id="number-input"
+            title="Number input"
+            description="For quantities, prices and measurements. Shows the number formatted for the locale, and plain digits while you edit."
+          >
+            <NumberInputShowcase />
+          </DocSection>
+
+          <DocSection
+            id="select"
+            title="Select"
+            description="For choosing one option from a short, fixed list. For long lists that people search, use Combobox."
+          >
+            <SelectShowcase />
+          </DocSection>
+
+          <DocSection
+            id="combobox"
+            title="Combobox"
+            description="A select you can type into, for lists too long to scroll through. Built on Popover."
+          >
+            <ComboboxShowcase />
+          </DocSection>
+
+          <DocSection
+            id="checkbox"
+            title="Checkbox"
+            description="For choosing any number of options, or agreeing to something before submitting."
+          >
+            <CheckboxShowcase />
+          </DocSection>
+
+          <DocSection
+            id="radio-group"
+            title="Radio group"
+            description="For choosing exactly one of a few options that should all stay visible."
+          >
+            <RadioGroupShowcase />
+          </DocSection>
+
+          <DocSection
+            id="switch"
+            title="Switch"
+            description="For settings that apply as soon as they change, with no save button."
+          >
+            <SwitchShowcase />
+          </DocSection>
+
+          <DocSection
+            id="slider"
+            title="Slider"
+            description="For picking a value, or a range, where the rough position matters more than the exact number."
+          >
+            <SliderShowcase />
+          </DocSection>
+
+          <DocSection
+            id="popover"
+            title="Popover"
+            description="A floating panel for small, related controls, anchored to the button that opens it."
+          >
+            <PopoverShowcase />
+          </DocSection>
+
+          <DocSection
+            id="tooltip"
+            title="Tooltip"
+            description="Short labels on hover or keyboard focus, mostly for icon buttons. Keep anything someone needs to act on out of them."
+          >
+            <TooltipShowcase />
+          </DocSection>
+
+          <DocSection
+            id="dialog"
+            title="Dialog"
+            description="A modal window for a focused task or a decision. The rest of the page waits until it closes."
+          >
+            <DialogShowcase />
+          </DocSection>
+
+          <DocSection
+            id="drawer"
+            title="Drawer"
+            description="A panel that slides in from an edge of the screen and closes with a drag, like a native sheet."
+          >
+            <DrawerShowcase />
+          </DocSection>
+
+          <DocSection
+            id="card"
+            title="Card"
+            description="A surface that groups related content, with slots for a header, an action, content and a footer."
+          >
+            <CardShowcase />
+          </DocSection>
+
+          <DocSection
+            id="badge"
+            title="Badge"
+            description="Short labels for status, categories and counts."
+          >
+            <BadgeShowcase />
+          </DocSection>
+
+          <DocSection
+            id="avatar"
+            title="Avatar"
+            description="A person's picture, with their initials while it loads or when there isn't one."
+          >
+            <AvatarShowcase />
+          </DocSection>
+
+          <DocSection
+            id="skeleton"
+            title="Skeleton"
+            description="Placeholders shaped like the content that's loading, so the page doesn't jump when it arrives."
+          >
+            <SkeletonShowcase />
+          </DocSection>
+
+          <DocSection
+            id="tabs"
+            title="Tabs"
+            description="Switch between views that share one place on the page."
+          >
+            <TabsShowcase />
+          </DocSection>
+
+          <DocSection
+            id="list"
+            title="List"
+            description="Lists whose items animate in, out and into new positions, so changes are easy to follow."
+          >
+            <ListShowcase />
           </DocSection>
 
           <DocSection

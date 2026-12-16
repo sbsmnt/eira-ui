@@ -4,45 +4,25 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MotionConfig } from "motion/react";
 import type { AnimatedIcon } from "@/components/ui/animated-icon";
-import { ArrowRight } from "./arrow-right";
 import { Bell } from "./bell";
-import { Check } from "./check";
-import { Copy } from "./copy";
-import { Download } from "./download";
-import { ExternalLink } from "./external-link";
-import { Eye } from "./eye";
 import { Heart } from "./heart";
-import { Lock } from "./lock";
-import { Moon } from "./moon";
-import { Plus } from "./plus";
-import { RefreshCw } from "./refresh-cw";
-import { Search } from "./search";
-import { Send } from "./send";
-import { Settings } from "./settings";
-import { Sparkles } from "./sparkles";
-import { Sun } from "./sun";
-import { Trash2 } from "./trash-2";
 
-const icons: Record<string, AnimatedIcon> = {
-  "arrow-right": ArrowRight,
-  bell: Bell,
-  check: Check,
-  copy: Copy,
-  download: Download,
-  "external-link": ExternalLink,
-  eye: Eye,
-  heart: Heart,
-  lock: Lock,
-  moon: Moon,
-  plus: Plus,
-  "refresh-cw": RefreshCw,
-  search: Search,
-  send: Send,
-  settings: Settings,
-  sparkles: Sparkles,
-  sun: Sun,
-  "trash-2": Trash2,
-};
+// Every icon in this folder, hand-made and generated alike.
+const iconsDir = resolve(process.cwd(), "src/components/ui/icons");
+const iconNames = readdirSync(iconsDir)
+  .filter((file) => file.endsWith(".tsx") && !file.endsWith(".test.tsx"))
+  .map((file) => file.replace(/\.tsx$/, ""))
+  .sort();
+const icons: Record<string, AnimatedIcon> = Object.fromEntries(
+  await Promise.all(
+    iconNames.map(async (name) => {
+      const module: Record<string, AnimatedIcon> = await import(`./${name}.tsx`);
+      const [Icon] = Object.values(module);
+      if (!Icon) throw new Error(`icons/${name}.tsx exports nothing`);
+      return [name, Icon] as const;
+    }),
+  ),
+);
 
 const iconSvg = (container: HTMLElement) =>
   container.querySelector<SVGSVGElement>('[data-slot="animated-icon"]');
@@ -57,6 +37,14 @@ describe("animated icons", () => {
     expect(svg).toHaveAttribute("data-state", "idle");
     expect(Icon.animations[0]).toBe("default");
     expect(Icon.animations).toContain("draw");
+  });
+
+  it.each(Object.entries(icons))("%s plays each of its animations", (_name, Icon) => {
+    for (const animation of Icon.animations) {
+      const { container, unmount } = render(<Icon animate animation={animation} loop />);
+      expect(iconSvg(container)).toHaveAttribute("data-state", "animating");
+      unmount();
+    }
   });
 
   it("plays while the button around it is hovered, and stops when it leaves", async () => {
@@ -153,7 +141,7 @@ describe("animated icons", () => {
       .filter((file) => file.endsWith(".tsx") && !file.endsWith(".test.tsx"))
       .map((file) => file.replace(/\.tsx$/, ""));
 
-    expect(files.sort()).toEqual(Object.keys(icons).sort());
+    expect(files.sort()).toEqual(iconNames);
     for (const name of files) {
       const item = registry.items.find((entry) => entry.name === `icon-${name}`);
       expect(item, `registry item icon-${name}`).toBeDefined();

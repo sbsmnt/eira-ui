@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { SiteHeader } from "~/app/_components/site-header";
+import { iconEntries } from "./_components/icon-data";
+import { IconExamples, IconProps } from "./_components/icon-examples";
+import { IconExplorer } from "./_components/icon-explorer";
+
+export const metadata: Metadata = {
+  title: "Animated icons — Eira",
+  description:
+    "Search Eira's animated Lucide icons, try every animation and prop, and copy the code.",
+};
+
+function Section({
+  id,
+  title,
+  description,
+  children,
+}: {
+  id: string;
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="grid scroll-mt-20 gap-6">
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+        <p className="mt-2 max-w-2xl text-muted-foreground">{description}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+export default function IconsPage() {
+  return (
+    <div className="min-h-dvh">
+      <SiteHeader wide />
+      <main className="mx-auto grid max-w-7xl gap-16 px-6 py-10">
+        <div className="grid gap-8">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight">Animated icons</h1>
+            <p className="mt-2 max-w-2xl text-muted-foreground">
+              {iconEntries.length} Lucide icons rebuilt with Motion, so their parts move: a bell
+              that swings, a bin whose lid lifts, a check that draws itself. Search them, try each
+              animation and prop, and copy the code. Install them one by one; each brings the small
+              animated-icon core with it.
+            </p>
+          </div>
+          <IconExplorer />
+        </div>
+
+        <Section
+          id="examples"
+          title="Examples"
+          description="How the icons behave in real interfaces: on hover, from app state, as feedback, in navigation, and drawn in."
+        >
+          <IconExamples />
+        </Section>
+
+        <Section
+          id="props"
+          title="Props"
+          description="Every animated icon takes these, on top of the usual SVG props. Icons stay still when the user prefers reduced motion."
+        >
+          <IconProps />
+        </Section>
+      </main>
+    </div>
+  );
+}

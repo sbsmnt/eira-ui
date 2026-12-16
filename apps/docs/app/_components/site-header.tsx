@@ -7,6 +7,7 @@ import { ThemeToggle } from "~/app/_components/theme-toggle";
 
 const links = [
   { href: "/", label: "Components" },
+  { href: "/icons", label: "Icons" },
   { href: "/themes", label: "Theme playground" },
 ] as const;
 

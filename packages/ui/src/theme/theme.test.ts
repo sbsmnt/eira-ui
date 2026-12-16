@@ -60,6 +60,20 @@ describe("generateTheme", () => {
     }
   });
 
+  it("keeps every preset's brand colour readable as text on the page, in both modes", () => {
+    // Links, soft badges and tinted labels use the brand colour as text.
+    for (const preset of themePresets) {
+      const { light, dark } = generateTheme(preset.config);
+      for (const tokens of [light, { ...light, ...dark }]) {
+        const ratio = contrastRatio(
+          parseOklch(tokens.primary ?? "") ?? { l: 0, c: 0, h: 0 },
+          parseOklch(tokens.background ?? "") ?? { l: 0, c: 0, h: 0 },
+        );
+        expect(ratio, preset.name).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   it("serialises to :root and .dark blocks", () => {
     const css = toCss(generateTheme(defaultThemeConfig));
     expect(css).toContain(":root {\n  --radius: 0.625rem;");
@@ -122,8 +136,8 @@ describe("hex conversion", () => {
         chroma: color.c,
         lightness: color.l,
       });
-      const primary = parseOklch(theme.light.primary);
-      if (!primary) throw new Error(theme.light.primary);
+      const primary = parseOklch(theme.light.primary ?? "");
+      if (!primary) throw new Error(`No primary for ${hex}`);
       expect(oklchToHex(primary), hex).toBe(hex);
     }
   });

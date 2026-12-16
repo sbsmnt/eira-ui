@@ -1,15 +1,16 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { useAnimate, useReducedMotionConfig } from "motion/react";
-import * as React from "react";
-import { useFieldControlProps } from "@/components/ui/field";
+import type * as React from "react";
+import { useFieldControlProps, useShakeOnInvalid } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
   [
     "peer w-full min-w-0 rounded-md border border-input bg-surface text-surface-foreground shadow-xs",
     "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
+    // Hide the browser's own clear button on type="search": pair it with an endIcon instead.
+    "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
     "transition-[border-color,box-shadow,background-color] duration-(--duration-fast) ease-(--ease-smooth)",
     "hover:border-ring/60",
     "outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25",
@@ -59,22 +60,6 @@ function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
       else if (ref) ref.current = node;
     }
   };
-}
-
-/** Shakes `scope` once each time `invalid` turns true, unless motion is reduced. */
-function useShakeOnInvalid<T extends Element>(invalid: boolean) {
-  const [scope, animate] = useAnimate<T>();
-  const reducedMotion = useReducedMotionConfig();
-  const wasInvalid = React.useRef(invalid);
-
-  React.useEffect(() => {
-    if (invalid && !wasInvalid.current && !reducedMotion && scope.current) {
-      animate(scope.current, { x: [0, -6, 5, -3, 2, 0] }, { duration: 0.36, ease: "easeOut" });
-    }
-    wasInvalid.current = invalid;
-  }, [invalid, reducedMotion, animate, scope]);
-
-  return scope;
 }
 
 function Input({

@@ -105,6 +105,48 @@ export const themePresets: ThemePreset[] = [
       springFeel: "off",
     },
   },
+  {
+    id: "atlantico",
+    name: "Atlântico",
+    description: "Deep sea teal, cool neutrals, unhurried motion.",
+    config: {
+      ...defaultThemeConfig,
+      hue: 205,
+      chroma: 0.11,
+      lightness: 0.48,
+      neutralTint: 0.012,
+      radius: 0.75,
+      speed: 1.1,
+    },
+  },
+  {
+    id: "rubi",
+    name: "Rubi",
+    description: "Deep crimson, crisp corners, brisk motion.",
+    config: {
+      ...defaultThemeConfig,
+      hue: 18,
+      chroma: 0.19,
+      lightness: 0.5,
+      neutralTint: 0.008,
+      radius: 0.5,
+      speed: 0.9,
+    },
+  },
+  {
+    id: "lavanda",
+    name: "Lavanda",
+    description: "Soft lavender, tinted neutrals, slower motion.",
+    config: {
+      ...defaultThemeConfig,
+      hue: 296,
+      chroma: 0.12,
+      lightness: 0.55,
+      neutralTint: 0.016,
+      radius: 1,
+      speed: 1.2,
+    },
+  },
 ];
 
 export const springCurves: Record<SpringFeel, string> = {
@@ -136,7 +178,13 @@ export function generateTheme(config: ThemeConfig): ThemeTokens {
   const darkOnBrand: Oklch = { l: 0.15, c: c * 0.15, h };
 
   const primaryLight: Oklch = { l: clamp(lightness, ...brandLimits.lightness), c, h };
-  const primaryDark: Oklch = { l: clamp(lightness + 0.14, 0.1, 0.95), c: c * 0.85, h };
+  // A lighter step in dark mode, but never so dark that links and tinted text in the brand
+  // colour disappear into the dark background (very dark brands become a light step).
+  const primaryDark: Oklch = {
+    l: clamp(Math.max(lightness + 0.14, 0.62), 0.1, 0.95),
+    c: c * 0.85,
+    h,
+  };
 
   const light: TokenSet = {
     radius: `${config.radius}rem`,
