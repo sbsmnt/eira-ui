@@ -7,11 +7,15 @@ import { ButtonShowcase } from "~/app/_components/button-showcase";
 import { CardShowcase } from "~/app/_components/card-showcase";
 import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
+import { CommandShowcase } from "~/app/_components/command-showcase";
+import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
 import { DialogShowcase } from "~/app/_components/dialog-showcase";
 import { DocsMobileNav, DocsSidebar } from "~/app/_components/docs-sidebar";
 import { DrawerShowcase } from "~/app/_components/drawer-showcase";
+import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
+import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
@@ -211,6 +215,30 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="dropdown-menu"
+            title="Dropdown menu"
+            description="A menu of actions or options that opens from a button, with groups, shortcuts, submenus, checkboxes and radios."
+          >
+            <DropdownMenuShowcase />
+          </DocSection>
+
+          <DocSection
+            id="context-menu"
+            title="Context menu"
+            description="The same menu, opened at the pointer with a right-click or a long press. Use it for shortcuts to actions that also live somewhere visible."
+          >
+            <ContextMenuShowcase />
+          </DocSection>
+
+          <DocSection
+            id="command"
+            title="Command"
+            description="A searchable list of commands, inline or as a ⌘K palette. Good for jumping around an app and for actions that are hard to find."
+          >
+            <CommandShowcase />
+          </DocSection>
+
+          <DocSection
             id="dialog"
             title="Dialog"
             description="A modal window for a focused task or a decision. The rest of the page waits until it closes."
@@ -262,6 +290,14 @@ export default function Home() {
             description="Short labels for status, categories and counts."
           >
             <BadgeShowcase />
+          </DocSection>
+
+          <DocSection
+            id="kbd"
+            title="Kbd"
+            description="Keyboard keys and shortcuts for menus, tooltips and help text."
+          >
+            <KbdShowcase />
           </DocSection>
 
           <DocSection

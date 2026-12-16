@@ -663,6 +663,66 @@
       ]
     },
     {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Menu of actions from a button: springs open, a highlight slides between items, checks draw in. Groups, shortcuts, submenus, checkbox and radio items.",
+      "dependencies": ["@radix-ui/react-dropdown-menu", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Right-click or long-press menu that opens at the pointer, with the same sliding highlight, submenus, checkbox and radio items as Dropdown Menu.",
+      "dependencies": ["@radix-ui/react-context-menu", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Searchable command list, inline or as a ⌘K palette: filters by text and keywords, eases its height to the results and slides a highlight to the active item.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/dialog", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keyboard keys and shortcuts in three sizes; with listen, a key presses down while it's held.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kbd.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
