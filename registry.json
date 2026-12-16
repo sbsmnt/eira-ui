@@ -1080,6 +1080,64 @@
       ]
     },
     {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A label for a checkbox, switch or radio beside its text; fades with a disabled control and links itself inside a Field.",
+      "registryDependencies": ["utils", "@eira/theme", "@eira/field"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Turns typed or pasted text into tags that pop in and glide aside; duplicates shake, Backspace arms then removes, and tags submit with the form.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/field", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tag-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "Drop zone that lifts while files are dragged over it, shakes when it turns files away, and lists picks with thumbnails and progress.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/field", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/file-upload.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-upload.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Schema-validated forms with no form library: Zod, Valibot or any Standard Schema. Checks on blur then as you type, focuses the first error and shows server errors.",
+      "registryDependencies": ["utils", "@eira/theme", "@eira/button", "@eira/field"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

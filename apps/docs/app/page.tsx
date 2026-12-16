@@ -22,12 +22,15 @@ import { DocsMobileNav, DocsSidebar } from "~/app/_components/docs-sidebar";
 import { DrawerShowcase } from "~/app/_components/drawer-showcase";
 import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
 import { EmptyShowcase } from "~/app/_components/empty-showcase";
+import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
+import { FormShowcase } from "~/app/_components/form-showcase";
 import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
 import { ItemShowcase } from "~/app/_components/item-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
+import { LabelShowcase } from "~/app/_components/label-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
 import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
@@ -50,6 +53,7 @@ import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
 import { SwitchShowcase } from "~/app/_components/switch-showcase";
 import { TableShowcase } from "~/app/_components/table-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
+import { TagInputShowcase } from "~/app/_components/tag-input-showcase";
 import { TextareaShowcase } from "~/app/_components/textarea-showcase";
 import { ToastShowcase } from "~/app/_components/toast-showcase";
 import { ToggleShowcase } from "~/app/_components/toggle-showcase";
@@ -174,6 +178,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="label"
+            title="Label"
+            description="For a checkbox, switch or radio with its text beside it. Inside a Field, FieldLabel does the same job."
+          >
+            <LabelShowcase />
+          </DocSection>
+
+          <DocSection
             id="textarea"
             title="Textarea"
             description="Multi-line text that can grow as you type. Like Input, it joins a Field and shakes when it turns invalid."
@@ -195,6 +207,22 @@ export default function Home() {
             description="One-time codes and PINs, one character per box, with paste and SMS autofill."
           >
             <OTPInputShowcase />
+          </DocSection>
+
+          <DocSection
+            id="tag-input"
+            title="Tag input"
+            description="Turns what you type or paste into tags, for topics, labels or recipients."
+          >
+            <TagInputShowcase />
+          </DocSection>
+
+          <DocSection
+            id="file-upload"
+            title="File upload"
+            description="Drop files on a zone or browse for them, with type and size limits and a list that can show upload progress."
+          >
+            <FileUploadShowcase />
           </DocSection>
 
           <DocSection
@@ -267,6 +295,14 @@ export default function Home() {
             description="For picking a value, or a range, where the rough position matters more than the exact number."
           >
             <SliderShowcase />
+          </DocSection>
+
+          <DocSection
+            id="form"
+            title="Form"
+            description="Forms checked against a schema from Zod, Valibot or any Standard Schema library. No form library needed."
+          >
+            <FormShowcase />
           </DocSection>
 
           <DocSection

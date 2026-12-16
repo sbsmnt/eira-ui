@@ -14,7 +14,7 @@
 
 ---
 
-Eira is 53 components and 401 animated icons built on Radix primitives, Tailwind CSS v4 and
+Eira is 57 components and 401 animated icons built on Radix primitives, Tailwind CSS v4 and
 Motion. Every interaction is designed, not just styled: menus spring open and a highlight
 slides between items, dialogs pulse when a choice is required, fields shake once when they
 turn invalid, and sorted table rows glide into place.
@@ -109,12 +109,13 @@ Eira installs into any Tailwind v4 app that uses the shadcn CLI (`pnpm dlx shadc
    Every component has an item named after its file: `accordion`, `alert`, `alert-dialog`,
    `aspect-ratio`, `avatar`, `badge`, `breadcrumb`, `button`, `button-group`, `calendar`,
    `card`, `carousel`, `checkbox`, `collapsible`, `combobox`, `command`, `context-menu`,
-   `date-picker`, `dialog`, `drawer`, `dropdown-menu`, `empty`, `field`, `hover-card`,
-   `input`, `input-group`, `item`, `kbd`, `list`, `menubar`, `navigation-menu`,
-   `number-input`, `otp-input`, `pagination`, `popover`, `progress`, `radio-group`,
-   `resizable`, `scroll-area`, `select`, `separator`, `sheet`, `sidebar`, `skeleton`,
-   `slider`, `spinner`, `switch`, `table`, `tabs`, `textarea`, `toast`, `toggle` and
-   `tooltip`. Dependencies come along automatically (`input` installs `field`, for example).
+   `date-picker`, `dialog`, `drawer`, `dropdown-menu`, `empty`, `field`, `file-upload`,
+   `form`, `hover-card`, `input`, `input-group`, `item`, `kbd`, `label`, `list`, `menubar`,
+   `navigation-menu`, `number-input`, `otp-input`, `pagination`, `popover`, `progress`,
+   `radio-group`, `resizable`, `scroll-area`, `select`, `separator`, `sheet`, `sidebar`,
+   `skeleton`, `slider`, `spinner`, `switch`, `table`, `tabs`, `tag-input`, `textarea`,
+   `toast`, `toggle` and `tooltip`. Dependencies come along automatically (`input`
+   installs `field`, for example).
 
    Animated icons are `icon-<name>` (for example `icon-bell`, `icon-trash-2`; each
    installs the `animated-icon` core into `components/ui/` and itself into `components/ui/icons/`).
