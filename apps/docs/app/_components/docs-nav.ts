@@ -31,6 +31,7 @@ import {
   type LucideIcon,
   MessageSquare,
   MessageSquareText,
+  MessagesSquare,
   MousePointerClick,
   OctagonAlert,
   PanelBottom,
@@ -46,6 +47,7 @@ import {
   Shapes,
   SlidersHorizontal,
   SquareCheck,
+  SquareCode,
   SquareMenu,
   SquareMousePointer,
   SquareSplitHorizontal,
@@ -59,6 +61,7 @@ import {
   TriangleAlert,
   Type,
   Upload,
+  Workflow,
 } from "lucide-react";
 
 /** One entry in the docs navigation: a section of the components page. */
@@ -76,6 +79,7 @@ export const components: SectionLink[] = [
   { id: "avatar", label: "Avatar", icon: CircleUser },
   { id: "badge", label: "Badge", icon: Tag },
   { id: "breadcrumb", label: "Breadcrumb", icon: ChevronsRight },
+  { id: "bubble", label: "Bubble", icon: MessagesSquare },
   { id: "button", label: "Button", icon: MousePointerClick },
   { id: "button-group", label: "Button group", icon: SquareSplitHorizontal },
   { id: "calendar", label: "Calendar", icon: Calendar },
@@ -83,6 +87,7 @@ export const components: SectionLink[] = [
   { id: "carousel", label: "Carousel", icon: GalleryHorizontal },
   { id: "chart", label: "Chart", icon: ChartColumn },
   { id: "checkbox", label: "Checkbox", icon: SquareCheck },
+  { id: "code-block", label: "Code block", icon: SquareCode },
   { id: "collapsible", label: "Collapsible", icon: ChevronsUpDown },
   { id: "combobox", label: "Combobox", icon: TextSearch },
   { id: "command", label: "Command", icon: Command },
@@ -126,6 +131,7 @@ export const components: SectionLink[] = [
   { id: "toast", label: "Toast", icon: BellRing },
   { id: "toggle", label: "Toggle", icon: Bold },
   { id: "tooltip", label: "Tooltip", icon: MessageSquareText },
+  { id: "trace", label: "Trace", icon: Workflow },
 ];
 
 export const navGroups: { label: string; items: SectionLink[] }[] = [

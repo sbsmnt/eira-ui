@@ -6,6 +6,7 @@ import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
 import { BreadcrumbShowcase } from "~/app/_components/breadcrumb-showcase";
+import { BubbleShowcase } from "~/app/_components/bubble-showcase";
 import { ButtonGroupShowcase } from "~/app/_components/button-group-showcase";
 import { ButtonShowcase } from "~/app/_components/button-showcase";
 import { CalendarShowcase } from "~/app/_components/calendar-showcase";
@@ -13,6 +14,7 @@ import { CardShowcase } from "~/app/_components/card-showcase";
 import { CarouselShowcase } from "~/app/_components/carousel-showcase";
 import { ChartShowcase } from "~/app/_components/chart-showcase";
 import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
+import { CodeBlockShowcase } from "~/app/_components/code-block-showcase";
 import { CollapsibleShowcase } from "~/app/_components/collapsible-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
 import { CommandShowcase } from "~/app/_components/command-showcase";
@@ -59,6 +61,7 @@ import { TextareaShowcase } from "~/app/_components/textarea-showcase";
 import { ToastShowcase } from "~/app/_components/toast-showcase";
 import { ToggleShowcase } from "~/app/_components/toggle-showcase";
 import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
+import { TraceShowcase } from "~/app/_components/trace-showcase";
 
 function Code({ children }: { children: string }) {
   return (
@@ -202,6 +205,14 @@ export default function Home() {
             <BreadcrumbShowcase />
           </DocSection>
 
+          <DocSection
+            id="bubble"
+            title="Bubble"
+            description="Chat messages grouped by sender, with a typing indicator and replies that stream in."
+          >
+            <BubbleShowcase />
+          </DocSection>
+
           <DocSection id="button" title="Button">
             <ButtonShowcase />
           </DocSection>
@@ -252,6 +263,14 @@ export default function Home() {
             description="For choosing any number of options, or agreeing to something before submitting."
           >
             <CheckboxShowcase />
+          </DocSection>
+
+          <DocSection
+            id="code-block"
+            title="Code block"
+            description="Highlighted code with a copy button, line numbers, marked lines and folding."
+          >
+            <CodeBlockShowcase />
           </DocSection>
 
           <DocSection
@@ -606,6 +625,14 @@ export default function Home() {
             description="Short labels on hover or keyboard focus, mostly for icon buttons. Keep anything someone needs to act on out of them."
           >
             <TooltipShowcase />
+          </DocSection>
+
+          <DocSection
+            id="trace"
+            title="Trace"
+            description="What an AI agent did on the way to its answer, step by step, as it happens."
+          >
+            <TraceShowcase />
           </DocSection>
 
           <DocSection
