@@ -3,6 +3,7 @@ import { AccordionShowcase } from "~/app/_components/accordion-showcase";
 import { AlertShowcase } from "~/app/_components/alert-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
+import { BreadcrumbShowcase } from "~/app/_components/breadcrumb-showcase";
 import { ButtonShowcase } from "~/app/_components/button-showcase";
 import { CardShowcase } from "~/app/_components/card-showcase";
 import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
@@ -18,10 +19,12 @@ import { InputShowcase } from "~/app/_components/input-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
+import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
+import { SeparatorShowcase } from "~/app/_components/separator-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
 import { SiteHeader } from "~/app/_components/site-header";
 import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
@@ -30,6 +33,7 @@ import { SwitchShowcase } from "~/app/_components/switch-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
 import { TextareaShowcase } from "~/app/_components/textarea-showcase";
 import { ToastShowcase } from "~/app/_components/toast-showcase";
+import { ToggleShowcase } from "~/app/_components/toggle-showcase";
 import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
 
 function Code({ children }: { children: string }) {
@@ -191,6 +195,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="toggle"
+            title="Toggle"
+            description="Buttons that stay pressed, alone or in groups where one or several can be on."
+          >
+            <ToggleShowcase />
+          </DocSection>
+
+          <DocSection
             id="slider"
             title="Slider"
             description="For picking a value, or a range, where the rough position matters more than the exact number."
@@ -301,6 +313,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="separator"
+            title="Separator"
+            description="A thin line between groups of content, across or down, with an optional label."
+          >
+            <SeparatorShowcase />
+          </DocSection>
+
+          <DocSection
             id="avatar"
             title="Avatar"
             description="A person's picture, with their initials while it loads or when there isn't one."
@@ -330,6 +350,22 @@ export default function Home() {
             description="Switch between views that share one place on the page."
           >
             <TabsShowcase />
+          </DocSection>
+
+          <DocSection
+            id="breadcrumb"
+            title="Breadcrumb"
+            description="The path from the top of a site to the current page, so people know where they are and can step back up."
+          >
+            <BreadcrumbShowcase />
+          </DocSection>
+
+          <DocSection
+            id="pagination"
+            title="Pagination"
+            description="Moves between pages of a long list, with the current page marked."
+          >
+            <PaginationShowcase />
           </DocSection>
 
           <DocSection
