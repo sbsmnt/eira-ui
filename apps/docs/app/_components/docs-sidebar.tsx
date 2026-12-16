@@ -15,13 +15,16 @@ import {
 } from "@eira/ui/components/sidebar";
 import { cn } from "@eira/ui/lib/utils";
 import {
+  BellRing,
   BookOpen,
+  ChevronsDownUp,
   ChevronsUpDown,
   CircleDot,
   CircleUser,
   CreditCard,
   Download,
   FolderKanban,
+  Gauge,
   Hash,
   LetterText,
   ListChecks,
@@ -41,6 +44,7 @@ import {
   TextCursorInput,
   TextSearch,
   ToggleRight,
+  TriangleAlert,
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -72,11 +76,15 @@ const groups: { label: string; items: SectionLink[] }[] = [
       { id: "tooltip", label: "Tooltip", icon: MessageSquareText },
       { id: "dialog", label: "Dialog", icon: SquareStack },
       { id: "drawer", label: "Drawer", icon: PanelBottom },
+      { id: "toast", label: "Toast", icon: BellRing },
+      { id: "alert", label: "Alert", icon: TriangleAlert },
       { id: "card", label: "Card", icon: CreditCard },
       { id: "badge", label: "Badge", icon: Tag },
       { id: "avatar", label: "Avatar", icon: CircleUser },
       { id: "skeleton", label: "Skeleton", icon: LoaderCircle },
+      { id: "progress", label: "Progress", icon: Gauge },
       { id: "tabs", label: "Tabs", icon: FolderKanban },
+      { id: "accordion", label: "Accordion", icon: ChevronsDownUp },
       { id: "list", label: "List", icon: ListChecks },
       { id: "sidebar", label: "Sidebar", icon: PanelLeft },
       { id: "icons", label: "Animated icons", icon: Shapes },

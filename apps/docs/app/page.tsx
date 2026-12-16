@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AccordionShowcase } from "~/app/_components/accordion-showcase";
+import { AlertShowcase } from "~/app/_components/alert-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
 import { ButtonShowcase } from "~/app/_components/button-showcase";
@@ -13,6 +15,7 @@ import { InputShowcase } from "~/app/_components/input-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
+import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
@@ -22,6 +25,7 @@ import { SliderShowcase } from "~/app/_components/slider-showcase";
 import { SwitchShowcase } from "~/app/_components/switch-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
 import { TextareaShowcase } from "~/app/_components/textarea-showcase";
+import { ToastShowcase } from "~/app/_components/toast-showcase";
 import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
 
 function Code({ children }: { children: string }) {
@@ -223,6 +227,28 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="toast"
+            title="Toast"
+            description={
+              <>
+                Short messages about something that just happened. Add{" "}
+                <code>&lt;Toaster /&gt;</code> once near the root of the app, then call{" "}
+                <code>toast()</code> from anywhere.
+              </>
+            }
+          >
+            <ToastShowcase />
+          </DocSection>
+
+          <DocSection
+            id="alert"
+            title="Alert"
+            description="Messages that stay on the page until they're dealt with. For brief confirmations, use a toast."
+          >
+            <AlertShowcase />
+          </DocSection>
+
+          <DocSection
             id="card"
             title="Card"
             description="A surface that groups related content, with slots for a header, an action, content and a footer."
@@ -255,11 +281,27 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="progress"
+            title="Progress"
+            description="How far a task has got, as a bar or a ring. For content that's loading, use Skeleton."
+          >
+            <ProgressShowcase />
+          </DocSection>
+
+          <DocSection
             id="tabs"
             title="Tabs"
             description="Switch between views that share one place on the page."
           >
             <TabsShowcase />
+          </DocSection>
+
+          <DocSection
+            id="accordion"
+            title="Accordion"
+            description="Sections that open and close in place, for FAQs, settings and long details."
+          >
+            <AccordionShowcase />
           </DocSection>
 
           <DocSection
