@@ -5,11 +5,13 @@ import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
 import { BreadcrumbShowcase } from "~/app/_components/breadcrumb-showcase";
 import { ButtonShowcase } from "~/app/_components/button-showcase";
+import { CalendarShowcase } from "~/app/_components/calendar-showcase";
 import { CardShowcase } from "~/app/_components/card-showcase";
 import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
 import { CommandShowcase } from "~/app/_components/command-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
+import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
 import { DialogShowcase } from "~/app/_components/dialog-showcase";
 import { DocsMobileNav, DocsSidebar } from "~/app/_components/docs-sidebar";
 import { DrawerShowcase } from "~/app/_components/drawer-showcase";
@@ -19,6 +21,7 @@ import { InputShowcase } from "~/app/_components/input-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
+import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
 import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
@@ -29,6 +32,7 @@ import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
 import { SiteHeader } from "~/app/_components/site-header";
 import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
 import { SliderShowcase } from "~/app/_components/slider-showcase";
+import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
 import { SwitchShowcase } from "~/app/_components/switch-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
 import { TextareaShowcase } from "~/app/_components/textarea-showcase";
@@ -155,6 +159,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="otp-input"
+            title="OTP input"
+            description="One-time codes and PINs, one character per box, with paste and SMS autofill."
+          >
+            <OTPInputShowcase />
+          </DocSection>
+
+          <DocSection
             id="select"
             title="Select"
             description="For choosing one option from a short, fixed list. For long lists that people search, use Combobox."
@@ -168,6 +180,22 @@ export default function Home() {
             description="A select you can type into, for lists too long to scroll through. Built on Popover."
           >
             <ComboboxShowcase />
+          </DocSection>
+
+          <DocSection
+            id="date-picker"
+            title="Date picker"
+            description="A field that opens a calendar to pick a date or a range of dates."
+          >
+            <DatePickerShowcase />
+          </DocSection>
+
+          <DocSection
+            id="calendar"
+            title="Calendar"
+            description="A month grid for picking a day or a range, in any language, with no date library."
+          >
+            <CalendarShowcase />
           </DocSection>
 
           <DocSection
@@ -334,6 +362,14 @@ export default function Home() {
             description="Placeholders shaped like the content that's loading, so the page doesn't jump when it arrives."
           >
             <SkeletonShowcase />
+          </DocSection>
+
+          <DocSection
+            id="spinner"
+            title="Spinner"
+            description="Shows that something is loading when you can't say how long it will take."
+          >
+            <SpinnerShowcase />
           </DocSection>
 
           <DocSection
