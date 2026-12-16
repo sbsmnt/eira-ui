@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { AccordionShowcase } from "~/app/_components/accordion-showcase";
 import { AlertShowcase } from "~/app/_components/alert-showcase";
+import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
 import { BreadcrumbShowcase } from "~/app/_components/breadcrumb-showcase";
 import { ButtonShowcase } from "~/app/_components/button-showcase";
 import { CalendarShowcase } from "~/app/_components/calendar-showcase";
 import { CardShowcase } from "~/app/_components/card-showcase";
+import { CarouselShowcase } from "~/app/_components/carousel-showcase";
 import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
+import { CollapsibleShowcase } from "~/app/_components/collapsible-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
 import { CommandShowcase } from "~/app/_components/command-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
@@ -27,6 +30,7 @@ import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
+import { ResizableShowcase } from "~/app/_components/resizable-showcase";
 import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SeparatorShowcase } from "~/app/_components/separator-showcase";
@@ -360,6 +364,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="aspect-ratio"
+            title="Aspect ratio"
+            description="Keeps media at a fixed shape as the width changes."
+          >
+            <AspectRatioShowcase />
+          </DocSection>
+
+          <DocSection
             id="avatar"
             title="Avatar"
             description="A person's picture, with their initials while it loads or when there isn't one."
@@ -424,6 +436,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="collapsible"
+            title="Collapsible"
+            description="Shows and hides one section in place, such as a longer list or advanced settings."
+          >
+            <CollapsibleShowcase />
+          </DocSection>
+
+          <DocSection
             id="list"
             title="List"
             description="Lists whose items animate in, out and into new positions, so changes are easy to follow."
@@ -445,6 +465,22 @@ export default function Home() {
             description="A scrolling box with slim scrollbars that look the same everywhere, and soft fades at the edges."
           >
             <ScrollAreaShowcase />
+          </DocSection>
+
+          <DocSection
+            id="resizable"
+            title="Resizable"
+            description="Panels with handles between them that you drag to resize."
+          >
+            <ResizableShowcase />
+          </DocSection>
+
+          <DocSection
+            id="carousel"
+            title="Carousel"
+            description="A row of slides you swipe, drag or step through."
+          >
+            <CarouselShowcase />
           </DocSection>
 
           <DocSection

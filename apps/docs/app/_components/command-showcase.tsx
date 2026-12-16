@@ -94,6 +94,7 @@ const sections = [
   ["badge", "Badge"],
   ["kbd", "Kbd"],
   ["separator", "Separator"],
+  ["aspect-ratio", "Aspect ratio"],
   ["avatar", "Avatar"],
   ["spinner", "Spinner"],
   ["progress", "Progress"],
@@ -101,8 +102,11 @@ const sections = [
   ["breadcrumb", "Breadcrumb"],
   ["pagination", "Pagination"],
   ["accordion", "Accordion"],
+  ["collapsible", "Collapsible"],
   ["table", "Table"],
   ["scroll-area", "Scroll area"],
+  ["resizable", "Resizable"],
+  ["carousel", "Carousel"],
   ["sidebar", "Sidebar"],
 ] as const;
 
