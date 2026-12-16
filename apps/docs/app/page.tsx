@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AccordionShowcase } from "~/app/_components/accordion-showcase";
+import { AlertDialogShowcase } from "~/app/_components/alert-dialog-showcase";
 import { AlertShowcase } from "~/app/_components/alert-showcase";
 import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
@@ -24,6 +25,8 @@ import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
+import { MenubarShowcase } from "~/app/_components/menubar-showcase";
+import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
 import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
 import { PaginationShowcase } from "~/app/_components/pagination-showcase";
@@ -34,6 +37,7 @@ import { ResizableShowcase } from "~/app/_components/resizable-showcase";
 import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SeparatorShowcase } from "~/app/_components/separator-showcase";
+import { SheetShowcase } from "~/app/_components/sheet-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
 import { SiteHeader } from "~/app/_components/site-header";
 import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
@@ -286,6 +290,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="menubar"
+            title="Menubar"
+            description="A bar of menus, like an app's File, Edit and View."
+          >
+            <MenubarShowcase />
+          </DocSection>
+
+          <DocSection
             id="command"
             title="Command"
             description="A searchable list of commands, inline or as a ⌘K palette. Good for jumping around an app and for actions that are hard to find."
@@ -302,11 +314,27 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="alert-dialog"
+            title="Alert dialog"
+            description="Asks for confirmation before something that can't easily be undone."
+          >
+            <AlertDialogShowcase />
+          </DocSection>
+
+          <DocSection
             id="drawer"
             title="Drawer"
             description="A panel that slides in from an edge of the screen and closes with a drag, like a native sheet."
           >
             <DrawerShowcase />
+          </DocSection>
+
+          <DocSection
+            id="sheet"
+            title="Sheet"
+            description="A side panel for settings, details or navigation."
+          >
+            <SheetShowcase />
           </DocSection>
 
           <DocSection
@@ -409,6 +437,14 @@ export default function Home() {
             description="Switch between views that share one place on the page."
           >
             <TabsShowcase />
+          </DocSection>
+
+          <DocSection
+            id="navigation-menu"
+            title="Navigation menu"
+            description="A site's top navigation, with panels of links that open on hover."
+          >
+            <NavigationMenuShowcase />
           </DocSection>
 
           <DocSection

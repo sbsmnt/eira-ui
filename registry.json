@@ -960,6 +960,66 @@
       ]
     },
     {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Confirmation dialog that pulses instead of closing on an outside click, pops its icon in, and waits with a spinner while an async action runs, shaking if it fails.",
+      "dependencies": ["@radix-ui/react-alert-dialog", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/button", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Side panel that slides in from the right by default: Drawer under shadcn's Sheet names, so it can be dragged back to close.",
+      "dependencies": [],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/drawer"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "App-style bar of menus with a highlight that slides along the bar, spring-open menus, sliding item highlights and self-drawing checks.",
+      "dependencies": ["@radix-ui/react-menubar", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Site navigation whose shared panel frame eases to each panel's size, slides panels in from the direction you moved, and glides a pill along the bar.",
+      "dependencies": ["@radix-ui/react-navigation-menu", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
