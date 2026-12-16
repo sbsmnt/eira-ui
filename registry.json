@@ -1313,6 +1313,51 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Pick a colour by eye, by hex or from swatches: a saturation square, hue and opacity sliders, an eyedropper, and full keyboard support.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/popover"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/color-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/color-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "A segmented time field with typed digits, arrow keys and rolling digits, plus columns of hours and minutes to pick from.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/popover"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/time-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Number Ticker",
+      "description": "A number whose digits roll on reels to each new value, formatted with Intl.NumberFormat for any locale or currency.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/number-ticker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/number-ticker.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

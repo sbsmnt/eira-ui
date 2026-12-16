@@ -16,6 +16,7 @@ import { ChartShowcase } from "~/app/_components/chart-showcase";
 import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
 import { CodeBlockShowcase } from "~/app/_components/code-block-showcase";
 import { CollapsibleShowcase } from "~/app/_components/collapsible-showcase";
+import { ColorPickerShowcase } from "~/app/_components/color-picker-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
 import { CommandShowcase } from "~/app/_components/command-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
@@ -40,6 +41,7 @@ import { ListShowcase } from "~/app/_components/list-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
 import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
+import { NumberTickerShowcase } from "~/app/_components/number-ticker-showcase";
 import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
 import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
@@ -63,6 +65,7 @@ import { TableShowcase } from "~/app/_components/table-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
 import { TagInputShowcase } from "~/app/_components/tag-input-showcase";
 import { TextareaShowcase } from "~/app/_components/textarea-showcase";
+import { TimePickerShowcase } from "~/app/_components/time-picker-showcase";
 import { TimelineShowcase } from "~/app/_components/timeline-showcase";
 import { ToastShowcase } from "~/app/_components/toast-showcase";
 import { ToggleShowcase } from "~/app/_components/toggle-showcase";
@@ -303,6 +306,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="color-picker"
+            title="Color picker"
+            description="Pick a colour by eye, by hex or from swatches, with optional opacity and an eyedropper."
+          >
+            <ColorPickerShowcase />
+          </DocSection>
+
+          <DocSection
             id="combobox"
             title="Combobox"
             description="A select you can type into, for lists too long to scroll through. Built on Popover."
@@ -472,6 +483,14 @@ export default function Home() {
             description="For quantities, prices and measurements. Shows the number formatted for the locale, and plain digits while you edit."
           >
             <NumberInputShowcase />
+          </DocSection>
+
+          <DocSection
+            id="number-ticker"
+            title="Number ticker"
+            description="A number whose digits roll to each new value, in any format or locale."
+          >
+            <NumberTickerShowcase />
           </DocSection>
 
           <DocSection
@@ -648,6 +667,14 @@ export default function Home() {
             description="Multi-line text that can grow as you type. Like Input, it joins a Field and shakes when it turns invalid."
           >
             <TextareaShowcase />
+          </DocSection>
+
+          <DocSection
+            id="time-picker"
+            title="Time picker"
+            description="A time of day, typed part by part or picked from a list."
+          >
+            <TimePickerShowcase />
           </DocSection>
 
           <DocSection
