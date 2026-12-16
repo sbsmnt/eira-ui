@@ -28,17 +28,19 @@ function CopyButton({ value }: { value: string }) {
         setTimeout(() => setCopied(false), 1400);
       }}
     >
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={copied ? "done" : "copy"}
-          initial={{ scale: 0.4, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.4, opacity: 0 }}
-          className="flex"
-        >
-          {copied ? <Check className="text-primary" /> : <Copy />}
-        </motion.span>
-      </AnimatePresence>
+      <span className="grid place-items-center [&>*]:col-start-1 [&>*]:row-start-1">
+        <AnimatePresence initial={false}>
+          <motion.span
+            key={copied ? "done" : "copy"}
+            initial={{ scale: 0.4, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.4, opacity: 0 }}
+            className="flex"
+          >
+            {copied ? <Check className="text-primary" /> : <Copy />}
+          </motion.span>
+        </AnimatePresence>
+      </span>
     </InputGroupButton>
   );
 }

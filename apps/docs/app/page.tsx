@@ -19,6 +19,7 @@ import { CollapsibleShowcase } from "~/app/_components/collapsible-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
 import { CommandShowcase } from "~/app/_components/command-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
+import { DataTableShowcase } from "~/app/_components/data-table-showcase";
 import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
 import { DialogShowcase } from "~/app/_components/dialog-showcase";
 import { DocsMobileNav, DocsSidebar } from "~/app/_components/docs-sidebar";
@@ -31,6 +32,7 @@ import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
+import { InstallCommand } from "~/app/_components/install-command";
 import { ItemShowcase } from "~/app/_components/item-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { LabelShowcase } from "~/app/_components/label-showcase";
@@ -42,6 +44,7 @@ import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
 import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
+import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
 import { ResizableShowcase } from "~/app/_components/resizable-showcase";
 import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
@@ -53,6 +56,7 @@ import { SiteHeader } from "~/app/_components/site-header";
 import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
 import { SliderShowcase } from "~/app/_components/slider-showcase";
 import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
+import { StepperShowcase } from "~/app/_components/stepper-showcase";
 import { SwitchShowcase } from "~/app/_components/switch-showcase";
 import { TableShowcase } from "~/app/_components/table-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
@@ -82,10 +86,24 @@ function DocSection({
   description?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  // Every section but the guides is a registry item with the same name.
+  const installable = id !== "install" && id !== "icons";
   return (
     <section id={id} className="scroll-mt-32 lg:scroll-mt-20 pt-16 first:pt-0">
       <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
       {description && <p className="mt-2 max-w-3xl text-muted-foreground">{description}</p>}
+      {installable && (
+        <div className="mt-4">
+          <InstallCommand name={id} />
+          <p className="mt-2 text-xs text-muted-foreground">
+            Needs the <code>@eira</code> registry set up first; see{" "}
+            <a href="#install" className="underline underline-offset-2 hover:text-foreground">
+              Install
+            </a>
+            .
+          </p>
+        </div>
+      )}
       <div className="mt-6">{children}</div>
     </section>
   );
@@ -136,14 +154,14 @@ export default function Home() {
                   2. Apply the Eira theme. This replaces the app's colour palette and adds the
                   radius and motion tokens:
                 </p>
-                <Code>pnpm dlx shadcn add @eira/theme</Code>
+                <Code>pnpm dlx shadcn@latest add @eira/theme</Code>
               </li>
               <li>
                 <p className="text-muted-foreground">
                   3. Add components. Skip step 2 and they take on your app's own colours instead.
                 </p>
                 <Code>
-                  pnpm dlx shadcn add @eira/button @eira/input @eira/checkbox @eira/icon-bell
+                  pnpm dlx shadcn@latest add @eira/button @eira/input @eira/checkbox @eira/icon-bell
                 </Code>
               </li>
             </ol>
@@ -303,6 +321,14 @@ export default function Home() {
             description="The same menu, opened at the pointer with a right-click or a long press. Use it for shortcuts to actions that also live somewhere visible."
           >
             <ContextMenuShowcase />
+          </DocSection>
+
+          <DocSection
+            id="data-table"
+            title="Data table"
+            description="Records to search, sort, filter, select and page through."
+          >
+            <DataTableShowcase />
           </DocSection>
 
           <DocSection
@@ -478,6 +504,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="prompt-input"
+            title="Prompt input"
+            description="The message box of an AI chat, with attachments and a send button that becomes stop."
+          >
+            <PromptInputShowcase />
+          </DocSection>
+
+          <DocSection
             id="radio-group"
             title="Radio group"
             description="For choosing exactly one of a few options that should all stay visible."
@@ -555,6 +589,14 @@ export default function Home() {
             description="Shows that something is loading when you can't say how long it will take."
           >
             <SpinnerShowcase />
+          </DocSection>
+
+          <DocSection
+            id="stepper"
+            title="Stepper"
+            description="Progress through a wizard or checkout, one numbered step at a time."
+          >
+            <StepperShowcase />
           </DocSection>
 
           <DocSection

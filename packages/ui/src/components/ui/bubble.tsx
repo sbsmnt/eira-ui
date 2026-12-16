@@ -53,7 +53,7 @@ type BubbleGroupProps = React.ComponentProps<"div"> & {
   name?: React.ReactNode;
   /** When the messages were sent, as text ("09:41") or an element such as <time>. */
   time?: React.ReactNode;
-  /** Shown under the last bubble, such as "Read" or "Sending…". */
+  /** Shown under the last bubble, such as "Read" or "Delivered". */
   status?: React.ReactNode;
 };
 
@@ -115,7 +115,7 @@ function BubbleGroup({
 
 const bubbleVariants = cva(
   [
-    "relative w-fit max-w-[min(80%,40rem)] px-3.5 py-2 text-sm leading-relaxed break-words",
+    "relative w-fit max-w-[min(80%,40rem)] px-3.5 py-2 text-sm leading-relaxed break-words whitespace-pre-wrap",
     // Bubbles in a stack share tighter corners on the sender's side.
     "rounded-2xl",
   ],

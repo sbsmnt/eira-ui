@@ -1213,6 +1213,61 @@
       ]
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Records with search, sorting, filters, row selection with an action bar, column visibility and pages. Rows glide when sorted and slide in when paged.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/table",
+        "@eira/checkbox",
+        "@eira/input",
+        "@eira/button",
+        "@eira/dropdown-menu",
+        "@eira/pagination"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Numbered steps for a wizard or checkout, horizontal or vertical. Lines fill as you pass a step and finished steps draw a check.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stepper.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "description": "The message box of an AI chat: grows as you type, Enter to send, attachments, a toolbar, and a send button that morphs into stop while a reply streams.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prompt-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prompt-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

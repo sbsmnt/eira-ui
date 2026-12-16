@@ -124,18 +124,20 @@ function PasswordDemo() {
             onClick={() => setVisible(!visible)}
             className="grid size-7 cursor-pointer place-items-center overflow-hidden rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground"
           >
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span
-                key={visible ? "hide" : "show"}
-                initial={{ opacity: 0, rotate: -45, scale: 0.6 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 45, scale: 0.6 }}
-                transition={spring.snappy}
-                className="grid place-items-center"
-              >
-                {visible ? <EyeOff /> : <Eye />}
-              </motion.span>
-            </AnimatePresence>
+            <span className="grid place-items-center [&>*]:col-start-1 [&>*]:row-start-1">
+              <AnimatePresence initial={false}>
+                <motion.span
+                  key={visible ? "hide" : "show"}
+                  initial={{ opacity: 0, rotate: -45, scale: 0.6 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 45, scale: 0.6 }}
+                  transition={spring.snappy}
+                  className="grid place-items-center"
+                >
+                  {visible ? <EyeOff /> : <Eye />}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </button>
         }
       />

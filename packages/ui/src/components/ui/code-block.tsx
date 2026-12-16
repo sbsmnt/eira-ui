@@ -129,37 +129,40 @@ function CodeBlockCopyButton({
       )}
       {...props}
     >
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.svg
-          key={copied ? "check" : "copy"}
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ scale: 0.4, opacity: 0, rotate: copied ? -45 : 0 }}
-          animate={{ scale: 1, opacity: 1, rotate: 0 }}
-          exit={{ scale: 0.4, opacity: 0 }}
-          transition={spring.bouncy}
-          className={cn("size-3.5", copied && "text-primary")}
-        >
-          {copied ? (
-            <motion.path
-              d="M20 6 9 17l-5-5"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: duration.base, ease: ease.smooth }}
-            />
-          ) : (
-            <>
-              <rect width="14" height="14" x="8" y="8" rx="2" />
-              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-            </>
-          )}
-        </motion.svg>
-      </AnimatePresence>
+      {/* Both icons share one grid cell, so the leaving and arriving ones stay centred. */}
+      <span className="grid place-items-center [&>*]:col-start-1 [&>*]:row-start-1">
+        <AnimatePresence initial={false}>
+          <motion.svg
+            key={copied ? "check" : "copy"}
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ scale: 0.4, opacity: 0, rotate: copied ? -45 : 0 }}
+            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+            exit={{ scale: 0.4, opacity: 0 }}
+            transition={spring.bouncy}
+            className={cn("size-3.5", copied && "text-primary")}
+          >
+            {copied ? (
+              <motion.path
+                d="M20 6 9 17l-5-5"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: duration.base, ease: ease.smooth }}
+              />
+            ) : (
+              <>
+                <rect width="14" height="14" x="8" y="8" rx="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </>
+            )}
+          </motion.svg>
+        </AnimatePresence>
+      </span>
     </button>
   );
 }
