@@ -1,13 +1,35 @@
-# Eira
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
+    <img src=".github/assets/logo-light.svg" alt="Eira logo" width="72" height="72">
+  </picture>
+</p>
 
-A motion-first React design system. Components share one set of colour and motion tokens,
-respect `prefers-reduced-motion`, and are distributed as a
-[shadcn-compatible registry](https://ui.shadcn.com/docs/registry): you copy the source into
-your app and own it.
+<h1 align="center">Eira</h1>
+
+<p align="center">
+  <strong>React components that move with intent.</strong><br>
+  A motion-first design system you install with the shadcn CLI and own outright.
+</p>
+
+---
+
+Eira is 53 components and 401 animated icons built on Radix primitives, Tailwind CSS v4 and
+Motion. Every interaction is designed, not just styled: menus spring open and a highlight
+slides between items, dialogs pulse when a choice is required, fields shake once when they
+turn invalid, and sorted table rows glide into place.
+
+- **One set of tokens.** Colour, radius and motion all come from CSS variables, so a theme
+  changes the palette, the corners and the feel of every animation at once.
+- **Accessible by default.** Keyboard support, focus management and ARIA come from Radix or are
+  built in, and every animation respects `prefers-reduced-motion`.
+- **Yours to change.** Components ship as source through a
+  [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). They land in your
+  `components/ui/` folder, not in `node_modules`.
+- **A theme playground.** Tune hue, contrast, radius and spring feel against real components
+  in light and dark mode, with WCAG contrast checks, then export the result.
 
 > *Eira* (Portuguese): the flat stone floor where the harvest work gets done.
-
-Source: [github.com/sbsmnt/eira-ui](https://github.com/sbsmnt/eira-ui)
 
 ## Stack
 
@@ -84,8 +106,17 @@ Eira installs into any Tailwind v4 app that uses the shadcn CLI (`pnpm dlx shadc
    pnpm dlx shadcn add @eira/button @eira/input
    ```
 
-   Available: `button`, `field`, `input` (installs `field` too), `sidebar`, `motion`, `theme`,
-   and animated icons as `icon-<name>` (for example `icon-bell`, `icon-trash-2`; each
+   Every component has an item named after its file: `accordion`, `alert`, `alert-dialog`,
+   `aspect-ratio`, `avatar`, `badge`, `breadcrumb`, `button`, `button-group`, `calendar`,
+   `card`, `carousel`, `checkbox`, `collapsible`, `combobox`, `command`, `context-menu`,
+   `date-picker`, `dialog`, `drawer`, `dropdown-menu`, `empty`, `field`, `hover-card`,
+   `input`, `input-group`, `item`, `kbd`, `list`, `menubar`, `navigation-menu`,
+   `number-input`, `otp-input`, `pagination`, `popover`, `progress`, `radio-group`,
+   `resizable`, `scroll-area`, `select`, `separator`, `sheet`, `sidebar`, `skeleton`,
+   `slider`, `spinner`, `switch`, `table`, `tabs`, `textarea`, `toast`, `toggle` and
+   `tooltip`. Dependencies come along automatically (`input` installs `field`, for example).
+
+   Animated icons are `icon-<name>` (for example `icon-bell`, `icon-trash-2`; each
    installs the `animated-icon` core into `components/ui/` and itself into `components/ui/icons/`).
 
 Step 2 is optional. Every component depends on `@eira/theme`, so installing one adds the

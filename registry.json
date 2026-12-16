@@ -1020,6 +1020,66 @@
       ]
     },
     {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joins buttons, inputs and text into one control with shared borders; the active button rises above the seams and presses dip instead of shrinking.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/button-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "A text field with prefixes, units, icons, buttons or a textarea toolbar; the group takes the focus ring and shakes as one when its Field turns invalid.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/button", "@eira/field"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/input-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Empty state whose icon pops in and text rises in one after another, with an optional gently floating icon.",
+      "dependencies": ["class-variance-authority", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/empty.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Rows of media, text and actions; linked rows lift with a nudging chevron, and actions can slide in on hover or focus.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/item.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

@@ -11,6 +11,30 @@ const links = [
   { href: "/themes", label: "Theme playground" },
 ] as const;
 
+/**
+ * The mark from app/icon.svg, drawn with the theme's colours so it follows the light/dark
+ * toggle and the theme playground. The accent block slides out a little on hover.
+ */
+function Logo() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-5 shrink-0 overflow-visible">
+      <g className="fill-foreground">
+        <rect x="2" y="1" width="6" height="4" />
+        <rect x="2" y="6" width="9" height="4" />
+        <rect x="2" y="11" width="4" height="4" />
+        <rect x="7" y="11" width="7" height="4" />
+      </g>
+      <rect
+        x="9"
+        y="1"
+        width="5"
+        height="4"
+        className="fill-primary [transition:translate_var(--duration-slow)_var(--ease-spring)] group-hover:translate-x-px group-hover:-translate-y-px"
+      />
+    </svg>
+  );
+}
+
 export function SiteHeader({ wide = false }: { wide?: boolean }) {
   const pathname = usePathname();
 
@@ -23,7 +47,8 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
         )}
       >
         <div className="flex min-w-0 items-center gap-3 sm:gap-6">
-          <Link href="/" className="font-semibold tracking-tight">
+          <Link href="/" className="group flex items-center gap-2 font-semibold tracking-tight">
+            <Logo />
             eira
           </Link>
           <nav className="flex items-center gap-1 text-sm">

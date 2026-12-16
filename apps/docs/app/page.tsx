@@ -6,6 +6,7 @@ import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
 import { BreadcrumbShowcase } from "~/app/_components/breadcrumb-showcase";
+import { ButtonGroupShowcase } from "~/app/_components/button-group-showcase";
 import { ButtonShowcase } from "~/app/_components/button-showcase";
 import { CalendarShowcase } from "~/app/_components/calendar-showcase";
 import { CardShowcase } from "~/app/_components/card-showcase";
@@ -20,9 +21,12 @@ import { DialogShowcase } from "~/app/_components/dialog-showcase";
 import { DocsMobileNav, DocsSidebar } from "~/app/_components/docs-sidebar";
 import { DrawerShowcase } from "~/app/_components/drawer-showcase";
 import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
+import { EmptyShowcase } from "~/app/_components/empty-showcase";
 import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
+import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
+import { ItemShowcase } from "~/app/_components/item-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
@@ -142,6 +146,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="button-group"
+            title="Button group"
+            description="Joins related buttons into one control, like a split button or a toolbar segment."
+          >
+            <ButtonGroupShowcase />
+          </DocSection>
+
+          <DocSection
             id="input"
             title="Input & Field"
             description={
@@ -151,6 +163,14 @@ export default function Home() {
             }
           >
             <InputShowcase />
+          </DocSection>
+
+          <DocSection
+            id="input-group"
+            title="Input group"
+            description="A text field with prefixes, units, icons, buttons or a toolbar attached."
+          >
+            <InputGroupShowcase />
           </DocSection>
 
           <DocSection
@@ -368,6 +388,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="empty"
+            title="Empty"
+            description="What to show when there's nothing there yet."
+          >
+            <EmptyShowcase />
+          </DocSection>
+
+          <DocSection
             id="badge"
             title="Badge"
             description="Short labels for status, categories and counts."
@@ -477,6 +505,14 @@ export default function Home() {
             description="Shows and hides one section in place, such as a longer list or advanced settings."
           >
             <CollapsibleShowcase />
+          </DocSection>
+
+          <DocSection
+            id="item"
+            title="Item"
+            description="A row of media, text and actions, the building block of settings and file lists."
+          >
+            <ItemShowcase />
           </DocSection>
 
           <DocSection

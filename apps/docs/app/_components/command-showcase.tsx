@@ -71,7 +71,9 @@ function InlineDemo() {
 
 const sections = [
   ["button", "Button"],
+  ["button-group", "Button group"],
   ["input", "Input & Field"],
+  ["input-group", "Input group"],
   ["select", "Select"],
   ["otp-input", "OTP input"],
   ["combobox", "Combobox"],
@@ -94,6 +96,7 @@ const sections = [
   ["toast", "Toast"],
   ["alert", "Alert"],
   ["card", "Card"],
+  ["empty", "Empty"],
   ["badge", "Badge"],
   ["kbd", "Kbd"],
   ["separator", "Separator"],
@@ -107,6 +110,7 @@ const sections = [
   ["pagination", "Pagination"],
   ["accordion", "Accordion"],
   ["collapsible", "Collapsible"],
+  ["item", "Item"],
   ["table", "Table"],
   ["scroll-area", "Scroll area"],
   ["resizable", "Resizable"],
