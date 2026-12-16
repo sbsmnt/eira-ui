@@ -83,6 +83,7 @@ const sections = [
   ["slider", "Slider"],
   ["popover", "Popover"],
   ["tooltip", "Tooltip"],
+  ["hover-card", "Hover card"],
   ["dropdown-menu", "Dropdown menu"],
   ["context-menu", "Context menu"],
   ["dialog", "Dialog"],
@@ -100,6 +101,8 @@ const sections = [
   ["breadcrumb", "Breadcrumb"],
   ["pagination", "Pagination"],
   ["accordion", "Accordion"],
+  ["table", "Table"],
+  ["scroll-area", "Scroll area"],
   ["sidebar", "Sidebar"],
 ] as const;
 

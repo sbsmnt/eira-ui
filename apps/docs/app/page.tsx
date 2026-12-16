@@ -16,6 +16,7 @@ import { DialogShowcase } from "~/app/_components/dialog-showcase";
 import { DocsMobileNav, DocsSidebar } from "~/app/_components/docs-sidebar";
 import { DrawerShowcase } from "~/app/_components/drawer-showcase";
 import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
+import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
@@ -26,6 +27,7 @@ import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
+import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SeparatorShowcase } from "~/app/_components/separator-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
@@ -34,6 +36,7 @@ import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
 import { SliderShowcase } from "~/app/_components/slider-showcase";
 import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
 import { SwitchShowcase } from "~/app/_components/switch-showcase";
+import { TableShowcase } from "~/app/_components/table-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
 import { TextareaShowcase } from "~/app/_components/textarea-showcase";
 import { ToastShowcase } from "~/app/_components/toast-showcase";
@@ -255,6 +258,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="hover-card"
+            title="Hover card"
+            description="A preview that opens while the pointer rests on a link, such as a profile behind an @mention."
+          >
+            <HoverCardShowcase />
+          </DocSection>
+
+          <DocSection
             id="dropdown-menu"
             title="Dropdown menu"
             description="A menu of actions or options that opens from a button, with groups, shortcuts, submenus, checkboxes and radios."
@@ -418,6 +429,22 @@ export default function Home() {
             description="Lists whose items animate in, out and into new positions, so changes are easy to follow."
           >
             <ListShowcase />
+          </DocSection>
+
+          <DocSection
+            id="table"
+            title="Table"
+            description="Rows of data with sortable columns and row selection."
+          >
+            <TableShowcase />
+          </DocSection>
+
+          <DocSection
+            id="scroll-area"
+            title="Scroll area"
+            description="A scrolling box with slim scrollbars that look the same everywhere, and soft fades at the edges."
+          >
+            <ScrollAreaShowcase />
           </DocSection>
 
           <DocSection
