@@ -1,15 +1,29 @@
 "use client";
 
+import { Badge } from "@eira/ui/components/badge";
 import { Button } from "@eira/ui/components/button";
+import { Checkbox } from "@eira/ui/components/checkbox";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@eira/ui/components/field";
 import { Input } from "@eira/ui/components/input";
+import { Label } from "@eira/ui/components/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@eira/ui/components/select";
+import { Switch } from "@eira/ui/components/switch";
 import { spring } from "@eira/ui/lib/motion";
 import { cn } from "@eira/ui/lib/utils";
 import { type TokenSet, toStyleVariables } from "@eira/ui/theme/generate";
 import { Bell, Check, Mail, Sparkles, X } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useId, useState } from "react";
+import { createContext, useContext, useId, useState } from "react";
 import { EasingCurve } from "./easing-curve";
+
+/** The preview's root element, so popups can open inside it and keep its colours. */
+const PreviewRoot = createContext<HTMLElement | null>(null);
 
 type PreviewProps = {
   tokens: TokenSet;
@@ -26,10 +40,12 @@ export function ThemePreview({ tokens, mode, reducedMotion }: PreviewProps) {
     ...toStyleVariables(tokens),
     colorScheme: mode,
   } as React.CSSProperties;
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
 
   return (
     <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
       <div
+        ref={setRoot}
         style={style}
         data-mode={mode}
         className={cn(
@@ -42,12 +58,14 @@ export function ThemePreview({ tokens, mode, reducedMotion }: PreviewProps) {
             {mode} mode
           </span>
         </div>
-        <div className="grid gap-4 @2xl:grid-cols-2">
-          <ButtonsPanel />
-          <PricingCard />
-          <FormPanel />
-          <MotionPanel easing={tokens["ease-spring"] ?? ""} />
-        </div>
+        <PreviewRoot.Provider value={root}>
+          <div className="grid gap-4 @2xl:grid-cols-2">
+            <ButtonsPanel />
+            <PricingCard />
+            <FormPanel />
+            <MotionPanel easing={tokens["ease-spring"] ?? ""} />
+          </div>
+        </PreviewRoot.Provider>
       </div>
     </MotionConfig>
   );
@@ -119,9 +137,7 @@ function PricingCard() {
           <p className="text-lg font-semibold">Pro</p>
           <p className="text-sm text-muted-foreground">For growing teams</p>
         </div>
-        <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
-          Popular
-        </span>
+        <Badge variant="soft">Popular</Badge>
       </div>
       <p className="mt-3 text-3xl font-semibold tracking-tight">
         €24<span className="text-sm font-normal text-muted-foreground"> / month</span>
@@ -142,16 +158,10 @@ function PricingCard() {
 }
 
 function FormPanel() {
-  const planId = useId();
   const termsId = useId();
+  const root = useContext(PreviewRoot);
   const [email, setEmail] = useState("hello@eira");
   const invalid = email.length > 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-
-  const field = cn(
-    "h-9 w-full rounded-md border border-input bg-background px-3 text-sm",
-    "transition-[border-color,box-shadow] duration-(--duration-fast)",
-    "focus-visible:border-ring focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/25",
-  );
 
   return (
     <Panel title="Form">
@@ -167,24 +177,26 @@ function FormPanel() {
           <FieldDescription>We'll never share it.</FieldDescription>
           <FieldError>Enter a valid email address.</FieldError>
         </Field>
-        <div className="grid gap-1.5">
-          <label htmlFor={planId} className="text-sm font-medium">
-            Plan
-          </label>
-          <select id={planId} className={cn(field, "accent-primary")} defaultValue="pro">
-            <option value="starter">Starter</option>
-            <option value="pro">Pro</option>
-            <option value="team">Team</option>
-          </select>
+        <Field>
+          <FieldLabel>Plan</FieldLabel>
+          <Select defaultValue="pro">
+            <SelectTrigger size="sm">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent container={root}>
+              <SelectItem value="starter">Starter</SelectItem>
+              <SelectItem value="pro">Pro</SelectItem>
+              <SelectItem value="team">Team</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+        <div className="flex items-center gap-2">
+          <Checkbox id={termsId} defaultChecked className="peer" />
+          <Label htmlFor={termsId} className="font-normal">
+            I agree to the terms
+          </Label>
         </div>
-        <label htmlFor={termsId} className="flex items-center gap-2 text-sm">
-          <input id={termsId} type="checkbox" defaultChecked className="size-4 accent-primary" />I
-          agree to the terms
-        </label>
       </div>
-      <p className="mt-3 text-xs text-muted-foreground italic">
-        Email uses Eira's Field and Input. Select and checkbox are native for now.
-      </p>
     </Panel>
   );
 }
@@ -197,21 +209,7 @@ function MotionPanel({ easing }: { easing: string }) {
     <Panel title="Motion">
       <div className="flex items-start justify-between gap-4">
         <div className="grid gap-3">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={on}
-            aria-label="Example toggle"
-            onClick={() => setOn(!on)}
-            className="relative h-7 w-12 cursor-pointer rounded-full bg-input transition-colors duration-(--duration-base) aria-checked:bg-primary"
-          >
-            <span
-              className={cn(
-                "absolute top-1 left-1 size-5 rounded-full bg-background shadow transition-transform duration-(--duration-slow) ease-(--ease-spring)",
-                on && "translate-x-5",
-              )}
-            />
-          </button>
+          <Switch checked={on} onCheckedChange={setOn} aria-label="Example toggle" />
           <Button size="sm" variant="outline" onClick={() => setToast(true)}>
             <Bell /> Show toast
           </Button>

@@ -122,12 +122,19 @@ type Highlight = {
 
 const HighlightContext = React.createContext<Highlight | null>(null);
 
-type SelectContentProps = Omit<React.ComponentProps<typeof SelectPrimitive.Content>, "position">;
+type SelectContentProps = Omit<React.ComponentProps<typeof SelectPrimitive.Content>, "position"> & {
+  /**
+   * Where the list is rendered; the end of the body by default. Pass an element inside a
+   * themed area (one that sets its own colour variables) so the list picks up its colours.
+   */
+  container?: HTMLElement | null;
+};
 
 /** The list. It opens below the trigger (or above, near the bottom of the screen). */
 function SelectContent({
   className,
   children,
+  container,
   sideOffset = 6,
   collisionPadding = 8,
   onPointerLeave,
@@ -137,7 +144,7 @@ function SelectContent({
   const layoutId = React.useId();
 
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal container={container}>
       <SelectPrimitive.Content
         data-slot="select-content"
         position="popper"

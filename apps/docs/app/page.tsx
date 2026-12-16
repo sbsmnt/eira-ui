@@ -11,6 +11,7 @@ import { ButtonShowcase } from "~/app/_components/button-showcase";
 import { CalendarShowcase } from "~/app/_components/calendar-showcase";
 import { CardShowcase } from "~/app/_components/card-showcase";
 import { CarouselShowcase } from "~/app/_components/carousel-showcase";
+import { ChartShowcase } from "~/app/_components/chart-showcase";
 import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
 import { CollapsibleShowcase } from "~/app/_components/collapsible-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
@@ -79,7 +80,7 @@ function DocSection({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-20 pt-16 first:pt-0">
+    <section id={id} className="scroll-mt-32 lg:scroll-mt-20 pt-16 first:pt-0">
       <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
       {description && <p className="mt-2 max-w-3xl text-muted-foreground">{description}</p>}
       <div className="mt-6">{children}</div>
@@ -98,7 +99,7 @@ export default function Home() {
         <main className="min-w-0 py-12 lg:py-16">
           <DocsMobileNav />
 
-          <section id="introduction" className="scroll-mt-20">
+          <section id="introduction" className="scroll-mt-32 lg:scroll-mt-20">
             <p className="text-sm font-medium text-primary">Design system · v0</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
               Components that feel alive.
@@ -145,6 +146,62 @@ export default function Home() {
             </ol>
           </DocSection>
 
+          <DocSection
+            id="accordion"
+            title="Accordion"
+            description="Sections that open and close in place, for FAQs, settings and long details."
+          >
+            <AccordionShowcase />
+          </DocSection>
+
+          <DocSection
+            id="alert"
+            title="Alert"
+            description="Messages that stay on the page until they're dealt with. For brief confirmations, use a toast."
+          >
+            <AlertShowcase />
+          </DocSection>
+
+          <DocSection
+            id="alert-dialog"
+            title="Alert dialog"
+            description="Asks for confirmation before something that can't easily be undone."
+          >
+            <AlertDialogShowcase />
+          </DocSection>
+
+          <DocSection
+            id="aspect-ratio"
+            title="Aspect ratio"
+            description="Keeps media at a fixed shape as the width changes."
+          >
+            <AspectRatioShowcase />
+          </DocSection>
+
+          <DocSection
+            id="avatar"
+            title="Avatar"
+            description="A person's picture, with their initials while it loads or when there isn't one."
+          >
+            <AvatarShowcase />
+          </DocSection>
+
+          <DocSection
+            id="badge"
+            title="Badge"
+            description="Short labels for status, categories and counts."
+          >
+            <BadgeShowcase />
+          </DocSection>
+
+          <DocSection
+            id="breadcrumb"
+            title="Breadcrumb"
+            description="The path from the top of a site to the current page, so people know where they are and can step back up."
+          >
+            <BreadcrumbShowcase />
+          </DocSection>
+
           <DocSection id="button" title="Button">
             <ButtonShowcase />
           </DocSection>
@@ -155,6 +212,142 @@ export default function Home() {
             description="Joins related buttons into one control, like a split button or a toolbar segment."
           >
             <ButtonGroupShowcase />
+          </DocSection>
+
+          <DocSection
+            id="calendar"
+            title="Calendar"
+            description="A month grid for picking a day or a range, in any language, with no date library."
+          >
+            <CalendarShowcase />
+          </DocSection>
+
+          <DocSection
+            id="card"
+            title="Card"
+            description="A surface that groups related content, with slots for a header, an action, content and a footer."
+          >
+            <CardShowcase />
+          </DocSection>
+
+          <DocSection
+            id="carousel"
+            title="Carousel"
+            description="A row of slides you swipe, drag or step through."
+          >
+            <CarouselShowcase />
+          </DocSection>
+
+          <DocSection
+            id="chart"
+            title="Chart"
+            description="Bar, area, line and donut charts on Recharts, coloured by the theme's chart tokens."
+          >
+            <ChartShowcase />
+          </DocSection>
+
+          <DocSection
+            id="checkbox"
+            title="Checkbox"
+            description="For choosing any number of options, or agreeing to something before submitting."
+          >
+            <CheckboxShowcase />
+          </DocSection>
+
+          <DocSection
+            id="collapsible"
+            title="Collapsible"
+            description="Shows and hides one section in place, such as a longer list or advanced settings."
+          >
+            <CollapsibleShowcase />
+          </DocSection>
+
+          <DocSection
+            id="combobox"
+            title="Combobox"
+            description="A select you can type into, for lists too long to scroll through. Built on Popover."
+          >
+            <ComboboxShowcase />
+          </DocSection>
+
+          <DocSection
+            id="command"
+            title="Command"
+            description="A searchable list of commands, inline or as a ⌘K palette. Good for jumping around an app and for actions that are hard to find."
+          >
+            <CommandShowcase />
+          </DocSection>
+
+          <DocSection
+            id="context-menu"
+            title="Context menu"
+            description="The same menu, opened at the pointer with a right-click or a long press. Use it for shortcuts to actions that also live somewhere visible."
+          >
+            <ContextMenuShowcase />
+          </DocSection>
+
+          <DocSection
+            id="date-picker"
+            title="Date picker"
+            description="A field that opens a calendar to pick a date or a range of dates."
+          >
+            <DatePickerShowcase />
+          </DocSection>
+
+          <DocSection
+            id="dialog"
+            title="Dialog"
+            description="A modal window for a focused task or a decision. The rest of the page waits until it closes."
+          >
+            <DialogShowcase />
+          </DocSection>
+
+          <DocSection
+            id="drawer"
+            title="Drawer"
+            description="A panel that slides in from an edge of the screen and closes with a drag, like a native sheet."
+          >
+            <DrawerShowcase />
+          </DocSection>
+
+          <DocSection
+            id="dropdown-menu"
+            title="Dropdown menu"
+            description="A menu of actions or options that opens from a button, with groups, shortcuts, submenus, checkboxes and radios."
+          >
+            <DropdownMenuShowcase />
+          </DocSection>
+
+          <DocSection
+            id="empty"
+            title="Empty"
+            description="What to show when there's nothing there yet."
+          >
+            <EmptyShowcase />
+          </DocSection>
+
+          <DocSection
+            id="file-upload"
+            title="File upload"
+            description="Drop files on a zone or browse for them, with type and size limits and a list that can show upload progress."
+          >
+            <FileUploadShowcase />
+          </DocSection>
+
+          <DocSection
+            id="form"
+            title="Form"
+            description="Forms checked against a schema from Zod, Valibot or any Standard Schema library. No form library needed."
+          >
+            <FormShowcase />
+          </DocSection>
+
+          <DocSection
+            id="hover-card"
+            title="Hover card"
+            description="A preview that opens while the pointer rests on a link, such as a profile behind an @mention."
+          >
+            <HoverCardShowcase />
           </DocSection>
 
           <DocSection
@@ -178,6 +371,22 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="item"
+            title="Item"
+            description="A row of media, text and actions, the building block of settings and file lists."
+          >
+            <ItemShowcase />
+          </DocSection>
+
+          <DocSection
+            id="kbd"
+            title="Kbd"
+            description="Keyboard keys and shortcuts for menus, tooltips and help text."
+          >
+            <KbdShowcase />
+          </DocSection>
+
+          <DocSection
             id="label"
             title="Label"
             description="For a checkbox, switch or radio with its text beside it. Inside a Field, FieldLabel does the same job."
@@ -186,11 +395,27 @@ export default function Home() {
           </DocSection>
 
           <DocSection
-            id="textarea"
-            title="Textarea"
-            description="Multi-line text that can grow as you type. Like Input, it joins a Field and shakes when it turns invalid."
+            id="list"
+            title="List"
+            description="Lists whose items animate in, out and into new positions, so changes are easy to follow."
           >
-            <TextareaShowcase />
+            <ListShowcase />
+          </DocSection>
+
+          <DocSection
+            id="menubar"
+            title="Menubar"
+            description="A bar of menus, like an app's File, Edit and View."
+          >
+            <MenubarShowcase />
+          </DocSection>
+
+          <DocSection
+            id="navigation-menu"
+            title="Navigation menu"
+            description="A site's top navigation, with panels of links that open on hover."
+          >
+            <NavigationMenuShowcase />
           </DocSection>
 
           <DocSection
@@ -210,99 +435,11 @@ export default function Home() {
           </DocSection>
 
           <DocSection
-            id="tag-input"
-            title="Tag input"
-            description="Turns what you type or paste into tags, for topics, labels or recipients."
+            id="pagination"
+            title="Pagination"
+            description="Moves between pages of a long list, with the current page marked."
           >
-            <TagInputShowcase />
-          </DocSection>
-
-          <DocSection
-            id="file-upload"
-            title="File upload"
-            description="Drop files on a zone or browse for them, with type and size limits and a list that can show upload progress."
-          >
-            <FileUploadShowcase />
-          </DocSection>
-
-          <DocSection
-            id="select"
-            title="Select"
-            description="For choosing one option from a short, fixed list. For long lists that people search, use Combobox."
-          >
-            <SelectShowcase />
-          </DocSection>
-
-          <DocSection
-            id="combobox"
-            title="Combobox"
-            description="A select you can type into, for lists too long to scroll through. Built on Popover."
-          >
-            <ComboboxShowcase />
-          </DocSection>
-
-          <DocSection
-            id="date-picker"
-            title="Date picker"
-            description="A field that opens a calendar to pick a date or a range of dates."
-          >
-            <DatePickerShowcase />
-          </DocSection>
-
-          <DocSection
-            id="calendar"
-            title="Calendar"
-            description="A month grid for picking a day or a range, in any language, with no date library."
-          >
-            <CalendarShowcase />
-          </DocSection>
-
-          <DocSection
-            id="checkbox"
-            title="Checkbox"
-            description="For choosing any number of options, or agreeing to something before submitting."
-          >
-            <CheckboxShowcase />
-          </DocSection>
-
-          <DocSection
-            id="radio-group"
-            title="Radio group"
-            description="For choosing exactly one of a few options that should all stay visible."
-          >
-            <RadioGroupShowcase />
-          </DocSection>
-
-          <DocSection
-            id="switch"
-            title="Switch"
-            description="For settings that apply as soon as they change, with no save button."
-          >
-            <SwitchShowcase />
-          </DocSection>
-
-          <DocSection
-            id="toggle"
-            title="Toggle"
-            description="Buttons that stay pressed, alone or in groups where one or several can be on."
-          >
-            <ToggleShowcase />
-          </DocSection>
-
-          <DocSection
-            id="slider"
-            title="Slider"
-            description="For picking a value, or a range, where the rough position matters more than the exact number."
-          >
-            <SliderShowcase />
-          </DocSection>
-
-          <DocSection
-            id="form"
-            title="Form"
-            description="Forms checked against a schema from Zod, Valibot or any Standard Schema library. No form library needed."
-          >
-            <FormShowcase />
+            <PaginationShowcase />
           </DocSection>
 
           <DocSection
@@ -314,75 +451,51 @@ export default function Home() {
           </DocSection>
 
           <DocSection
-            id="tooltip"
-            title="Tooltip"
-            description="Short labels on hover or keyboard focus, mostly for icon buttons. Keep anything someone needs to act on out of them."
+            id="progress"
+            title="Progress"
+            description="How far a task has got, as a bar or a ring. For content that's loading, use Skeleton."
           >
-            <TooltipShowcase />
+            <ProgressShowcase />
           </DocSection>
 
           <DocSection
-            id="hover-card"
-            title="Hover card"
-            description="A preview that opens while the pointer rests on a link, such as a profile behind an @mention."
+            id="radio-group"
+            title="Radio group"
+            description="For choosing exactly one of a few options that should all stay visible."
           >
-            <HoverCardShowcase />
+            <RadioGroupShowcase />
           </DocSection>
 
           <DocSection
-            id="dropdown-menu"
-            title="Dropdown menu"
-            description="A menu of actions or options that opens from a button, with groups, shortcuts, submenus, checkboxes and radios."
+            id="resizable"
+            title="Resizable"
+            description="Panels with handles between them that you drag to resize."
           >
-            <DropdownMenuShowcase />
+            <ResizableShowcase />
           </DocSection>
 
           <DocSection
-            id="context-menu"
-            title="Context menu"
-            description="The same menu, opened at the pointer with a right-click or a long press. Use it for shortcuts to actions that also live somewhere visible."
+            id="scroll-area"
+            title="Scroll area"
+            description="A scrolling box with slim scrollbars that look the same everywhere, and soft fades at the edges."
           >
-            <ContextMenuShowcase />
+            <ScrollAreaShowcase />
           </DocSection>
 
           <DocSection
-            id="menubar"
-            title="Menubar"
-            description="A bar of menus, like an app's File, Edit and View."
+            id="select"
+            title="Select"
+            description="For choosing one option from a short, fixed list. For long lists that people search, use Combobox."
           >
-            <MenubarShowcase />
+            <SelectShowcase />
           </DocSection>
 
           <DocSection
-            id="command"
-            title="Command"
-            description="A searchable list of commands, inline or as a ⌘K palette. Good for jumping around an app and for actions that are hard to find."
+            id="separator"
+            title="Separator"
+            description="A thin line between groups of content, across or down, with an optional label."
           >
-            <CommandShowcase />
-          </DocSection>
-
-          <DocSection
-            id="dialog"
-            title="Dialog"
-            description="A modal window for a focused task or a decision. The rest of the page waits until it closes."
-          >
-            <DialogShowcase />
-          </DocSection>
-
-          <DocSection
-            id="alert-dialog"
-            title="Alert dialog"
-            description="Asks for confirmation before something that can't easily be undone."
-          >
-            <AlertDialogShowcase />
-          </DocSection>
-
-          <DocSection
-            id="drawer"
-            title="Drawer"
-            description="A panel that slides in from an edge of the screen and closes with a drag, like a native sheet."
-          >
-            <DrawerShowcase />
+            <SeparatorShowcase />
           </DocSection>
 
           <DocSection
@@ -391,6 +504,78 @@ export default function Home() {
             description="A side panel for settings, details or navigation."
           >
             <SheetShowcase />
+          </DocSection>
+
+          <DocSection
+            id="sidebar"
+            title="Sidebar"
+            description="Navigation with groups, collapsible sections, badges and sub-menus. The highlight slides to the active item with a spring."
+          >
+            <SidebarShowcase />
+          </DocSection>
+
+          <DocSection
+            id="skeleton"
+            title="Skeleton"
+            description="Placeholders shaped like the content that's loading, so the page doesn't jump when it arrives."
+          >
+            <SkeletonShowcase />
+          </DocSection>
+
+          <DocSection
+            id="slider"
+            title="Slider"
+            description="For picking a value, or a range, where the rough position matters more than the exact number."
+          >
+            <SliderShowcase />
+          </DocSection>
+
+          <DocSection
+            id="spinner"
+            title="Spinner"
+            description="Shows that something is loading when you can't say how long it will take."
+          >
+            <SpinnerShowcase />
+          </DocSection>
+
+          <DocSection
+            id="switch"
+            title="Switch"
+            description="For settings that apply as soon as they change, with no save button."
+          >
+            <SwitchShowcase />
+          </DocSection>
+
+          <DocSection
+            id="table"
+            title="Table"
+            description="Rows of data with sortable columns and row selection."
+          >
+            <TableShowcase />
+          </DocSection>
+
+          <DocSection
+            id="tabs"
+            title="Tabs"
+            description="Switch between views that share one place on the page."
+          >
+            <TabsShowcase />
+          </DocSection>
+
+          <DocSection
+            id="tag-input"
+            title="Tag input"
+            description="Turns what you type or paste into tags, for topics, labels or recipients."
+          >
+            <TagInputShowcase />
+          </DocSection>
+
+          <DocSection
+            id="textarea"
+            title="Textarea"
+            description="Multi-line text that can grow as you type. Like Input, it joins a Field and shakes when it turns invalid."
+          >
+            <TextareaShowcase />
           </DocSection>
 
           <DocSection
@@ -408,195 +593,19 @@ export default function Home() {
           </DocSection>
 
           <DocSection
-            id="alert"
-            title="Alert"
-            description="Messages that stay on the page until they're dealt with. For brief confirmations, use a toast."
+            id="toggle"
+            title="Toggle"
+            description="Buttons that stay pressed, alone or in groups where one or several can be on."
           >
-            <AlertShowcase />
+            <ToggleShowcase />
           </DocSection>
 
           <DocSection
-            id="card"
-            title="Card"
-            description="A surface that groups related content, with slots for a header, an action, content and a footer."
+            id="tooltip"
+            title="Tooltip"
+            description="Short labels on hover or keyboard focus, mostly for icon buttons. Keep anything someone needs to act on out of them."
           >
-            <CardShowcase />
-          </DocSection>
-
-          <DocSection
-            id="empty"
-            title="Empty"
-            description="What to show when there's nothing there yet."
-          >
-            <EmptyShowcase />
-          </DocSection>
-
-          <DocSection
-            id="badge"
-            title="Badge"
-            description="Short labels for status, categories and counts."
-          >
-            <BadgeShowcase />
-          </DocSection>
-
-          <DocSection
-            id="kbd"
-            title="Kbd"
-            description="Keyboard keys and shortcuts for menus, tooltips and help text."
-          >
-            <KbdShowcase />
-          </DocSection>
-
-          <DocSection
-            id="separator"
-            title="Separator"
-            description="A thin line between groups of content, across or down, with an optional label."
-          >
-            <SeparatorShowcase />
-          </DocSection>
-
-          <DocSection
-            id="aspect-ratio"
-            title="Aspect ratio"
-            description="Keeps media at a fixed shape as the width changes."
-          >
-            <AspectRatioShowcase />
-          </DocSection>
-
-          <DocSection
-            id="avatar"
-            title="Avatar"
-            description="A person's picture, with their initials while it loads or when there isn't one."
-          >
-            <AvatarShowcase />
-          </DocSection>
-
-          <DocSection
-            id="skeleton"
-            title="Skeleton"
-            description="Placeholders shaped like the content that's loading, so the page doesn't jump when it arrives."
-          >
-            <SkeletonShowcase />
-          </DocSection>
-
-          <DocSection
-            id="spinner"
-            title="Spinner"
-            description="Shows that something is loading when you can't say how long it will take."
-          >
-            <SpinnerShowcase />
-          </DocSection>
-
-          <DocSection
-            id="progress"
-            title="Progress"
-            description="How far a task has got, as a bar or a ring. For content that's loading, use Skeleton."
-          >
-            <ProgressShowcase />
-          </DocSection>
-
-          <DocSection
-            id="tabs"
-            title="Tabs"
-            description="Switch between views that share one place on the page."
-          >
-            <TabsShowcase />
-          </DocSection>
-
-          <DocSection
-            id="navigation-menu"
-            title="Navigation menu"
-            description="A site's top navigation, with panels of links that open on hover."
-          >
-            <NavigationMenuShowcase />
-          </DocSection>
-
-          <DocSection
-            id="breadcrumb"
-            title="Breadcrumb"
-            description="The path from the top of a site to the current page, so people know where they are and can step back up."
-          >
-            <BreadcrumbShowcase />
-          </DocSection>
-
-          <DocSection
-            id="pagination"
-            title="Pagination"
-            description="Moves between pages of a long list, with the current page marked."
-          >
-            <PaginationShowcase />
-          </DocSection>
-
-          <DocSection
-            id="accordion"
-            title="Accordion"
-            description="Sections that open and close in place, for FAQs, settings and long details."
-          >
-            <AccordionShowcase />
-          </DocSection>
-
-          <DocSection
-            id="collapsible"
-            title="Collapsible"
-            description="Shows and hides one section in place, such as a longer list or advanced settings."
-          >
-            <CollapsibleShowcase />
-          </DocSection>
-
-          <DocSection
-            id="item"
-            title="Item"
-            description="A row of media, text and actions, the building block of settings and file lists."
-          >
-            <ItemShowcase />
-          </DocSection>
-
-          <DocSection
-            id="list"
-            title="List"
-            description="Lists whose items animate in, out and into new positions, so changes are easy to follow."
-          >
-            <ListShowcase />
-          </DocSection>
-
-          <DocSection
-            id="table"
-            title="Table"
-            description="Rows of data with sortable columns and row selection."
-          >
-            <TableShowcase />
-          </DocSection>
-
-          <DocSection
-            id="scroll-area"
-            title="Scroll area"
-            description="A scrolling box with slim scrollbars that look the same everywhere, and soft fades at the edges."
-          >
-            <ScrollAreaShowcase />
-          </DocSection>
-
-          <DocSection
-            id="resizable"
-            title="Resizable"
-            description="Panels with handles between them that you drag to resize."
-          >
-            <ResizableShowcase />
-          </DocSection>
-
-          <DocSection
-            id="carousel"
-            title="Carousel"
-            description="A row of slides you swipe, drag or step through."
-          >
-            <CarouselShowcase />
-          </DocSection>
-
-          <DocSection
-            id="sidebar"
-            title="Sidebar"
-            description="Navigation with groups, collapsible sections, badges and sub-menus. The highlight slides to the active item with a spring."
-          >
-            <SidebarShowcase />
+            <TooltipShowcase />
           </DocSection>
 
           <DocSection

@@ -38,6 +38,13 @@
   --destructive: oklch(0.58 0.22 25);
   --destructive-foreground: oklch(0.99 0.01 25);
 
+  /* Chart series: the primary, then steps round the hue wheel at alternating lightness. */
+  --chart-1: oklch(0.52 0.2 262);
+  --chart-2: oklch(0.7 0.2 52);
+  --chart-3: oklch(0.6 0.2 322);
+  --chart-4: oklch(0.76 0.2 112);
+  --chart-5: oklch(0.48 0.2 202);
+
   /* Motion. Plain variables (not Tailwind theme values) so they never shadow Tailwind's
    * own ease-* defaults. Use them as `duration-(--duration-fast) ease-(--ease-spring)`.
    * `spring` and `bounce` approximate physical springs with CSS linear(), so CSS-only
@@ -105,6 +112,12 @@
   --accent-foreground: oklch(0.94 0.02 262);
   --destructive: oklch(0.65 0.2 25);
   --destructive-foreground: oklch(0.15 0.03 25);
+
+  --chart-1: oklch(0.66 0.17 262);
+  --chart-2: oklch(0.78 0.18 52);
+  --chart-3: oklch(0.7 0.18 322);
+  --chart-4: oklch(0.84 0.18 112);
+  --chart-5: oklch(0.6 0.18 202);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -134,6 +147,11 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

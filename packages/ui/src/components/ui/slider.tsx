@@ -10,7 +10,7 @@ type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
   showValue?: boolean;
   /** Formats the value in the bubble and for screen readers, e.g. `(v) => \`${v}%\``. */
   formatValue?: (value: number) => string;
-  /** Accessible names for each thumb of a range, e.g. `["Minimum", "Maximum"]`. `aria-label` names a single thumb. */
+  /** Accessible names for each thumb of a range, e.g. `["Minimum", "Maximum"]`. `aria-label` or `aria-labelledby` names a single thumb. */
   thumbLabels?: string[];
 };
 
@@ -39,6 +39,7 @@ function Slider({
   formatValue = String,
   thumbLabels,
   "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   ref,
   ...props
 }: SliderProps) {
@@ -99,7 +100,11 @@ function Slider({
           data-slot="slider-thumb"
           id={index === 0 ? id : undefined}
           aria-label={thumbLabels?.[index] ?? ariaLabel}
-          aria-labelledby={!thumbLabels?.[index] && !ariaLabel && field ? field.labelId : undefined}
+          aria-labelledby={
+            thumbLabels?.[index] || ariaLabel
+              ? undefined
+              : (ariaLabelledBy ?? (field ? field.labelId : undefined))
+          }
           aria-describedby={describedBy}
           aria-invalid={ariaInvalid}
           aria-valuetext={formatValue(thumbValue)}

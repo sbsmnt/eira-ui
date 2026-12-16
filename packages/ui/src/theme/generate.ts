@@ -165,6 +165,19 @@ export type ThemeTokens = { light: TokenSet; dark: TokenSet };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
+/**
+ * Chart series colours: the first is the primary, the rest step round the hue wheel at
+ * alternating lightness, so neighbouring series stay apart even for colour-blind readers
+ * and in greyscale. They keep some colour even in a near-monochrome theme.
+ */
+const chartSteps = [
+  { hue: 0, light: 0, dark: 0 },
+  { hue: 150, light: 0.7, dark: 0.78 },
+  { hue: 60, light: 0.6, dark: 0.7 },
+  { hue: 210, light: 0.76, dark: 0.84 },
+  { hue: 300, light: 0.48, dark: 0.6 },
+] as const;
+
 /** Picks whichever of two text colours reads better on `background`. */
 function readableOn(background: Oklch, light: Oklch, dark: Oklch): Oklch {
   return contrastRatio(background, light) >= contrastRatio(background, dark) ? light : dark;
@@ -207,6 +220,14 @@ export function generateTheme(config: ThemeConfig): ThemeTokens {
     "destructive-foreground": "oklch(0.99 0.01 25)",
   };
 
+  const chartChroma = clamp(c, 0.1, 0.2);
+  chartSteps.forEach((step, index) => {
+    light[`chart-${index + 1}`] =
+      index === 0
+        ? formatOklch(primaryLight)
+        : color(step.light, chartChroma, (h + step.hue) % 360);
+  });
+
   for (const [name, ms] of Object.entries(baseDurations)) {
     light[`duration-${name}`] = `${Math.round(ms * config.speed)}ms`;
   }
@@ -234,6 +255,12 @@ export function generateTheme(config: ThemeConfig): ThemeTokens {
     destructive: "oklch(0.65 0.2 25)",
     "destructive-foreground": "oklch(0.15 0.03 25)",
   };
+  chartSteps.forEach((step, index) => {
+    dark[`chart-${index + 1}`] =
+      index === 0
+        ? formatOklch(primaryDark)
+        : color(step.dark, chartChroma * 0.9, (h + step.hue) % 360);
+  });
 
   return { light, dark };
 }

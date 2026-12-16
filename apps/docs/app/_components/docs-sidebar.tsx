@@ -1,5 +1,15 @@
 "use client";
 
+import { Button } from "@eira/ui/components/button";
+import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@eira/ui/components/sheet";
 import {
   Sidebar,
   SidebarContent,
@@ -13,147 +23,15 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@eira/ui/components/sidebar";
+import { spring } from "@eira/ui/lib/motion";
 import { cn } from "@eira/ui/lib/utils";
-import {
-  AppWindow,
-  BellRing,
-  Bold,
-  BookOpen,
-  BookOpenText,
-  Calendar,
-  CalendarDays,
-  ChevronsDownUp,
-  ChevronsRight,
-  ChevronsUpDown,
-  CircleDot,
-  CircleUser,
-  ClipboardCheck,
-  Columns3,
-  Command,
-  CreditCard,
-  Download,
-  FolderKanban,
-  GalleryHorizontal,
-  Gauge,
-  Hash,
-  IdCard,
-  Inbox,
-  Keyboard,
-  LetterText,
-  ListChecks,
-  Loader,
-  LoaderCircle,
-  type LucideIcon,
-  MessageSquare,
-  MessageSquareText,
-  MousePointerClick,
-  OctagonAlert,
-  Palette,
-  PanelBottom,
-  PanelLeft,
-  PanelRight,
-  PanelTop,
-  Ratio as RatioIcon,
-  RectangleEllipsis,
-  RectangleHorizontal,
-  Rows3,
-  ScrollText,
-  SeparatorHorizontal,
-  Shapes,
-  SlidersHorizontal,
-  SquareCheck,
-  SquareMenu,
-  SquareMousePointer,
-  SquareSplitHorizontal,
-  SquareStack,
-  Table2,
-  Tag,
-  Tags,
-  TextCursorInput,
-  TextSearch,
-  ToggleRight,
-  TriangleAlert,
-  Type,
-  Upload,
-} from "lucide-react";
+import { ChevronRight, Menu, Palette } from "lucide-react";
+import { motion } from "motion/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { navGroups } from "~/app/_components/docs-nav";
 
-type SectionLink = { id: string; label: string; icon: LucideIcon };
-
-const groups: { label: string; items: SectionLink[] }[] = [
-  {
-    label: "Getting started",
-    items: [
-      { id: "introduction", label: "Introduction", icon: BookOpen },
-      { id: "install", label: "Install", icon: Download },
-    ],
-  },
-  {
-    label: "Components",
-    items: [
-      { id: "button", label: "Button", icon: MousePointerClick },
-      { id: "button-group", label: "Button group", icon: SquareSplitHorizontal },
-      { id: "input", label: "Input & Field", icon: TextCursorInput },
-      { id: "input-group", label: "Input group", icon: RectangleHorizontal },
-      { id: "label", label: "Label", icon: Type },
-      { id: "textarea", label: "Textarea", icon: LetterText },
-      { id: "number-input", label: "Number input", icon: Hash },
-      { id: "otp-input", label: "OTP input", icon: RectangleEllipsis },
-      { id: "tag-input", label: "Tag input", icon: Tags },
-      { id: "file-upload", label: "File upload", icon: Upload },
-      { id: "select", label: "Select", icon: ChevronsUpDown },
-      { id: "combobox", label: "Combobox", icon: TextSearch },
-      { id: "date-picker", label: "Date picker", icon: CalendarDays },
-      { id: "calendar", label: "Calendar", icon: Calendar },
-      { id: "checkbox", label: "Checkbox", icon: SquareCheck },
-      { id: "radio-group", label: "Radio group", icon: CircleDot },
-      { id: "switch", label: "Switch", icon: ToggleRight },
-      { id: "toggle", label: "Toggle", icon: Bold },
-      { id: "slider", label: "Slider", icon: SlidersHorizontal },
-      { id: "form", label: "Form", icon: ClipboardCheck },
-      { id: "popover", label: "Popover", icon: MessageSquare },
-      { id: "tooltip", label: "Tooltip", icon: MessageSquareText },
-      { id: "hover-card", label: "Hover card", icon: IdCard },
-      { id: "dropdown-menu", label: "Dropdown menu", icon: SquareMenu },
-      { id: "context-menu", label: "Context menu", icon: SquareMousePointer },
-      { id: "menubar", label: "Menubar", icon: AppWindow },
-      { id: "command", label: "Command", icon: Command },
-      { id: "dialog", label: "Dialog", icon: SquareStack },
-      { id: "alert-dialog", label: "Alert dialog", icon: OctagonAlert },
-      { id: "drawer", label: "Drawer", icon: PanelBottom },
-      { id: "sheet", label: "Sheet", icon: PanelRight },
-      { id: "toast", label: "Toast", icon: BellRing },
-      { id: "alert", label: "Alert", icon: TriangleAlert },
-      { id: "card", label: "Card", icon: CreditCard },
-      { id: "empty", label: "Empty", icon: Inbox },
-      { id: "badge", label: "Badge", icon: Tag },
-      { id: "kbd", label: "Kbd", icon: Keyboard },
-      { id: "separator", label: "Separator", icon: SeparatorHorizontal },
-      { id: "aspect-ratio", label: "Aspect ratio", icon: RatioIcon },
-      { id: "avatar", label: "Avatar", icon: CircleUser },
-      { id: "skeleton", label: "Skeleton", icon: LoaderCircle },
-      { id: "spinner", label: "Spinner", icon: Loader },
-      { id: "progress", label: "Progress", icon: Gauge },
-      { id: "tabs", label: "Tabs", icon: FolderKanban },
-      { id: "navigation-menu", label: "Navigation menu", icon: PanelTop },
-      { id: "breadcrumb", label: "Breadcrumb", icon: ChevronsRight },
-      { id: "pagination", label: "Pagination", icon: BookOpenText },
-      { id: "accordion", label: "Accordion", icon: ChevronsDownUp },
-      { id: "collapsible", label: "Collapsible", icon: ChevronsUpDown },
-      { id: "item", label: "Item", icon: Rows3 },
-      { id: "list", label: "List", icon: ListChecks },
-      { id: "table", label: "Table", icon: Table2 },
-      { id: "scroll-area", label: "Scroll area", icon: ScrollText },
-      { id: "resizable", label: "Resizable", icon: Columns3 },
-      { id: "carousel", label: "Carousel", icon: GalleryHorizontal },
-      { id: "sidebar", label: "Sidebar", icon: PanelLeft },
-      { id: "icons", label: "Animated icons", icon: Shapes },
-    ],
-  },
-];
-
-const sectionIds = groups.flatMap((group) => group.items.map((item) => item.id));
+const sectionIds = navGroups.flatMap((group) => group.items.map((item) => item.id));
 
 /**
  * The active section is the last one whose top has scrolled past the sticky header.
@@ -169,7 +47,7 @@ function useActiveSection(ids: string[]) {
       let current = ids[0];
       for (const id of ids) {
         const top = document.getElementById(id)?.getBoundingClientRect().top;
-        if (top !== undefined && top <= 120) current = id;
+        if (top !== undefined && top <= 140) current = id;
       }
       const atBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
@@ -197,6 +75,17 @@ function useActiveSection(ids: string[]) {
 export function DocsSidebar() {
   const [active, setActive] = useActiveSection(sectionIds);
 
+  // Arriving from another page (e.g. the header search) with #section: Next's client-side
+  // navigation doesn't always scroll there, so do it once the page has laid out.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const frame = requestAnimationFrame(() =>
+      document.getElementById(id)?.scrollIntoView({ block: "start" }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <SidebarProvider>
       <Sidebar
@@ -206,7 +95,7 @@ export function DocsSidebar() {
         aria-label="Documentation"
       >
         <SidebarContent aria-label="Sections" className="px-0">
-          {groups.map((group) => (
+          {navGroups.map((group) => (
             <SidebarGroup key={group.label}>
               <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
               <SidebarGroupContent>
@@ -256,28 +145,131 @@ export function DocsSidebar() {
   );
 }
 
-/** Section links for small screens, where the sidebar is hidden. */
+/**
+ * Navigation for small screens, where the sidebar is hidden: a bar under the header that
+ * names the section you're in and opens every section in a side panel.
+ */
 export function DocsMobileNav() {
+  const [active, setActive] = useActiveSection(sectionIds);
+  const [open, setOpen] = useState(false);
+  // The section picked in the panel, scrolled to once the panel has fully closed.
+  const pending = useRef<string | null>(null);
+  const current = navGroups.flatMap((group) => group.items).find((item) => item.id === active);
+
+  const go = (id: string) => {
+    pending.current = id;
+    setActive(id);
+    setOpen(false);
+  };
+
   return (
-    <nav aria-label="Sections" className="-mx-6 mb-10 overflow-x-auto px-6 lg:hidden">
-      <ul className="flex w-max gap-2">
-        {groups
-          .flatMap((group) => group.items)
-          .map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={cn(
-                  "flex items-center gap-1.5 rounded-full border bg-surface px-3 py-1.5 text-sm text-muted-foreground",
-                  "transition-colors duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground",
-                  "[&_svg]:size-3.5",
-                )}
-              >
-                <item.icon /> {item.label}
-              </a>
-            </li>
-          ))}
-      </ul>
-    </nav>
+    <div className="sticky top-14 z-10 -mx-6 mb-8 border-b bg-background/85 px-6 py-2 backdrop-blur lg:hidden">
+      <Sheet side="left" open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="sm" className="-ml-2 gap-2">
+            <Menu />
+            <span className="text-muted-foreground">Components</span>
+            {current && (
+              <>
+                <ChevronRight className="size-3.5 text-muted-foreground" />
+                <motion.span
+                  key={current.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={spring.snappy}
+                  className="truncate font-medium"
+                >
+                  {current.label}
+                </motion.span>
+              </>
+            )}
+          </Button>
+        </SheetTrigger>
+        <SheetContent
+          className="w-72 max-w-[85vw]"
+          // Runs once the panel has slid away and released the page's scroll: jump to the
+          // section picked, and keep focus from going back to the menu button.
+          onCloseAutoFocus={(event) => {
+            const id = pending.current;
+            if (!id) return;
+            event.preventDefault();
+            pending.current = null;
+            document.getElementById(id)?.scrollIntoView({ block: "start" });
+            history.replaceState(null, "", `#${id}`);
+          }}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            const link = document.querySelector<HTMLElement>("[data-mobile-nav] [aria-current]");
+            if (!link) return;
+            // Centre the current section in the panel's own scroll area. scrollIntoView would
+            // scroll the page behind it too.
+            let scroller = link.parentElement;
+            while (scroller && scroller.scrollHeight <= scroller.clientHeight) {
+              scroller = scroller.parentElement;
+            }
+            if (scroller && scroller !== document.documentElement && scroller !== document.body) {
+              const offset =
+                link.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+              scroller.scrollTop += offset - scroller.clientHeight / 2 + link.offsetHeight / 2;
+            }
+            link.focus({ preventScroll: true });
+          }}
+        >
+          <SheetHeader>
+            <SheetTitle>Components</SheetTitle>
+            <SheetDescription className="sr-only">Jump to a section of this page.</SheetDescription>
+          </SheetHeader>
+          <SheetBody className="px-3 pb-6">
+            <nav aria-label="Sections" data-mobile-nav className="grid gap-5">
+              {navGroups.map((group) => (
+                <div key={group.label} className="grid gap-1">
+                  <p className="px-3 text-xs font-medium text-muted-foreground">{group.label}</p>
+                  <ul className="grid">
+                    {group.items.map((item) => {
+                      const isActive = item.id === active;
+                      return (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            aria-current={isActive ? "location" : undefined}
+                            onClick={(event) => {
+                              event.preventDefault();
+                              go(item.id);
+                            }}
+                            className={cn(
+                              "relative isolate flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground outline-none",
+                              "transition-colors duration-(--duration-fast) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+                              "aria-[current]:font-medium aria-[current]:text-foreground [&_svg]:size-4",
+                            )}
+                          >
+                            {isActive && (
+                              <motion.span
+                                layoutId="mobile-nav-active"
+                                transition={spring.snappy}
+                                className="absolute inset-0 -z-10 rounded-md bg-accent"
+                              />
+                            )}
+                            <item.icon /> {item.label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+              <div className="grid gap-1">
+                <p className="px-3 text-xs font-medium text-muted-foreground">Tools</p>
+                <Link
+                  href="/themes"
+                  className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors duration-(--duration-fast) outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4"
+                >
+                  <Palette /> Theme playground
+                </Link>
+              </div>
+            </nav>
+          </SheetBody>
+        </SheetContent>
+      </Sheet>
+    </div>
   );
 }
