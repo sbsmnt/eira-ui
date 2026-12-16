@@ -1,7 +1,7 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ColorPicker, ColorPickerPanel } from "./color-picker";
 import { NumberTicker } from "./number-ticker";
 import { TimePicker } from "./time-picker";
@@ -292,5 +292,107 @@ describe("ColorPicker", () => {
       "aria-valuetext",
       "Saturation 0%, brightness 50%",
     );
+  });
+});
+
+describe("ColorPicker recent colours", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    localStorage.clear();
+  });
+
+  function Panel(props: Partial<React.ComponentProps<typeof ColorPickerPanel>>) {
+    const [colour, setColour] = useState("#000000");
+    return (
+      <ColorPickerPanel
+        value={colour}
+        onValueChange={setColour}
+        swatches={["#ef4444", "#22c55e", "#3b82f6"]}
+        recent
+        {...props}
+      />
+    );
+  }
+  const recentGroup = () => screen.getByRole("group", { name: "Recent" });
+  const swatch = (name: string) =>
+    within(screen.getByRole("group", { name: "Swatches" })).getByRole("button", { name });
+
+  it("starts empty, and adds a picked swatch at once, newest first", async () => {
+    const user = userEvent.setup();
+    render(<Panel />);
+    expect(within(recentGroup()).queryAllByRole("button")).toHaveLength(0);
+    await user.click(swatch("#ef4444"));
+    await user.click(swatch("#22c55e"));
+    const names = () =>
+      within(recentGroup())
+        .getAllByRole("button")
+        .map((button) => button.getAttribute("aria-label"));
+    expect(names()).toEqual(["#22c55e", "#ef4444"]);
+    // Picking one again moves it to the front instead of repeating it.
+    await user.click(swatch("#ef4444"));
+    expect(names()).toEqual(["#ef4444", "#22c55e"]);
+  });
+
+  it("adds a keyboard change only once the user pauses", () => {
+    vi.useFakeTimers();
+    render(<Panel />);
+    const hue = screen.getByRole("slider", { name: "Saturation and brightness" });
+    act(() => hue.focus());
+    for (const key of ["ArrowRight", "ArrowUp", "ArrowUp"]) {
+      fireEvent.keyDown(hue, { key, shiftKey: true });
+    }
+    expect(within(recentGroup()).queryAllByRole("button")).toHaveLength(0);
+    act(() => vi.advanceTimersByTime(600));
+    expect(within(recentGroup()).getAllByRole("button")).toHaveLength(1);
+  });
+
+  it("ignores changes made by the app", () => {
+    const { rerender } = render(
+      <ColorPickerPanel value="#ff0000" onValueChange={() => {}} recent />,
+    );
+    rerender(<ColorPickerPanel value="#00ff00" onValueChange={() => {}} recent />);
+    expect(within(recentGroup()).queryAllByRole("button")).toHaveLength(0);
+  });
+
+  it("keeps as many as asked, and clears them", async () => {
+    const user = userEvent.setup();
+    render(<Panel recent={2} />);
+    for (const name of ["#ef4444", "#22c55e", "#3b82f6"]) {
+      await user.click(swatch(name));
+    }
+    // The oldest fades out before it leaves.
+    await waitFor(() => expect(within(recentGroup()).getAllByRole("button")).toHaveLength(2));
+    await user.click(screen.getByRole("button", { name: "Clear recent colours" }));
+    await waitFor(() => expect(within(recentGroup()).queryAllByRole("button")).toHaveLength(0));
+  });
+
+  it("can be kept by the app", async () => {
+    const user = userEvent.setup();
+    const onRecentColorsChange = vi.fn();
+    render(<Panel recentColors={["#123456"]} onRecentColorsChange={onRecentColorsChange} />);
+    expect(within(recentGroup()).getByRole("button", { name: "#123456" })).toBeInTheDocument();
+    await user.click(swatch("#3b82f6"));
+    expect(onRecentColorsChange).toHaveBeenLastCalledWith(["#3b82f6", "#123456"]);
+  });
+
+  it("remembers them in localStorage, shared between pickers", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Panel recentStorageKey="test-recent" />
+        <ColorPickerPanel
+          value="#000000"
+          onValueChange={() => {}}
+          recent
+          recentStorageKey="test-recent"
+        />
+      </>,
+    );
+    await user.click(swatch("#22c55e"));
+    expect(JSON.parse(localStorage.getItem("test-recent") ?? "[]")).toEqual(["#22c55e"]);
+    const groups = screen.getAllByRole("group", { name: "Recent" });
+    expect(
+      within(groups[1] as HTMLElement).getByRole("button", { name: "#22c55e" }),
+    ).toBeInTheDocument();
   });
 });

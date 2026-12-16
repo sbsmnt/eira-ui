@@ -72,6 +72,7 @@ import { ToggleShowcase } from "~/app/_components/toggle-showcase";
 import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
 import { TraceShowcase } from "~/app/_components/trace-showcase";
 import { TreeViewShowcase } from "~/app/_components/tree-view-showcase";
+import registry from "../../../registry.json";
 
 function Code({ children }: { children: string }) {
   return (
@@ -80,6 +81,12 @@ function Code({ children }: { children: string }) {
     </pre>
   );
 }
+
+// Counted from the registry, so the introduction stays right as components are added.
+// The animated-icon core is support code for the icons, not a component of its own.
+const uiItems = registry.items.filter((item) => item.type === "registry:ui");
+const iconCount = uiItems.filter((item) => item.name.startsWith("icon-")).length;
+const componentCount = uiItems.length - iconCount - 1;
 
 function DocSection({
   id,
@@ -132,9 +139,10 @@ export default function Home() {
               Components that feel alive.
             </h1>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              Eira is a motion-first React design system. Every component shares one set of colour
-              and motion tokens, respects reduced-motion settings, and installs into your app with
-              the shadcn CLI.
+              Eira is a motion-first React design system of {componentCount} components and{" "}
+              {iconCount} animated icons. Every component shares one set of colour and motion
+              tokens, respects reduced-motion settings, and installs into your app with the shadcn
+              CLI.
             </p>
             <p className="mt-4 text-sm">
               <Link

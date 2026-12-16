@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotionConfig } from "motion/react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import * as React from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { spring } from "@/lib/motion";
@@ -19,6 +19,12 @@ import { cn } from "@/lib/utils";
  * used once it's whole. Where the browser has an eyedropper, a button picks a colour from
  * anywhere on screen. The value is always lowercase hex: "#rrggbb", or "#rrggbbaa" while the
  * opacity is below 100%.
+ *
+ * With `recent`, a row of recently picked colours sits under the swatches, newest first. A
+ * colour joins it once you settle on it: when you let go of a drag, half a second after the
+ * last key, or at once for a swatch, a typed hex or the eyedropper. Changes made by the app
+ * itself don't count. Keep the list yourself with `recentColors`, or pass `recentStorageKey`
+ * to remember it in the browser and share it between every picker using that key.
  */
 
 type Hsva = { h: number; s: number; v: number; a: number };
@@ -245,6 +251,118 @@ function Pipette() {
 
 type EyeDropperConstructor = new () => { open: () => Promise<{ sRGBHex: string }> };
 
+const recentEvent = "eira-recent-colors";
+
+function readStored(key: string): string[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter((item) => typeof item === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+/** The recent colours: yours if passed, else kept here, and in localStorage with a key. */
+function useRecentColors({
+  limit,
+  value,
+  onChange,
+  storageKey,
+}: {
+  limit: number;
+  value?: string[];
+  onChange?: (colors: string[]) => void;
+  storageKey?: string;
+}) {
+  const [own, setOwn] = React.useState<string[]>([]);
+  // Read storage after mounting, so the server and first render agree, and follow other
+  // pickers (in this tab or another) that share the key.
+  React.useEffect(() => {
+    if (!storageKey) return;
+    const sync = () => setOwn(readStored(storageKey));
+    sync();
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === storageKey) sync();
+    };
+    window.addEventListener(recentEvent, sync);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(recentEvent, sync);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [storageKey]);
+
+  const colors = (value ?? own).slice(0, limit);
+  const latest = React.useRef(colors);
+  latest.current = colors;
+
+  const set = React.useCallback(
+    (next: string[]) => {
+      if (value === undefined) setOwn(next);
+      if (storageKey) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {
+          // Private mode or full: the list just isn't remembered.
+        }
+        window.dispatchEvent(new Event(recentEvent));
+      }
+      onChange?.(next);
+    },
+    [value, storageKey, onChange],
+  );
+
+  const add = React.useCallback(
+    (hex: string) => {
+      const current = latest.current;
+      if (current[0] === hex) return;
+      set([hex, ...current.filter((color) => color !== hex)].slice(0, limit));
+    },
+    [set, limit],
+  );
+
+  return { colors, add, clear: () => set([]) };
+}
+
+/** A colour to click, in the swatches or the recent row. */
+function Swatch({
+  color,
+  selected,
+  onPick,
+  ...props
+}: {
+  color: string;
+  selected: boolean;
+  onPick: () => void;
+} & Omit<React.ComponentProps<typeof motion.button>, "color" | "onClick">) {
+  const reduced = useReducedMotionConfig();
+  return (
+    <motion.button
+      type="button"
+      aria-label={color}
+      aria-pressed={selected}
+      onClick={onPick}
+      whileHover={reduced ? undefined : { scale: 1.12 }}
+      whileTap={reduced ? undefined : { scale: 0.9 }}
+      transition={spring.snappy}
+      className={cn(
+        // Ten to a row, each filling its share of the panel's width.
+        "relative aspect-square w-full cursor-pointer overflow-hidden rounded-md outline-none",
+        checker,
+        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        selected && "ring-2 ring-foreground ring-offset-2 ring-offset-background",
+      )}
+      {...props}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]"
+        style={{ backgroundColor: color }}
+      />
+    </motion.button>
+  );
+}
+
 type ColorPickerPanelProps = {
   value: string;
   onValueChange: (value: string) => void;
@@ -252,6 +370,13 @@ type ColorPickerPanelProps = {
   alpha?: boolean;
   /** Preset colours to pick from, as hex. */
   swatches?: string[];
+  /** Shows recently picked colours. true keeps the last 10; a number sets how many. */
+  recent?: boolean | number;
+  /** The recent colours, newest first, to keep them yourself (per user, say). */
+  recentColors?: string[];
+  onRecentColorsChange?: (colors: string[]) => void;
+  /** Remembers recent colours in localStorage under this key, shared by every picker using it. */
+  recentStorageKey?: string;
   className?: string;
 };
 
@@ -260,10 +385,49 @@ function ColorPickerPanel({
   onValueChange,
   alpha = false,
   swatches,
+  recent = false,
+  recentColors,
+  onRecentColorsChange,
+  recentStorageKey,
   className,
 }: ColorPickerPanelProps) {
-  const [color, update] = useColor(value, onValueChange, alpha);
+  const [color, apply] = useColor(value, onValueChange, alpha);
   const reduced = useReducedMotionConfig();
+  const recentLimit = recent === true ? 10 : recent || 0;
+  const recents = useRecentColors({
+    limit: Math.max(recentLimit, 1),
+    value: recentColors,
+    onChange: onRecentColorsChange,
+    storageKey: recentStorageKey,
+  });
+  const recentsId = React.useId();
+
+  // A colour joins the recent ones once the user settles on it: not while a pointer is down,
+  // and only after a short pause, so dragging or holding an arrow key logs one colour.
+  const pending = React.useRef<string | null>(null);
+  const holding = React.useRef(false);
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+  const addRecent = React.useRef(recents.add);
+  addRecent.current = recents.add;
+  const flush = React.useCallback(() => {
+    clearTimeout(timer.current);
+    if (pending.current && recentLimit) addRecent.current(pending.current);
+    pending.current = null;
+  }, [recentLimit]);
+  const settle = () => {
+    clearTimeout(timer.current);
+    if (!holding.current) timer.current = setTimeout(flush, 500);
+  };
+  // Closing the popover mid-pause still keeps the colour.
+  React.useEffect(() => flush, [flush]);
+
+  /** Every change the user makes goes through here; changes from `value` don't. */
+  const update = (patch: Partial<Hsva>, { now = false } = {}) => {
+    apply(patch);
+    pending.current = toHex({ ...color, ...patch }, alpha);
+    if (now) flush();
+    else settle();
+  };
   const hex = toHex(color, alpha);
   const opaque = toHex({ ...color, a: 1 }, false);
   const pure = toHex({ h: color.h, s: 1, v: 1, a: 1 }, false);
@@ -282,7 +446,22 @@ function ColorPickerPanel({
   const percent = (n: number) => `${Math.round(n * 100)}%`;
 
   return (
-    <div data-slot="color-picker-panel" className={cn("grid w-60 gap-3", className)}>
+    <div
+      data-slot="color-picker-panel"
+      onPointerDownCapture={() => {
+        holding.current = true;
+        clearTimeout(timer.current);
+      }}
+      onPointerUpCapture={() => {
+        holding.current = false;
+        if (pending.current) flush();
+      }}
+      onPointerCancelCapture={() => {
+        holding.current = false;
+        settle();
+      }}
+      className={cn("grid w-60 gap-3", className)}
+    >
       <div
         role="slider"
         tabIndex={0}
@@ -354,7 +533,7 @@ function ColorPickerPanel({
               try {
                 const result = await new eyeDropper().open();
                 const next = fromHex(result.sRGBHex, color.h);
-                if (next) update({ ...next, a: color.a });
+                if (next) update({ ...next, a: color.a }, { now: true });
               } catch {
                 // Cancelled with Escape.
               }
@@ -393,7 +572,7 @@ function ColorPickerPanel({
               // Use it as soon as it's a whole colour.
               if (text.length === 6 || (alpha && text.length === 8)) {
                 const next = fromHex(text, color.h);
-                if (next) update(alpha ? next : { ...next, a: 1 });
+                if (next) update(alpha ? next : { ...next, a: 1 }, { now: true });
               }
             }}
             onBlur={() => {
@@ -411,33 +590,83 @@ function ColorPickerPanel({
       </div>
 
       {swatches && swatches.length > 0 && (
-        // biome-ignore lint/a11y/useSemanticElements: a fieldset brings a border and legend
-        <div role="group" aria-label="Swatches" className="grid grid-cols-10 gap-1">
-          {swatches.map((swatch) => {
-            const selected = swatch.toLowerCase() === hex;
-            return (
-              <motion.button
-                key={swatch}
+        <div className="grid gap-1.5">
+          {recentLimit > 0 && (
+            <p aria-hidden="true" className="text-xs text-muted-foreground">
+              Swatches
+            </p>
+          )}
+          {/* biome-ignore lint/a11y/useSemanticElements: a fieldset brings a border and legend */}
+          <div role="group" aria-label="Swatches" className="grid grid-cols-10 gap-1">
+            {swatches.map((swatch) => {
+              const swatchColor = swatch.toLowerCase();
+              return (
+                <Swatch
+                  key={swatch}
+                  color={swatchColor}
+                  selected={swatchColor === hex}
+                  onPick={() => {
+                    const next = fromHex(swatchColor, color.h);
+                    if (next) update(next, { now: true });
+                  }}
+                />
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {recentLimit > 0 && (
+        <div className="grid gap-1.5">
+          <div className="flex h-4 items-center justify-between">
+            <p id={recentsId} className="text-xs text-muted-foreground">
+              Recent
+            </p>
+            {recents.colors.length > 0 && (
+              <button
                 type="button"
-                aria-label={swatch}
-                aria-pressed={selected}
-                onClick={() => {
-                  const next = fromHex(swatch, color.h);
-                  if (next) update(next);
-                }}
-                whileHover={reduced ? undefined : { scale: 1.12 }}
-                whileTap={reduced ? undefined : { scale: 0.9 }}
-                transition={spring.snappy}
-                style={{ backgroundColor: swatch }}
-                className={cn(
-                  // Ten to a row, each filling its share of the panel's width.
-                  "aspect-square w-full cursor-pointer rounded-md shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] outline-none",
-                  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                  selected && "ring-2 ring-foreground ring-offset-2 ring-offset-background",
-                )}
-              />
-            );
-          })}
+                onClick={recents.clear}
+                aria-label="Clear recent colours"
+                className="cursor-pointer rounded text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+          {/* biome-ignore lint/a11y/useSemanticElements: a fieldset brings a border and legend */}
+          <div role="group" aria-labelledby={recentsId} className="grid grid-cols-10 gap-1">
+            <AnimatePresence initial={false} mode="popLayout">
+              {recents.colors.map((recentColor) => (
+                <Swatch
+                  key={recentColor}
+                  color={recentColor}
+                  selected={recentColor === hex}
+                  layout={!reduced}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.4 }}
+                  onPick={() => {
+                    const next = fromHex(recentColor, color.h);
+                    if (next) update(alpha ? next : { ...next, a: 1 }, { now: true });
+                  }}
+                />
+              ))}
+              {/* Empty places until the first row fills, so the row keeps its height. */}
+              {Array.from(
+                { length: Math.max(0, Math.min(recentLimit, 10) - recents.colors.length) },
+                (_, index) => (
+                  <motion.span
+                    // biome-ignore lint/suspicious/noArrayIndexKey: empty places are positional
+                    key={`empty-${index}`}
+                    layout={!reduced}
+                    aria-hidden="true"
+                    className="aspect-square w-full rounded-md border border-dashed"
+                  />
+                ),
+              )}
+            </AnimatePresence>
+          </div>
+          {recents.colors.length === 0 && <p className="sr-only">No recent colours yet.</p>}
         </div>
       )}
     </div>
