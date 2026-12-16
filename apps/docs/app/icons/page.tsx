@@ -46,6 +46,24 @@ export default function IconsPage() {
               animation and prop, and copy the code. Install them one by one; each brings the small
               animated-icon core with it.
             </p>
+            <nav
+              aria-label="On this page"
+              className="mt-4 flex flex-wrap items-center gap-2 text-sm"
+            >
+              <span className="text-muted-foreground">Jump to</span>
+              {[
+                { href: "#examples", label: "Examples" },
+                { href: "#props", label: "Props" },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-full border bg-surface px-3 py-1 font-medium transition-colors duration-(--duration-fast) outline-none hover:border-ring/60 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
           <IconExplorer />
         </div>

@@ -280,8 +280,9 @@ export function IconExplorer() {
   if (!entry) return null;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-      <div className="grid gap-4">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-stretch">
+      {/* Wide, this column takes the sidebar's height and the icon grid fills what's left. */}
+      <div className="grid gap-4 lg:flex lg:min-w-0 lg:flex-col">
         <div className="flex items-center gap-3">
           <label htmlFor={searchId} className="sr-only">
             Search icons
@@ -363,45 +364,53 @@ export function IconExplorer() {
             </Button>
           </div>
         ) : (
-          <ul
-            aria-label="Icons"
-            className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2"
-          >
-            {matches.map(({ entry: { name, Icon }, animation }) => (
-              <li key={name}>
-                <button
-                  type="button"
-                  aria-pressed={selected === name}
-                  onClick={() => select(name)}
-                  className={cn(
-                    "relative flex w-full cursor-pointer flex-col items-center gap-2 rounded-lg border bg-surface px-2 pt-5 pb-2.5",
-                    "text-muted-foreground transition-[border-color,background-color,color] duration-(--duration-fast)",
-                    "hover:border-ring/60 hover:text-foreground",
-                    "aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-foreground",
-                    "outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  )}
-                >
-                  <Icon size={26} animation={animation ?? "default"} />
-                  <span className="w-full truncate text-center font-mono text-[0.6875rem]">
-                    {name}
-                  </span>
-                  {animation && (
-                    <Badge
-                      size="sm"
-                      variant="soft"
-                      className="absolute top-1.5 right-1.5 font-mono"
-                    >
-                      {animation}
-                    </Badge>
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
+          // Its own scroll area, so the examples and props below are a short scroll away.
+          <div className="relative overflow-hidden rounded-xl border bg-muted/30 lg:min-h-80 lg:flex-1">
+            <ul
+              aria-label="Icons"
+              className="grid max-h-[min(32rem,60dvh)] lg:absolute lg:inset-0 lg:max-h-none grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] content-start gap-2 overflow-y-auto overscroll-contain p-2 [scrollbar-color:var(--color-border)_transparent] [scrollbar-width:thin]"
+            >
+              {matches.map(({ entry: { name, Icon }, animation }) => (
+                <li key={name}>
+                  <button
+                    type="button"
+                    aria-pressed={selected === name}
+                    onClick={() => select(name)}
+                    className={cn(
+                      "relative flex w-full cursor-pointer flex-col items-center gap-2 rounded-lg border bg-surface px-2 pt-5 pb-2.5",
+                      "text-muted-foreground transition-[border-color,background-color,color] duration-(--duration-fast)",
+                      "hover:border-ring/60 hover:text-foreground",
+                      "aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-foreground",
+                      "outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    )}
+                  >
+                    <Icon size={26} animation={animation ?? "default"} />
+                    <span className="w-full truncate text-center font-mono text-[0.6875rem]">
+                      {name}
+                    </span>
+                    {animation && (
+                      <Badge
+                        size="sm"
+                        variant="soft"
+                        className="absolute top-1.5 right-1.5 font-mono"
+                      >
+                        {animation}
+                      </Badge>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {/* A fade at the bottom hints that the list scrolls. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-background/80 to-transparent"
+            />
+          </div>
         )}
       </div>
 
-      <div className="min-w-0 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:pr-1">
+      <div className="min-w-0 lg:self-start lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:pr-1 lg:[scrollbar-color:var(--color-border)_transparent] lg:[scrollbar-width:thin]">
         <Inspector entry={entry} initialAnimation={selectedMatch?.animation} />
       </div>
     </div>
