@@ -1686,6 +1686,51 @@
       ]
     },
     {
+      "name": "knob",
+      "type": "registry:ui",
+      "title": "Knob",
+      "description": "A rotary control you drag, scroll or key to turn, with an arc showing the value, a centre catch for pan-style knobs and a double-click to reset. Ready to follow a MIDI controller.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/knob.tsx",
+          "type": "registry:ui",
+          "target": "@ui/knob.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fader",
+      "type": "registry:ui",
+      "title": "Fader",
+      "description": "A mixer-style vertical fader with a decibel scale, a cap that lifts while held, and an optional level meter with a falling peak marker.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/fader.tsx",
+          "type": "registry:ui",
+          "target": "@ui/fader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-sequencer",
+      "type": "registry:ui",
+      "title": "Step Sequencer",
+      "description": "A grid of steps per track with a sweeping playhead, painting by drag, keyboard editing and its own clock that reports each step, for drum patterns or schedules.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/step-sequencer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/step-sequencer.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

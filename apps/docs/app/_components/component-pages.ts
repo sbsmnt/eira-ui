@@ -57,7 +57,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A ranked list of labelled bars for top products, sizes or sources, drawn to scale and re-sorting smoothly.",
     showcase: "bar-list-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "breadcrumb",
@@ -219,6 +218,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "empty-showcase.tsx",
   },
   {
+    slug: "fader",
+    title: "Fader",
+    description:
+      "A mixer-style vertical fader with a decibel scale and a level meter whose peak holds, then falls.",
+    showcase: "fader-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "file-upload",
     title: "File upload",
     description:
@@ -238,7 +245,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Stages that narrow as people drop off, from sent to bought, with the conversion between each.",
     showcase: "funnel-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "gauge",
@@ -253,7 +259,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A grid of cells coloured by value, to find patterns such as the best time to send an email.",
     showcase: "heatmap-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "hold-button",
@@ -304,6 +309,14 @@ export const componentPages: ComponentPage[] = [
     title: "Kbd",
     description: "Keyboard keys and shortcuts for menus, tooltips and help text.",
     showcase: "kbd-showcase.tsx",
+  },
+  {
+    slug: "knob",
+    title: "Knob",
+    description:
+      "A rotary control you drag, scroll or key to turn, ready for a synth panel or a MIDI controller.",
+    showcase: "knob-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "label",
@@ -435,7 +448,6 @@ export const componentPages: ComponentPage[] = [
     title: "Segmented bar",
     description: "One bar split into shares with a legend, such as orders by size.",
     showcase: "segmented-bar-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "select",
@@ -500,6 +512,14 @@ export const componentPages: ComponentPage[] = [
     title: "Stat",
     description: "A dashboard number with its trend and a sparkline.",
     showcase: "stat-showcase.tsx",
+  },
+  {
+    slug: "step-sequencer",
+    title: "Step sequencer",
+    description:
+      "A grid of steps per track with a sweeping playhead, for drum patterns, or schedules over a week.",
+    showcase: "step-sequencer-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "stepper",
@@ -602,7 +622,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Nested tiles sized by value, such as revenue by category, that zoom into a category when chosen.",
     showcase: "treemap-showcase.tsx",
-    isNew: true,
   },
 ];
 

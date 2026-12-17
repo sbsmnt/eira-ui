@@ -32,6 +32,7 @@ import { DockShowcase } from "~/app/_components/dock-showcase";
 import { DrawerShowcase } from "~/app/_components/drawer-showcase";
 import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
 import { EmptyShowcase } from "~/app/_components/empty-showcase";
+import { FaderShowcase } from "~/app/_components/fader-showcase";
 import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
 import { FormShowcase } from "~/app/_components/form-showcase";
 import { FunnelShowcase } from "~/app/_components/funnel-showcase";
@@ -45,6 +46,7 @@ import { InputShowcase } from "~/app/_components/input-showcase";
 import { ItemShowcase } from "~/app/_components/item-showcase";
 import { KanbanShowcase } from "~/app/_components/kanban-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
+import { KnobShowcase } from "~/app/_components/knob-showcase";
 import { LabelShowcase } from "~/app/_components/label-showcase";
 import { LightboxShowcase } from "~/app/_components/lightbox-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
@@ -75,6 +77,7 @@ import { SliderShowcase } from "~/app/_components/slider-showcase";
 import { SortableListShowcase } from "~/app/_components/sortable-list-showcase";
 import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
 import { StatShowcase } from "~/app/_components/stat-showcase";
+import { StepSequencerShowcase } from "~/app/_components/step-sequencer-showcase";
 import { StepperShowcase } from "~/app/_components/stepper-showcase";
 import { SwitchShowcase } from "~/app/_components/switch-showcase";
 import { TableShowcase } from "~/app/_components/table-showcase";
@@ -127,6 +130,7 @@ const showcases: Record<string, ComponentType> = {
   empty: EmptyShowcase,
   "file-upload": FileUploadShowcase,
   form: FormShowcase,
+  fader: FaderShowcase,
   funnel: FunnelShowcase,
   gauge: GaugeShowcase,
   heatmap: HeatmapShowcase,
@@ -138,6 +142,7 @@ const showcases: Record<string, ComponentType> = {
   item: ItemShowcase,
   kanban: KanbanShowcase,
   kbd: KbdShowcase,
+  knob: KnobShowcase,
   label: LabelShowcase,
   lightbox: LightboxShowcase,
   list: ListShowcase,
@@ -168,6 +173,7 @@ const showcases: Record<string, ComponentType> = {
   "sortable-list": SortableListShowcase,
   spinner: SpinnerShowcase,
   stat: StatShowcase,
+  "step-sequencer": StepSequencerShowcase,
   stepper: StepperShowcase,
   switch: SwitchShowcase,
   table: TableShowcase,
