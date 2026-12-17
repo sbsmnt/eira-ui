@@ -7,6 +7,7 @@ import { AlertShowcase } from "~/app/_components/alert-showcase";
 import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
+import { BarListShowcase } from "~/app/_components/bar-list-showcase";
 import { BreadcrumbShowcase } from "~/app/_components/breadcrumb-showcase";
 import { BubbleShowcase } from "~/app/_components/bubble-showcase";
 import { ButtonGroupShowcase } from "~/app/_components/button-group-showcase";
@@ -33,7 +34,9 @@ import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
 import { EmptyShowcase } from "~/app/_components/empty-showcase";
 import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
 import { FormShowcase } from "~/app/_components/form-showcase";
+import { FunnelShowcase } from "~/app/_components/funnel-showcase";
 import { GaugeShowcase } from "~/app/_components/gauge-showcase";
+import { HeatmapShowcase } from "~/app/_components/heatmap-showcase";
 import { HoldButtonShowcase } from "~/app/_components/hold-button-showcase";
 import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
 import { InlineEditShowcase } from "~/app/_components/inline-edit-showcase";
@@ -61,6 +64,7 @@ import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
 import { RatingShowcase } from "~/app/_components/rating-showcase";
 import { ResizableShowcase } from "~/app/_components/resizable-showcase";
 import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
+import { SegmentedBarShowcase } from "~/app/_components/segmented-bar-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SeparatorShowcase } from "~/app/_components/separator-showcase";
 import { SheetShowcase } from "~/app/_components/sheet-showcase";
@@ -86,6 +90,7 @@ import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
 import { TourShowcase } from "~/app/_components/tour-showcase";
 import { TraceShowcase } from "~/app/_components/trace-showcase";
 import { TreeViewShowcase } from "~/app/_components/tree-view-showcase";
+import { TreemapShowcase } from "~/app/_components/treemap-showcase";
 
 /** Each component page's showcase, by slug. */
 const showcases: Record<string, ComponentType> = {
@@ -95,6 +100,7 @@ const showcases: Record<string, ComponentType> = {
   "aspect-ratio": AspectRatioShowcase,
   avatar: AvatarShowcase,
   badge: BadgeShowcase,
+  "bar-list": BarListShowcase,
   breadcrumb: BreadcrumbShowcase,
   bubble: BubbleShowcase,
   button: ButtonShowcase,
@@ -121,7 +127,9 @@ const showcases: Record<string, ComponentType> = {
   empty: EmptyShowcase,
   "file-upload": FileUploadShowcase,
   form: FormShowcase,
+  funnel: FunnelShowcase,
   gauge: GaugeShowcase,
+  heatmap: HeatmapShowcase,
   "hold-button": HoldButtonShowcase,
   "hover-card": HoverCardShowcase,
   "inline-edit": InlineEditShowcase,
@@ -149,6 +157,7 @@ const showcases: Record<string, ComponentType> = {
   rating: RatingShowcase,
   resizable: ResizableShowcase,
   "scroll-area": ScrollAreaShowcase,
+  "segmented-bar": SegmentedBarShowcase,
   select: SelectShowcase,
   separator: SeparatorShowcase,
   sheet: SheetShowcase,
@@ -174,6 +183,7 @@ const showcases: Record<string, ComponentType> = {
   tour: TourShowcase,
   trace: TraceShowcase,
   "tree-view": TreeViewShowcase,
+  treemap: TreemapShowcase,
 };
 
 /** Renders a component page's demos. A client component, so the server page passes a slug. */

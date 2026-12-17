@@ -9,6 +9,8 @@ export type ComponentPage = {
   description: string;
   /** The showcase's file in app/_components, read at build time for each demo's code. */
   showcase: string;
+  /** Marked "New" on the home page. Clear it once the next batch lands. */
+  isNew?: boolean;
 };
 
 export const componentPages: ComponentPage[] = [
@@ -48,6 +50,14 @@ export const componentPages: ComponentPage[] = [
     title: "Badge",
     description: "Short labels for status, categories and counts.",
     showcase: "badge-showcase.tsx",
+  },
+  {
+    slug: "bar-list",
+    title: "Bar list",
+    description:
+      "A ranked list of labelled bars for top products, sizes or sources, drawn to scale and re-sorting smoothly.",
+    showcase: "bar-list-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "breadcrumb",
@@ -223,11 +233,27 @@ export const componentPages: ComponentPage[] = [
     showcase: "form-showcase.tsx",
   },
   {
+    slug: "funnel",
+    title: "Funnel",
+    description:
+      "Stages that narrow as people drop off, from sent to bought, with the conversion between each.",
+    showcase: "funnel-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "gauge",
     title: "Gauge",
     description:
       "A half-circle meter for a single reading against its range, like load or a score.",
     showcase: "gauge-showcase.tsx",
+  },
+  {
+    slug: "heatmap",
+    title: "Heatmap",
+    description:
+      "A grid of cells coloured by value, to find patterns such as the best time to send an email.",
+    showcase: "heatmap-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "hold-button",
@@ -405,6 +431,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "scroll-area-showcase.tsx",
   },
   {
+    slug: "segmented-bar",
+    title: "Segmented bar",
+    description: "One bar split into shares with a legend, such as orders by size.",
+    showcase: "segmented-bar-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "select",
     title: "Select",
     description:
@@ -562,6 +595,14 @@ export const componentPages: ComponentPage[] = [
     description:
       "Nested items that open in place: files, categories, permissions. Full keyboard support and optional checkboxes.",
     showcase: "tree-view-showcase.tsx",
+  },
+  {
+    slug: "treemap",
+    title: "Treemap",
+    description:
+      "Nested tiles sized by value, such as revenue by category, that zoom into a category when chosen.",
+    showcase: "treemap-showcase.tsx",
+    isNew: true,
   },
 ];
 

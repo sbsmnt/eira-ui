@@ -1,3 +1,4 @@
+import { Badge } from "@eira/ui/components/badge";
 import Link from "next/link";
 import { componentPages } from "~/app/_components/component-pages";
 import { components } from "~/app/_components/docs-nav";
@@ -120,7 +121,14 @@ export default function Home() {
                     </span>
                   )}
                   <span className="grid content-start gap-1">
-                    <span className="font-medium">{page.title}</span>
+                    <span className="flex items-center gap-2">
+                      <span className="font-medium">{page.title}</span>
+                      {page.isNew && (
+                        <Badge variant="soft" size="sm">
+                          New
+                        </Badge>
+                      )}
+                    </span>
                     <span className="line-clamp-2 text-sm text-muted-foreground">
                       <RichText>{page.description}</RichText>
                     </span>

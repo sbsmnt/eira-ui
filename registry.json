@@ -1611,6 +1611,81 @@
       ]
     },
     {
+      "name": "bar-list",
+      "type": "registry:ui",
+      "title": "Bar list",
+      "description": "A ranked list of labelled bars drawn to scale, for top products or sizes: bars grow in one after another and rows slide to their new rank when the data changes.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/number-ticker"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bar-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-bar",
+      "type": "registry:ui",
+      "title": "Segmented bar",
+      "description": "One bar split into shares with a legend, such as orders by size: segments grow in, resize smoothly, and lift to show their value and share on hover.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/segmented-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/segmented-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "funnel",
+      "type": "registry:ui",
+      "title": "Funnel",
+      "description": "Stages that narrow as people drop off, such as sent, opened, clicked and bought, with the conversion and loss between each stage.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/number-ticker"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/funnel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/funnel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "title": "Heatmap",
+      "description": "A table of cells coloured by value, such as open rate by day and hour: cells fade in as a wave and show their row, column and value on hover.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/heatmap.tsx",
+          "type": "registry:ui",
+          "target": "@ui/heatmap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "treemap",
+      "type": "registry:ui",
+      "title": "Treemap",
+      "description": "Nested rectangles sized by value, such as revenue by category: tiles are laid out close to square, and choosing a category zooms into it.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/treemap.tsx",
+          "type": "registry:ui",
+          "target": "@ui/treemap.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
