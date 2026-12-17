@@ -34,6 +34,7 @@ import { FormShowcase } from "~/app/_components/form-showcase";
 import { HoldButtonShowcase } from "~/app/_components/hold-button-showcase";
 import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
+import { InlineEditShowcase } from "~/app/_components/inline-edit-showcase";
 import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
 import { InstallCommand } from "~/app/_components/install-command";
@@ -61,9 +62,11 @@ import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SeparatorShowcase } from "~/app/_components/separator-showcase";
 import { SheetShowcase } from "~/app/_components/sheet-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
+import { SignaturePadShowcase } from "~/app/_components/signature-pad-showcase";
 import { SiteHeader } from "~/app/_components/site-header";
 import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
 import { SliderShowcase } from "~/app/_components/slider-showcase";
+import { SortableListShowcase } from "~/app/_components/sortable-list-showcase";
 import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
 import { StatShowcase } from "~/app/_components/stat-showcase";
 import { StepperShowcase } from "~/app/_components/stepper-showcase";
@@ -451,6 +454,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="inline-edit"
+            title="Inline edit"
+            description="Text people can rename where it sits: click it, type, press Enter."
+          >
+            <InlineEditShowcase />
+          </DocSection>
+
+          <DocSection
             id="input"
             title="Input & Field"
             description={
@@ -663,6 +674,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="signature-pad"
+            title="Signature pad"
+            description="Sign by drawing or by typing a name, for forms and agreements."
+          >
+            <SignaturePadShowcase />
+          </DocSection>
+
+          <DocSection
             id="skeleton"
             title="Skeleton"
             description="Placeholders shaped like the content that's loading, so the page doesn't jump when it arrives."
@@ -676,6 +695,14 @@ export default function Home() {
             description="For picking a value, or a range, where the rough position matters more than the exact number."
           >
             <SliderShowcase />
+          </DocSection>
+
+          <DocSection
+            id="sortable-list"
+            title="Sortable list"
+            description="A list people put in their own order, by dragging or from the keyboard."
+          >
+            <SortableListShowcase />
           </DocSection>
 
           <DocSection
