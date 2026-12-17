@@ -110,7 +110,7 @@ function Rings() {
 
 export function ProgressShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Bar"
         description="The bar glides to each new value with a spring. Screen readers hear the value, here as “7 of 12 photos”."
@@ -127,7 +127,6 @@ export function ProgressShowcase() {
         title="Indeterminate and sizes"
         description="Leave value out while the amount isn't known yet: a segment sweeps across. Under reduced motion, the track pulses instead."
         className="grid gap-4"
-        wide
       >
         <Progress aria-label="Loading" size="sm" />
         <Progress value={40} aria-label="40% small" size="sm" />

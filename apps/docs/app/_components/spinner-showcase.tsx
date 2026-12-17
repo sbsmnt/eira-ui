@@ -23,7 +23,7 @@ function SaveDemo() {
 
 export function SpinnerShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Ring and dots"
         description="The ring's arc breathes as it turns, and the dots bounce in turn. Both take the text colour, so they fit on any surface. With reduced motion, the ring slows down and the dots fade instead."

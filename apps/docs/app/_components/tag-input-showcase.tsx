@@ -36,7 +36,7 @@ function Recipients() {
 
 export function TagInputShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
         title="Topics"
         description="Type and press Enter or a comma. Backspace in the empty field highlights the last tag, a second press removes it. Adding a tag that's already there makes it shake."

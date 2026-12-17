@@ -127,43 +127,6 @@ const hints: Record<string, string> = {
   Review: "Check everything over before you finish.",
 };
 
-const layouts: {
-  variant: Exclude<StepperVariant, "circles">;
-  name: string;
-  description: string;
-}[] = [
-  {
-    variant: "chapters",
-    name: "Chapters",
-    description:
-      "A segment per sub-step. The current chapter widens to show its title; stacked, it opens to list its sub-steps. Click a finished segment or name to go back to it.",
-  },
-  {
-    variant: "sections",
-    name: "Sections",
-    description:
-      "One bar per step that fills as its sub-steps pass. The quietest layout, for when the page itself does the talking. Each bar splits into a slice per sub-step you can click.",
-  },
-  {
-    variant: "momentum",
-    name: "Momentum",
-    description:
-      "Checks behind, a pill for where you are, and dots ahead that shrink and fade with distance. The pill travels as you go.",
-  },
-  {
-    variant: "glide",
-    name: "Glide",
-    description:
-      "Like momentum, with the current step's sub-steps as dots inside the pill; the current one stretches into a dash. Click an earlier dot to go back to it.",
-  },
-  {
-    variant: "metro",
-    name: "Metro line",
-    description:
-      "One line for the whole flow: a stop per sub-step and a tick where each step begins. Stacked, every stop is named. Click a stop you've passed to go back.",
-  },
-];
-
 const countOf = (step: SignupStep | undefined) => step?.substeps?.length || 1;
 
 /** Walks through every sub-step of the sign-up, then past the end. */
@@ -300,11 +263,10 @@ function WithError() {
 
 export function StepperShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="A setup wizard"
         description="Continue fills the line to the next step and draws a check in the one you leave. Finished steps are buttons, so you can click back to them."
-        wide
         className="block"
       >
         <Wizard />
@@ -323,17 +285,41 @@ export function StepperShowcase() {
       >
         <WithError />
       </Demo>
-      {layouts.map((layout) => (
-        <Demo
-          key={layout.variant}
-          title={layout.name}
-          description={`variant="${layout.variant}" · ${layout.description}`}
-          wide
-          className="block"
-        >
-          <LayoutDemo variant={layout.variant} name={layout.name} />
-        </Demo>
-      ))}
+      <Demo
+        title="Chapters"
+        description={`variant="chapters" · A segment per sub-step. The current chapter widens to show its title; stacked, it opens to list its sub-steps. Click a finished segment or name to go back to it.`}
+        className="block"
+      >
+        <LayoutDemo variant="chapters" name="Chapters" />
+      </Demo>
+      <Demo
+        title="Sections"
+        description={`variant="sections" · One bar per step that fills as its sub-steps pass. The quietest layout, for when the page itself does the talking. Each bar splits into a slice per sub-step you can click.`}
+        className="block"
+      >
+        <LayoutDemo variant="sections" name="Sections" />
+      </Demo>
+      <Demo
+        title="Momentum"
+        description={`variant="momentum" · Checks behind, a pill for where you are, and dots ahead that shrink and fade with distance. The pill travels as you go.`}
+        className="block"
+      >
+        <LayoutDemo variant="momentum" name="Momentum" />
+      </Demo>
+      <Demo
+        title="Glide"
+        description={`variant="glide" · Like momentum, with the current step's sub-steps as dots inside the pill; the current one stretches into a dash. Click an earlier dot to go back to it.`}
+        className="block"
+      >
+        <LayoutDemo variant="glide" name="Glide" />
+      </Demo>
+      <Demo
+        title="Metro line"
+        description={`variant="metro" · One line for the whole flow: a stop per sub-step and a tick where each step begins. Stacked, every stop is named. Click a stop you've passed to go back.`}
+        className="block"
+      >
+        <LayoutDemo variant="metro" name="Metro line" />
+      </Demo>
     </div>
   );
 }

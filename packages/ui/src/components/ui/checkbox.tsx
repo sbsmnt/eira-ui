@@ -21,8 +21,14 @@ const mark =
   "[stroke-dasharray:1] [stroke-dashoffset:1] [transition:stroke-dashoffset_var(--duration-base)_var(--ease-smooth)]";
 
 /**
- * A checkbox whose tick draws itself in and whose box springs on press. Supports the
- * indeterminate state (`checked="indeterminate"`) and joins a Field automatically.
+ * A checkbox whose tick draws itself in and whose box springs on press.
+ *
+ *   <Checkbox id="terms" checked={agreed} onCheckedChange={(value) => setAgreed(value === true)} />
+ *   <Label htmlFor="terms">I agree to the terms</Label>
+ *   <Checkbox checked="indeterminate" aria-label="Select all" />
+ *
+ * Supports the indeterminate state (`checked="indeterminate"`) and joins a Field
+ * automatically.
  */
 function Checkbox({ className, ref, ...props }: CheckboxProps) {
   const controlProps = useFieldControlProps(props);

@@ -46,7 +46,6 @@ export function FormShowcase() {
       title="Join the beta"
       description="Validated with a Zod schema. A field is checked when you leave it, then as you type, so errors clear the moment they're fixed. Submitting checks everything and focuses the first problem. Try an address ending in @taken.dev to see an error from the server."
       className="block"
-      wide
     >
       <Form form={form} className="max-w-md">
         <div className="grid gap-5 sm:grid-cols-2">

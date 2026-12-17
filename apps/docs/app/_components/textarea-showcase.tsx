@@ -90,7 +90,7 @@ function BioDemo() {
 
 export function TextareaShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Grows with the text"
         description="With autoResize it starts as one line and grows up to its max height, then scrolls. Shift+Enter adds a line; Enter sends, and it shrinks back."

@@ -8,7 +8,7 @@ import { Demo } from "~/app/_components/demo";
 
 export function LabelShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
         title="Beside a control"
         description="Clicking the text toggles the control. A required marker is shown but not read out, since the control says it's required."

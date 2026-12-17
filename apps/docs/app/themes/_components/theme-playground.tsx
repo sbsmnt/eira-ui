@@ -115,7 +115,7 @@ export function ThemePlayground() {
   };
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-384 gap-8 px-6 py-10 lg:grid-cols-[300px_minmax(0,1fr)]">
       <aside className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-2">
         <div className="grid gap-6">
           <ControlGroup title="Presets">

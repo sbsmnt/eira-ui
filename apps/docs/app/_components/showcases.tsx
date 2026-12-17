@@ -1,0 +1,183 @@
+"use client";
+
+import type { ComponentType } from "react";
+import { AccordionShowcase } from "~/app/_components/accordion-showcase";
+import { AlertDialogShowcase } from "~/app/_components/alert-dialog-showcase";
+import { AlertShowcase } from "~/app/_components/alert-showcase";
+import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
+import { AvatarShowcase } from "~/app/_components/avatar-showcase";
+import { BadgeShowcase } from "~/app/_components/badge-showcase";
+import { BreadcrumbShowcase } from "~/app/_components/breadcrumb-showcase";
+import { BubbleShowcase } from "~/app/_components/bubble-showcase";
+import { ButtonGroupShowcase } from "~/app/_components/button-group-showcase";
+import { ButtonShowcase } from "~/app/_components/button-showcase";
+import { CalendarShowcase } from "~/app/_components/calendar-showcase";
+import { CardShowcase } from "~/app/_components/card-showcase";
+import { CarouselShowcase } from "~/app/_components/carousel-showcase";
+import { ChartShowcase } from "~/app/_components/chart-showcase";
+import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
+import { CodeBlockShowcase } from "~/app/_components/code-block-showcase";
+import { CollapsibleShowcase } from "~/app/_components/collapsible-showcase";
+import { ColorPickerShowcase } from "~/app/_components/color-picker-showcase";
+import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
+import { CommandShowcase } from "~/app/_components/command-showcase";
+import { CompareShowcase } from "~/app/_components/compare-showcase";
+import { ConfettiShowcase } from "~/app/_components/confetti-showcase";
+import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
+import { DataTableShowcase } from "~/app/_components/data-table-showcase";
+import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
+import { DialogShowcase } from "~/app/_components/dialog-showcase";
+import { DockShowcase } from "~/app/_components/dock-showcase";
+import { DrawerShowcase } from "~/app/_components/drawer-showcase";
+import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
+import { EmptyShowcase } from "~/app/_components/empty-showcase";
+import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
+import { FormShowcase } from "~/app/_components/form-showcase";
+import { GaugeShowcase } from "~/app/_components/gauge-showcase";
+import { HoldButtonShowcase } from "~/app/_components/hold-button-showcase";
+import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
+import { InlineEditShowcase } from "~/app/_components/inline-edit-showcase";
+import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
+import { InputShowcase } from "~/app/_components/input-showcase";
+import { ItemShowcase } from "~/app/_components/item-showcase";
+import { KanbanShowcase } from "~/app/_components/kanban-showcase";
+import { KbdShowcase } from "~/app/_components/kbd-showcase";
+import { LabelShowcase } from "~/app/_components/label-showcase";
+import { LightboxShowcase } from "~/app/_components/lightbox-showcase";
+import { ListShowcase } from "~/app/_components/list-showcase";
+import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
+import { MentionInputShowcase } from "~/app/_components/mention-input-showcase";
+import { MenubarShowcase } from "~/app/_components/menubar-showcase";
+import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
+import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
+import { NumberTickerShowcase } from "~/app/_components/number-ticker-showcase";
+import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
+import { PaginationShowcase } from "~/app/_components/pagination-showcase";
+import { PasswordStrengthShowcase } from "~/app/_components/password-strength-showcase";
+import { PopoverShowcase } from "~/app/_components/popover-showcase";
+import { ProgressShowcase } from "~/app/_components/progress-showcase";
+import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
+import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
+import { RatingShowcase } from "~/app/_components/rating-showcase";
+import { ResizableShowcase } from "~/app/_components/resizable-showcase";
+import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
+import { SelectShowcase } from "~/app/_components/select-showcase";
+import { SeparatorShowcase } from "~/app/_components/separator-showcase";
+import { SheetShowcase } from "~/app/_components/sheet-showcase";
+import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
+import { SignaturePadShowcase } from "~/app/_components/signature-pad-showcase";
+import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
+import { SliderShowcase } from "~/app/_components/slider-showcase";
+import { SortableListShowcase } from "~/app/_components/sortable-list-showcase";
+import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
+import { StatShowcase } from "~/app/_components/stat-showcase";
+import { StepperShowcase } from "~/app/_components/stepper-showcase";
+import { SwitchShowcase } from "~/app/_components/switch-showcase";
+import { TableShowcase } from "~/app/_components/table-showcase";
+import { TabsShowcase } from "~/app/_components/tabs-showcase";
+import { TagInputShowcase } from "~/app/_components/tag-input-showcase";
+import { TextEffectShowcase } from "~/app/_components/text-effect-showcase";
+import { TextareaShowcase } from "~/app/_components/textarea-showcase";
+import { TimePickerShowcase } from "~/app/_components/time-picker-showcase";
+import { TimelineShowcase } from "~/app/_components/timeline-showcase";
+import { ToastShowcase } from "~/app/_components/toast-showcase";
+import { ToggleShowcase } from "~/app/_components/toggle-showcase";
+import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
+import { TourShowcase } from "~/app/_components/tour-showcase";
+import { TraceShowcase } from "~/app/_components/trace-showcase";
+import { TreeViewShowcase } from "~/app/_components/tree-view-showcase";
+
+/** Each component page's showcase, by slug. */
+const showcases: Record<string, ComponentType> = {
+  accordion: AccordionShowcase,
+  alert: AlertShowcase,
+  "alert-dialog": AlertDialogShowcase,
+  "aspect-ratio": AspectRatioShowcase,
+  avatar: AvatarShowcase,
+  badge: BadgeShowcase,
+  breadcrumb: BreadcrumbShowcase,
+  bubble: BubbleShowcase,
+  button: ButtonShowcase,
+  "button-group": ButtonGroupShowcase,
+  calendar: CalendarShowcase,
+  card: CardShowcase,
+  carousel: CarouselShowcase,
+  chart: ChartShowcase,
+  checkbox: CheckboxShowcase,
+  "code-block": CodeBlockShowcase,
+  collapsible: CollapsibleShowcase,
+  "color-picker": ColorPickerShowcase,
+  combobox: ComboboxShowcase,
+  command: CommandShowcase,
+  compare: CompareShowcase,
+  confetti: ConfettiShowcase,
+  "context-menu": ContextMenuShowcase,
+  "data-table": DataTableShowcase,
+  "date-picker": DatePickerShowcase,
+  dialog: DialogShowcase,
+  dock: DockShowcase,
+  drawer: DrawerShowcase,
+  "dropdown-menu": DropdownMenuShowcase,
+  empty: EmptyShowcase,
+  "file-upload": FileUploadShowcase,
+  form: FormShowcase,
+  gauge: GaugeShowcase,
+  "hold-button": HoldButtonShowcase,
+  "hover-card": HoverCardShowcase,
+  "inline-edit": InlineEditShowcase,
+  input: InputShowcase,
+  "input-group": InputGroupShowcase,
+  item: ItemShowcase,
+  kanban: KanbanShowcase,
+  kbd: KbdShowcase,
+  label: LabelShowcase,
+  lightbox: LightboxShowcase,
+  list: ListShowcase,
+  marquee: MarqueeShowcase,
+  "mention-input": MentionInputShowcase,
+  menubar: MenubarShowcase,
+  "navigation-menu": NavigationMenuShowcase,
+  "number-input": NumberInputShowcase,
+  "number-ticker": NumberTickerShowcase,
+  "otp-input": OTPInputShowcase,
+  pagination: PaginationShowcase,
+  "password-strength": PasswordStrengthShowcase,
+  popover: PopoverShowcase,
+  progress: ProgressShowcase,
+  "prompt-input": PromptInputShowcase,
+  "radio-group": RadioGroupShowcase,
+  rating: RatingShowcase,
+  resizable: ResizableShowcase,
+  "scroll-area": ScrollAreaShowcase,
+  select: SelectShowcase,
+  separator: SeparatorShowcase,
+  sheet: SheetShowcase,
+  sidebar: SidebarShowcase,
+  "signature-pad": SignaturePadShowcase,
+  skeleton: SkeletonShowcase,
+  slider: SliderShowcase,
+  "sortable-list": SortableListShowcase,
+  spinner: SpinnerShowcase,
+  stat: StatShowcase,
+  stepper: StepperShowcase,
+  switch: SwitchShowcase,
+  table: TableShowcase,
+  tabs: TabsShowcase,
+  "tag-input": TagInputShowcase,
+  "text-effect": TextEffectShowcase,
+  textarea: TextareaShowcase,
+  "time-picker": TimePickerShowcase,
+  timeline: TimelineShowcase,
+  toast: ToastShowcase,
+  toggle: ToggleShowcase,
+  tooltip: TooltipShowcase,
+  tour: TourShowcase,
+  trace: TraceShowcase,
+  "tree-view": TreeViewShowcase,
+};
+
+/** Renders a component page's demos. A client component, so the server page passes a slug. */
+export function Showcase({ slug }: { slug: string }) {
+  const Demos = showcases[slug];
+  return Demos ? <Demos /> : null;
+}

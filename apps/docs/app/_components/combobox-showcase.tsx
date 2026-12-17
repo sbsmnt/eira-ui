@@ -53,7 +53,7 @@ function CityDemo() {
 
 export function ComboboxShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Search as you type"
         description="Matches labels and descriptions, ignoring case and accents. Arrow keys move the sliding highlight, Enter picks, Escape puts back the last choice."

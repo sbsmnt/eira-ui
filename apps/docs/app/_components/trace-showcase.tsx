@@ -157,7 +157,7 @@ function LiveRun() {
 
 export function TraceShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="A live run"
         description="Steps slide in as they start; the running one shimmers and spins a ring round its icon, and the line to the next step draws down when it finishes. Open the edit or test steps to see their details."

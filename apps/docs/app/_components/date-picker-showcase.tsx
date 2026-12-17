@@ -40,7 +40,7 @@ function StayDemo() {
 
 export function DatePickerShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Date"
         description="The calendar opens on the chosen day, with focus on it, and closes once you pick. The clear button pops in when there's a value. It takes its label from the Field."

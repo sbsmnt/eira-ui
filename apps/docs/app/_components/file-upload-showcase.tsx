@@ -67,11 +67,10 @@ function Attachments() {
 
 export function FileUploadShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
         title="Attachments"
         description="Drag files over the zone to see it lift, or click to browse. Wrong types, big files and the fifth file are turned away with a shake. This demo fakes the upload to show progress; nothing leaves your browser."
-        wide
       >
         <Attachments />
       </Demo>

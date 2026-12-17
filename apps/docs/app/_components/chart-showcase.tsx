@@ -336,11 +336,10 @@ function BrowsersChart() {
 
 export function ChartShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
         title="Bar chart"
         description="Bars grow in, one series after the other. The tooltip glides between months and sums them; click a legend item to hide or show its series."
-        wide
         className="block"
       >
         <VisitsChart />
@@ -348,7 +347,6 @@ export function ChartShowcase() {
       <Demo
         title="Area chart"
         description="Switching the range morphs the areas to the new data instead of redrawing them."
-        wide
         className="block"
       >
         <TrafficChart />

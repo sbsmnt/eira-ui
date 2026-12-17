@@ -84,7 +84,7 @@ function TermsDemo() {
 
 export function CheckboxShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Select all"
         description="The tick draws itself in. The parent shows a dash when only some are chosen (indeterminate), and the box squashes slightly on press."

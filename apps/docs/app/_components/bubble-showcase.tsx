@@ -196,11 +196,10 @@ function Chat() {
 
 export function BubbleShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Conversation"
         description="Send a message: it springs up from its corner, the typing dots bounce, then the reply streams in behind a caret. Messages from one sender stack with tighter corners, and hovering a reply shows its actions."
-        wide
         className="block"
       >
         <Chat />

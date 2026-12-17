@@ -61,6 +61,21 @@ type ButtonProps = React.ComponentProps<"button"> &
     loadingLabel?: string;
   };
 
+/**
+ * A button that presses in when clicked, with a variant for every kind of action.
+ *
+ *   <Button>Save changes</Button>
+ *   <Button variant="outline" size="sm">Cancel</Button>
+ *   <Button variant="destructive" loading={deleting}>Delete project</Button>
+ *   <Button asChild variant="link">
+ *     <a href="/pricing">See pricing</a>
+ *   </Button>
+ *
+ * Variants are primary, secondary, outline, ghost, destructive and link; sizes are sm, md,
+ * lg and icon (give an icon-only button an aria-label). `loading` shows a spinner, keeps the
+ * width and ignores clicks. Buttons are type="button" unless told otherwise, so they never
+ * submit a form by accident.
+ */
 function Button({
   className,
   variant,

@@ -20,7 +20,7 @@ const palettes = [
 
 export function ScrollAreaShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Vertical"
         description="The scrollbar fades in while you hover or scroll, and the thumb widens under the pointer. The edges fade where there's more to see, and the fade eases away at the ends."

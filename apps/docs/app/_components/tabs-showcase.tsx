@@ -102,7 +102,7 @@ function ViewTabs() {
 
 export function TabsShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Underline"
         description="The indicator slides to the chosen tab, and the panel eases in from that side. Arrow keys move between tabs; disabled ones are skipped."

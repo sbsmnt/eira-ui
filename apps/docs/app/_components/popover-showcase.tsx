@@ -76,7 +76,7 @@ function FiltersDemo() {
 
 export function PopoverShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Share"
         description="Springs open from the trigger and fades out on close. Escape or a click outside closes it, and focus goes back to the trigger."

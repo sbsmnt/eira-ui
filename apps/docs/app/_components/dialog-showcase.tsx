@@ -123,7 +123,7 @@ function DeleteDemo() {
 
 export function DialogShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Form"
         description="It rises in over a dimmed page and puts focus in the first field. Escape, a click outside or × closes it, and focus goes back to the button."

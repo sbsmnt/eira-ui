@@ -17,7 +17,7 @@ const settings = [
 
 export function SwitchShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Settings"
         description="The thumb springs across, and stretches while you hold it, towards where it's about to go."

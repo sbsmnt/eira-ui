@@ -5,7 +5,7 @@ import { Demo } from "~/app/_components/demo";
 
 export function KbdShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Keys and shortcuts"
         description="Single keys, keys pressed together, and three sizes that sit inside body text, menus and buttons."

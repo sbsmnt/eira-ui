@@ -70,9 +70,8 @@ function Scramble() {
 
 export function TextEffectShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
-        wide
         title="Rise"
         description="Words fade up out of a blur, one after another, when they scroll into view. by='letter' goes letter by letter, keeping each word whole across lines."
       >

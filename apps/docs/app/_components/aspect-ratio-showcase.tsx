@@ -13,7 +13,6 @@ const ratios = [
 export function AspectRatioShowcase() {
   return (
     <Demo
-      wide
       title="Common shapes"
       description="Each frame keeps its shape as the page narrows, and the space is held before anything loads. Images and videos inside fill the frame and crop to fit."
       className="grid grid-cols-2 items-start gap-4 sm:grid-cols-4"

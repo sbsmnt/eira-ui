@@ -44,7 +44,7 @@ function Checklist() {
 
 export function ConfettiShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
         title="From a button"
         description="ConfettiButton bursts from itself when clicked. confetti() can burst from any element or point, in any direction: the second rains down from the top of the window."

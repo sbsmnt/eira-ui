@@ -131,11 +131,10 @@ function Permissions() {
 
 export function TreeViewShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="A file explorer"
         description="Folders fold open to their height and swap to an open icon; the selection bar slides to the file you pick. Sizes sit at the end of each row."
-        wide
         className="block"
       >
         <Explorer />

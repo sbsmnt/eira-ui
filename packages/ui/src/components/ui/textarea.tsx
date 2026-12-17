@@ -25,6 +25,14 @@ function fitToContent(element: HTMLTextAreaElement) {
   element.style.height = `${element.scrollHeight + borders}px`;
 }
 
+/**
+ * A multi-line text field that can grow with its text, and joins a Field like Input does.
+ *
+ *   <Textarea placeholder="Tell us more…" />
+ *   <Textarea autoResize rows={2} className="max-h-60" />
+ *
+ * With `autoResize` it fits its text as people type, up to any max height you give it.
+ */
 function Textarea({
   className,
   autoResize = false,

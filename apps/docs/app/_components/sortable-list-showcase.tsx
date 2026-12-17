@@ -75,7 +75,7 @@ function Palette() {
 
 export function SortableListShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
         title="Backlog"
         description="Drag a row by its handle and the rest slide out of its way. Or focus a handle, press Space, move with the arrow keys and press Space to drop; Escape puts it back."

@@ -39,7 +39,7 @@ function DeleteProject() {
 
 export function HoldButtonShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
         title="Hold to confirm"
         description="A fill sweeps across while you hold, by pointer or with Space or Enter. Let go early and it drains away; a quick click nudges the button as a hint. The second one needs 2.5 seconds."

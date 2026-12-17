@@ -99,7 +99,7 @@ function SignOutDemo() {
 
 export function AlertDialogShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Waits for the work"
         description="The action returns a promise, so the dialog stays open with a spinner until it settles. Here the first try fails: the dialog shakes and stays open to try again. Clicking outside only makes it pulse."

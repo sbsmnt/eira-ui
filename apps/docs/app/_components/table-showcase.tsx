@@ -204,7 +204,6 @@ function sortByRank(member: Member, key: keyof Member) {
 export function TableShowcase() {
   return (
     <Demo
-      wide
       title="Team"
       description="Sort by a column and the rows glide to their new places while its arrow turns; press again for descending, a third time to go back. Tick rows to remove them, and they fade out as the rest close up. Names sort naturally, and roles by rank."
       className="block"

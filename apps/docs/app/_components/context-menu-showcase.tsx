@@ -37,7 +37,6 @@ export function ContextMenuShowcase() {
 
   return (
     <Demo
-      wide
       title="Canvas"
       description="Right-click the canvas, or long-press it on a touch screen. The menu opens at the pointer and stays inside the screen near the edges."
       className="block"

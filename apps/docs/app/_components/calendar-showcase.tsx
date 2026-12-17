@@ -75,7 +75,7 @@ function RangeDemo() {
 
 export function CalendarShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Pick a day"
         description="Months slide in from the side you're heading to, and the selection slides to the new day. Use the arrow keys, Page Up and Page Down. Month names, weekday names and the first day of the week follow the locale."

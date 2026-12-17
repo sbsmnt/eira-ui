@@ -14,12 +14,11 @@ import { cn } from "@eira/ui/lib/utils";
 import { BookOpen, Download, Palette, Search, Shapes } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { components } from "~/app/_components/docs-nav";
+import { components, hrefFor } from "~/app/_components/docs-nav";
 
 /**
  * Finds a component or page from anywhere on the site. The trigger looks like a search
- * field; it and ⌘K / Ctrl K open a palette, and picking a component scrolls to it on the
- * components page.
+ * field; it and ⌘K / Ctrl K open a palette, and picking a component opens its page.
  */
 export function SiteSearch({
   shortcut = true,
@@ -40,12 +39,14 @@ export function SiteSearch({
 
   const jump = (id: string) =>
     run(() => {
-      if (pathname !== "/") {
-        router.push(`/#${id}`);
+      const href = hrefFor(id);
+      // A section of the home page while already there: scroll to it.
+      if (pathname === "/" && href.startsWith("/#")) {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", `#${id}`);
         return;
       }
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", `#${id}`);
+      router.push(href);
     });
 
   return (

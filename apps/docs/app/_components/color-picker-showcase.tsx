@@ -93,7 +93,7 @@ function Inline() {
 
 export function ColorPickerShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="In a form"
         description="A swatch button that opens the picker. Drag in the square, slide the hue, type a hex or pick a swatch. Colours you settle on join the Recent row."
@@ -107,7 +107,6 @@ export function ColorPickerShowcase() {
       <Demo
         title="Inline, with opacity"
         description="ColorPickerPanel sits in the page without a popover. alpha adds an opacity slider over a checkerboard. Where the browser has one, the eyedropper picks a colour from anywhere on screen. With recentStorageKey, both pickers here share their recent colours and keep them for your next visit."
-        wide
         className="block"
       >
         <Inline />

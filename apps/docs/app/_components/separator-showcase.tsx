@@ -27,7 +27,7 @@ function RevealDemo() {
 
 export function SeparatorShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Horizontal and vertical"
         description="Divides sections of a card or a row of links. Decorative by default, so screen readers skip it; set decorative={false} when it separates real sections."

@@ -111,7 +111,7 @@ function FolderDemo() {
 
 export function BreadcrumbShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Path"
         description="Links underline from the left on hover, and the last item is the current page. The ellipsis opens a menu of the pages it hides."

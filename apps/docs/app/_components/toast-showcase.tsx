@@ -2,9 +2,9 @@
 
 import { Button } from "@eira/ui/components/button";
 import { Toaster, type ToastPosition, toast } from "@eira/ui/components/toast";
-import { useState } from "react";
+import { ToggleGroup, ToggleGroupItem } from "@eira/ui/components/toggle";
+import { useId, useState } from "react";
 import { Demo } from "~/app/_components/demo";
-import { SegmentedControl } from "~/app/themes/_components/controls";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -31,13 +31,50 @@ const horizontal = [
   { value: "right", label: "Right" },
 ] as const;
 
+/** A labelled row of options where exactly one is always chosen. */
+function Choice<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: readonly { value: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="grid gap-1.5">
+      <span id={id} className="text-sm font-medium">
+        {label}
+      </span>
+      <ToggleGroup
+        type="single"
+        variant="outline"
+        size="sm"
+        aria-labelledby={id}
+        value={value}
+        // Ignore clicks that would leave nothing chosen.
+        onValueChange={(next: string) => next && onChange(next as T)}
+      >
+        {options.map((option) => (
+          <ToggleGroupItem key={option.value} value={option.value}>
+            {option.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </div>
+  );
+}
+
 export function ToastShowcase() {
   const [edge, setEdge] = useState<"top" | "bottom">("bottom");
   const [side, setSide] = useState<"left" | "center" | "right">("right");
   const position = `${edge}-${side}` as ToastPosition;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Toaster position={position} />
       <Demo
         title="Variants"
@@ -126,10 +163,9 @@ export function ToastShowcase() {
         title="Position"
         description="Toasts enter from the nearest edge and stack away from it."
         className="grid gap-4 sm:grid-cols-[auto_1fr_auto] sm:items-end"
-        wide
       >
-        <SegmentedControl label="Edge" value={edge} options={vertical} onChange={setEdge} />
-        <SegmentedControl label="Side" value={side} options={horizontal} onChange={setSide} />
+        <Choice label="Edge" value={edge} options={vertical} onChange={setEdge} />
+        <Choice label="Side" value={side} options={horizontal} onChange={setSide} />
         <Button
           onClick={() =>
             toast("Hello from here", {

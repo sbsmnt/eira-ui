@@ -58,7 +58,7 @@ function Stepper() {
 
 export function ButtonGroupShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Joined buttons"
         description="Neighbours share a border and only the outer corners stay round. Hover or tab through: the active button rises above the seams. Pressing one dips it instead of shrinking it."

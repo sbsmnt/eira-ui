@@ -24,7 +24,7 @@ const articles = [
 
 export function CardShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Header, action and footer"
         description="The action sits in the header's corner, like a badge or menu."

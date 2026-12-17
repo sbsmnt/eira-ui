@@ -54,7 +54,7 @@ function PriceDemo() {
 
 export function SliderShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Value bubble"
         description="The thumb grows under the pointer and springs back when let go. With showValue, a bubble shows the value while you hover, focus or drag."

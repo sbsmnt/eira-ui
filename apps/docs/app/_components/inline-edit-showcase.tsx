@@ -65,7 +65,7 @@ function Username() {
 
 export function InlineEditShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
         title="Rename in place"
         description="Click the name or the summary. The field keeps their font and grows as you type. Enter saves (Cmd+Enter for the summary), Escape cancels, clicking away saves."

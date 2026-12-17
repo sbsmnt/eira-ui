@@ -148,9 +148,8 @@ function PasswordDemo() {
 
 export function InputShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
-        wide
         title="Validation"
         description="Submit with a bad address: the field shakes once and the error slides in. It clears as soon as the value is fixed. Errors are linked to the input and announced by screen readers."
       >

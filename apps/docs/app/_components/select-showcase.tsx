@@ -96,7 +96,7 @@ function TimezoneDemo() {
 
 export function SelectShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="With descriptions"
         description="The highlight slides to the option under the pointer or keyboard, and the check draws itself in. Type a letter to jump to an option."

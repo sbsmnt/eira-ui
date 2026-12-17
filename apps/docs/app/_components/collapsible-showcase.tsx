@@ -68,7 +68,7 @@ function AdvancedDemo() {
 
 export function CollapsibleShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Show more"
         description="The rest of the list eases open to its natural height and folds shut again. The chevron turns with it."

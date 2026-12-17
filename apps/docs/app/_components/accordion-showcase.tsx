@@ -60,7 +60,7 @@ const settings = [
 
 export function AccordionShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="One at a time"
         description="Opening a question closes the last one. Panels unfold to their height while the text fades in; arrow keys move between questions."

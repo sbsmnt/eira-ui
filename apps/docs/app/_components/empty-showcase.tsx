@@ -18,7 +18,7 @@ export function EmptyShowcase() {
   // Remounting replays the entrance.
   const [run, setRun] = useState(0);
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="First run"
         description="The icon pops in and the text and actions rise in one after another. With float, the icon drifts gently."
@@ -52,7 +52,7 @@ export function EmptyShowcase() {
         description="Without a border, for empty search results inside a page. The content slot can hold another search."
         className="block"
       >
-        <Empty key={run}>
+        <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <SearchX />

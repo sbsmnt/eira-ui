@@ -28,63 +28,65 @@ import { cn } from "@eira/ui/lib/utils";
 import { ChevronRight, Menu, Palette } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navGroups } from "~/app/_components/docs-nav";
+import { hrefFor, navGroups } from "~/app/_components/docs-nav";
 
-const sectionIds = navGroups.flatMap((group) => group.items.map((item) => item.id));
+/** The sections of the home page that have their own entries. */
+const homeSections = ["introduction", "install"];
 
 /**
- * The active section is the last one whose top has scrolled past the sticky header.
- * At the very bottom of the page the last section wins, since it may never reach the top.
+ * On the home page, the active section is the last one whose top has scrolled past the
+ * sticky header.
  */
-function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState(ids[0]);
+function useHomeSection(enabled: boolean) {
+  const [active, setActive] = useState(homeSections[0]);
 
   useEffect(() => {
-    // Five rect reads per scroll event is cheap, and unlike requestAnimationFrame it also
-    // runs in background tabs. React skips the render when the section hasn't changed.
+    if (!enabled) return;
     const update = () => {
-      let current = ids[0];
-      for (const id of ids) {
+      let current = homeSections[0];
+      for (const id of homeSections) {
         const top = document.getElementById(id)?.getBoundingClientRect().top;
         if (top !== undefined && top <= 140) current = id;
       }
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      setActive(atBottom ? ids[ids.length - 1] : current);
+      setActive(current);
     };
-
     update();
-    // Opening the page at #section jumps there without always firing a scroll event.
+    // Opening the page at #install jumps there without always firing a scroll event.
     const afterLoad = window.setTimeout(update, 150);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
     window.addEventListener("hashchange", update);
     return () => {
       window.clearTimeout(afterLoad);
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
       window.removeEventListener("hashchange", update);
     };
-  }, [ids]);
+  }, [enabled]);
 
-  return [active, setActive] as const;
+  return active;
 }
 
-/** The components page's side menu, built with Eira's own Sidebar. */
-export function DocsSidebar() {
-  const [active, setActive] = useActiveSection(sectionIds);
+/** The entry for the page you're on: a component page by its slug, or a home page section. */
+function useActiveEntry() {
+  const pathname = usePathname();
+  const home = useHomeSection(pathname === "/");
+  if (pathname === "/") return home;
+  if (pathname.startsWith("/components/")) return pathname.split("/")[2];
+  if (pathname === "/icons") return "icons";
+  return undefined;
+}
 
-  // Arriving from another page (e.g. the header search) with #section: Next's client-side
-  // navigation doesn't always scroll there, so do it once the page has laid out.
+/** The docs' side menu, built with Eira's own Sidebar. It stays mounted between pages. */
+export function DocsSidebar() {
+  const active = useActiveEntry();
+  const menu = useRef<HTMLElement>(null);
+
+  // Keep the current page's entry in view, e.g. after arriving from search or a link.
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id) return;
-    const frame = requestAnimationFrame(() =>
-      document.getElementById(id)?.scrollIntoView({ block: "start" }),
-    );
-    return () => cancelAnimationFrame(frame);
-  }, []);
+    const link = menu.current?.querySelector<HTMLElement>(`[data-entry="${active}"]`);
+    link?.scrollIntoView({ block: "nearest" });
+  }, [active]);
 
   return (
     <SidebarProvider>
@@ -94,7 +96,7 @@ export function DocsSidebar() {
         className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] py-6 lg:block"
         aria-label="Documentation"
       >
-        <SidebarContent aria-label="Sections" className="px-0">
+        <SidebarContent ref={menu} aria-label="Sections" className="px-0">
           {navGroups.map((group) => (
             <SidebarGroup key={group.label}>
               <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
@@ -105,13 +107,12 @@ export function DocsSidebar() {
                       <SidebarMenuButton
                         asChild
                         isActive={active === item.id}
-                        current="location"
+                        current={item.id === "install" ? "location" : "page"}
                         tooltip={item.label}
-                        onClick={() => setActive(item.id)}
                       >
-                        <a href={`#${item.id}`}>
+                        <Link href={hrefFor(item.id)} data-entry={item.id}>
                           <item.icon /> {item.label}
-                        </a>
+                        </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
@@ -147,20 +148,12 @@ export function DocsSidebar() {
 
 /**
  * Navigation for small screens, where the sidebar is hidden: a bar under the header that
- * names the section you're in and opens every section in a side panel.
+ * names the page you're on and opens every entry in a side panel.
  */
 export function DocsMobileNav() {
-  const [active, setActive] = useActiveSection(sectionIds);
+  const active = useActiveEntry();
   const [open, setOpen] = useState(false);
-  // The section picked in the panel, scrolled to once the panel has fully closed.
-  const pending = useRef<string | null>(null);
   const current = navGroups.flatMap((group) => group.items).find((item) => item.id === active);
-
-  const go = (id: string) => {
-    pending.current = id;
-    setActive(id);
-    setOpen(false);
-  };
 
   return (
     <div className="sticky top-14 z-10 -mx-6 mb-8 border-b bg-background/85 px-6 py-2 backdrop-blur lg:hidden">
@@ -168,7 +161,7 @@ export function DocsMobileNav() {
         <SheetTrigger asChild>
           <Button variant="ghost" size="sm" className="-ml-2 gap-2">
             <Menu />
-            <span className="text-muted-foreground">Components</span>
+            <span className="text-muted-foreground">Docs</span>
             {current && (
               <>
                 <ChevronRight className="size-3.5 text-muted-foreground" />
@@ -187,21 +180,11 @@ export function DocsMobileNav() {
         </SheetTrigger>
         <SheetContent
           className="w-72 max-w-[85vw]"
-          // Runs once the panel has slid away and released the page's scroll: jump to the
-          // section picked, and keep focus from going back to the menu button.
-          onCloseAutoFocus={(event) => {
-            const id = pending.current;
-            if (!id) return;
-            event.preventDefault();
-            pending.current = null;
-            document.getElementById(id)?.scrollIntoView({ block: "start" });
-            history.replaceState(null, "", `#${id}`);
-          }}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             const link = document.querySelector<HTMLElement>("[data-mobile-nav] [aria-current]");
             if (!link) return;
-            // Centre the current section in the panel's own scroll area. scrollIntoView would
+            // Centre the current entry in the panel's own scroll area. scrollIntoView would
             // scroll the page behind it too.
             let scroller = link.parentElement;
             while (scroller && scroller.scrollHeight <= scroller.clientHeight) {
@@ -216,8 +199,8 @@ export function DocsMobileNav() {
           }}
         >
           <SheetHeader>
-            <SheetTitle>Components</SheetTitle>
-            <SheetDescription className="sr-only">Jump to a section of this page.</SheetDescription>
+            <SheetTitle>Docs</SheetTitle>
+            <SheetDescription className="sr-only">Go to a component or guide.</SheetDescription>
           </SheetHeader>
           <SheetBody className="px-3 pb-6">
             <nav aria-label="Sections" data-mobile-nav className="grid gap-5">
@@ -229,13 +212,10 @@ export function DocsMobileNav() {
                       const isActive = item.id === active;
                       return (
                         <li key={item.id}>
-                          <a
-                            href={`#${item.id}`}
-                            aria-current={isActive ? "location" : undefined}
-                            onClick={(event) => {
-                              event.preventDefault();
-                              go(item.id);
-                            }}
+                          <Link
+                            href={hrefFor(item.id)}
+                            aria-current={isActive ? "page" : undefined}
+                            onClick={() => setOpen(false)}
                             className={cn(
                               "relative isolate flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground outline-none",
                               "transition-colors duration-(--duration-fast) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
@@ -250,7 +230,7 @@ export function DocsMobileNav() {
                               />
                             )}
                             <item.icon /> {item.label}
-                          </a>
+                          </Link>
                         </li>
                       );
                     })}
@@ -261,6 +241,7 @@ export function DocsMobileNav() {
                 <p className="px-3 text-xs font-medium text-muted-foreground">Tools</p>
                 <Link
                   href="/themes"
+                  onClick={() => setOpen(false)}
                   className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors duration-(--duration-fast) outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4"
                 >
                   <Palette /> Theme playground

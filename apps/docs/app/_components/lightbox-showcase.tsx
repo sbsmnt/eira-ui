@@ -22,9 +22,8 @@ const photos: LightboxImage[] = [
 
 export function LightboxShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
-        wide
         title="A gallery"
         description="Pick a photo: it grows out of its thumbnail. Swipe, drag or use the arrows and arrow keys to move along; drag down, press Escape or close to shrink it back into the grid."
       >

@@ -50,7 +50,7 @@ function CountDemo() {
 
 export function BadgeShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Variants"
         description="Soft is a quieter tint of the brand colour, for most labels."
@@ -79,7 +79,6 @@ export function BadgeShowcase() {
         </Badge>
       </Demo>
       <Demo
-        wide
         title="Counts"
         description="BadgeCount rolls the number up as it grows and down as it shrinks, caps it at 99+, and pops in and out when hideZero is on. Screen readers hear the count with its label."
       >

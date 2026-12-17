@@ -28,7 +28,7 @@ const files = [
 
 export function ItemShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Settings rows"
         description="Media, text and a control in one row. As links, rows lift a little under the pointer and the chevron nudges forward."

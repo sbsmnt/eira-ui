@@ -39,7 +39,7 @@ function Slide({ name, caption, hue }: { name: string; caption: string; hue: num
 
 export function CarouselShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="One at a time"
         description="Swipe, scroll sideways, drag with the mouse, or use the arrows and the arrow keys. The dot marker slides to the current slide. This one loops and advances every 4 seconds, pausing while you hover or focus it."

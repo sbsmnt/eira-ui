@@ -58,7 +58,7 @@ function DismissibleAlerts() {
 
 export function AlertShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Variants"
         description="Neutral and info for notices, success to confirm, warning and destructive for things that need attention. Warnings and errors are announced straight away."

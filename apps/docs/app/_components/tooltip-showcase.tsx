@@ -37,7 +37,7 @@ const sides = [
 
 export function TooltipShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Toolbar"
         description="Labels for icon buttons, with their shortcuts. Once one is showing, moving along the toolbar swaps the label straight away, without the delay or the entrance."

@@ -68,9 +68,8 @@ function MeterOnly() {
 
 export function PasswordStrengthShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
-        wide
         title="Sign up"
         description="The bars fill and change colour as more rules pass, and each rule ticks itself off. The eye button shows what you've typed. Try “Sunny-days-42”."
       >

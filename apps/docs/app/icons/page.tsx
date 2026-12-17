@@ -36,7 +36,7 @@ export default function IconsPage() {
   return (
     <div className="min-h-dvh">
       <SiteHeader wide />
-      <main className="mx-auto grid max-w-7xl gap-16 px-6 py-10">
+      <main className="mx-auto grid max-w-384 gap-16 px-6 py-10">
         <div className="grid gap-8">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight">Animated icons</h1>

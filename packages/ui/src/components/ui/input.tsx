@@ -62,6 +62,19 @@ function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
   };
 }
 
+/**
+ * A text field, with optional icons, that takes its label, hint and error from a Field.
+ *
+ *   <Field>
+ *     <FieldLabel>Email</FieldLabel>
+ *     <Input type="email" placeholder="you@example.com" startIcon={<Mail />} />
+ *     <FieldDescription>We'll only use it for receipts.</FieldDescription>
+ *   </Field>
+ *   <Input size="sm" aria-label="Search" startIcon={<Search />} />
+ *
+ * Sizes are sm, md and lg. Inside a Field it's labelled and described for screen readers
+ * without any ids, and it shakes once when it turns invalid.
+ */
 function Input({
   className,
   wrapperClassName,

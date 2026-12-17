@@ -42,7 +42,16 @@ type BadgeProps = React.ComponentProps<"span"> &
     dot?: boolean | "pulse";
   };
 
-/** A short label for status, categories or counts. */
+/**
+ * A short label for status, categories or counts.
+ *
+ *   <Badge>New</Badge>
+ *   <Badge variant="soft" dot="pulse">Live</Badge>
+ *   <BadgeCount count={unread} max={99} label="unread messages" />
+ *
+ * Variants are primary, soft, secondary, outline and destructive. `dot` adds a status dot,
+ * and "pulse" makes it pulse for live states.
+ */
 function Badge({
   className,
   variant,

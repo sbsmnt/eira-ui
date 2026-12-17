@@ -39,7 +39,15 @@ function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
   };
 }
 
-/** An on/off toggle for settings that apply at once. Joins a Field automatically. */
+/**
+ * An on/off toggle for settings that apply at once.
+ *
+ *   <Switch id="wifi" checked={on} onCheckedChange={setOn} />
+ *   <Label htmlFor="wifi">Wi-Fi</Label>
+ *   <Switch size="sm" aria-label="Notifications" defaultChecked />
+ *
+ * Sizes are sm and md. Joins a Field automatically.
+ */
 function Switch({ className, size, ref, ...props }: SwitchProps) {
   const controlProps = useFieldControlProps(props);
   const invalid = controlProps["aria-invalid"] === true || controlProps["aria-invalid"] === "true";

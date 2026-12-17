@@ -107,9 +107,8 @@ function NewCard() {
 
 export function CompareShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
-        wide
         title="Drag to compare"
         description="Drag anywhere in it, or click to spring the line over. The handle is a slider: arrow keys move it, Shift moves it further, Home and End go to the edges."
       >

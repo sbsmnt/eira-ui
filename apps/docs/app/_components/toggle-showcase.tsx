@@ -107,7 +107,7 @@ function GroupsDemo() {
 
 export function ToggleShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Toggles"
         description="A fill pops in behind a pressed toggle, and it squashes slightly while you press. Two variants and three sizes."

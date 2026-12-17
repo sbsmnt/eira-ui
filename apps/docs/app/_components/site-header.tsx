@@ -44,7 +44,7 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
       <div
         className={cn(
           "mx-auto flex h-14 items-center justify-between gap-2 px-4 sm:gap-6 sm:px-6",
-          wide ? "max-w-7xl" : "max-w-4xl",
+          wide ? "max-w-384" : "max-w-4xl",
         )}
       >
         <div className="flex min-w-0 items-center gap-2 sm:gap-6">

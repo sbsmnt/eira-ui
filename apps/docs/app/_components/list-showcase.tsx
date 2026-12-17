@@ -145,7 +145,7 @@ function ReorderDemo() {
 
 export function ListShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Add, remove and swipe"
         description="New tasks grow into place and removed ones collapse away. Swipe a task sideways to remove it, or use its × button."

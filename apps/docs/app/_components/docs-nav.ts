@@ -92,9 +92,17 @@ import {
 /** One entry in the docs navigation: a section of the components page. */
 export type SectionLink = { id: string; label: string; icon: LucideIcon };
 
+/** Where each entry lives: components on their own pages, the guides on the home page. */
+export function hrefFor(id: string) {
+  if (id === "introduction") return "/";
+  if (id === "install") return "/#install";
+  if (id === "icons") return "/icons";
+  return `/components/${id}`;
+}
+
 /**
- * The components, A–Z. The sidebar, the order of sections on the page and the header search
- * all read this list, so they stay in step.
+ * The components, A–Z. The sidebar, the home page's list and the header search all read this
+ * list, so they stay in step.
  */
 export const components: SectionLink[] = [
   { id: "accordion", label: "Accordion", icon: ChevronsDownUp },

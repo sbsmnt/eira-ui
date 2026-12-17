@@ -24,9 +24,17 @@ function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
 }
 
 /**
- * Picks a number, or a range with two thumbs, by dragging or with the arrow keys. The thumb
- * grows under the pointer and springs back on release. Inside a Field it's labelled by the
- * FieldLabel.
+ * Picks a number, or a range with two thumbs, by dragging or with the arrow keys.
+ *
+ *   <Slider defaultValue={[40]} aria-label="Volume" showValue />
+ *   <Slider
+ *     defaultValue={[20, 80]}
+ *     thumbLabels={["Minimum", "Maximum"]}
+ *     formatValue={(value) => `€${value}`}
+ *   />
+ *
+ * The thumb grows under the pointer and springs back on release. Inside a Field it's
+ * labelled by the FieldLabel.
  */
 function Slider({
   className,

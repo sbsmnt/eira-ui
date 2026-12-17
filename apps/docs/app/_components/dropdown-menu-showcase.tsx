@@ -127,7 +127,7 @@ function ViewDemo() {
 
 export function DropdownMenuShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Actions"
         description="Springs open from the button, and the highlight slides between items as you point or use the arrow keys. Typeahead jumps to an item, and the right arrow opens a submenu."

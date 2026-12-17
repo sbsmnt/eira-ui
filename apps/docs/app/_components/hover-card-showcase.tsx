@@ -10,7 +10,7 @@ const mention =
 
 export function HoverCardShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Profile"
         description="Rest the pointer on the name, or tab to it. The card rises from the link after a short pause, and stays open while you move onto it."

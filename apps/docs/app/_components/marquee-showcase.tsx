@@ -114,9 +114,8 @@ function Feed() {
 
 export function MarqueeShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
-        wide
         title="Logos"
         description="Children repeat as often as it takes to fill the row, and fade out at both ends. Hover to ease it to a stop."
       >

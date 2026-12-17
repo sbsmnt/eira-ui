@@ -135,11 +135,10 @@ function Composer() {
 
 export function PromptInputShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Chat composer"
         description="Type a few lines: the field grows, then scrolls. Send turns into a spinner, then a stop button while the reply streams in. Attachments pop in and out, and the toolbar holds your own controls."
-        wide
         className="block"
       >
         <Composer />

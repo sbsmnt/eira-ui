@@ -124,7 +124,7 @@ function SidesDemo() {
 
 export function DrawerShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Bottom sheet"
         description="Drag it down to close: past a third of the way, or a quick flick. Less than that springs back. The page behind brightens as you drag."

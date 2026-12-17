@@ -103,7 +103,7 @@ function Pipeline() {
 
 export function TimelineShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="An order's journey"
         description="Each event fades in after the one before and the line draws itself between them, once, as it scrolls into view. The current marker pulses."
@@ -121,7 +121,6 @@ export function TimelineShowcase() {
       <Demo
         title="Horizontal"
         description='orientation="horizontal" runs left to right and scrolls sideways when it runs out of room. The line is dashed ahead of what&apos;s done; error marks a step that failed.'
-        wide
         className="block"
       >
         <Pipeline />

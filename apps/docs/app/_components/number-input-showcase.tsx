@@ -72,7 +72,7 @@ function RotationDemo() {
 
 export function NumberInputShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Steppers and formatting"
         description="Hold − or + to keep stepping. The number nudges in the direction it moved and bumps when it hits a limit. Prices show as currency, then switch to plain digits while you type."

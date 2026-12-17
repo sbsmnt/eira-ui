@@ -95,7 +95,7 @@ function CompactDemo() {
 
 export function PaginationShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Results"
         description="The marker slides to the new page. paginationRange works out which pages to show, and keeps the same number of controls as you move, so nothing jumps around."

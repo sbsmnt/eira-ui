@@ -46,9 +46,8 @@ function SaveDemo() {
 
 export function ButtonShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
-        wide
         title="Variants"
         description="Six variants for every level of emphasis. Press and hold to feel the spring."
       >

@@ -61,9 +61,8 @@ function Desktop() {
 
 export function DockShowcase() {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-12">
       <Demo
-        wide
         title="An app dock"
         description="Sweep the pointer along it: the icon underneath swells most, its neighbours a little, on a spring. Tab in and use the arrow keys for the same ripple. A dot marks open apps; the bin is disabled."
       >

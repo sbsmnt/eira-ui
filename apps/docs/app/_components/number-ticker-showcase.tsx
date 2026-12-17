@@ -116,11 +116,10 @@ function Locales() {
 
 export function NumberTickerShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="A dashboard"
         description="Each digit is a reel that springs to its new place, so small changes roll a little and big ones roll a lot. Currency, percent and compact formats all work."
-        wide
         className="block"
       >
         <Revenue />

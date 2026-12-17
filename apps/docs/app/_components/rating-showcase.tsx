@@ -81,7 +81,7 @@ function Halves() {
 
 export function RatingShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Rate something"
         description="Hovering previews the score. Picking one pops the stars up to it, one after another."
@@ -99,7 +99,6 @@ export function RatingShowcase() {
       <Demo
         title="A review summary"
         description="readOnly shows a score without taking input; screen readers hear it as one image, “Average rating: 4.5 out of 5 stars”."
-        wide
         className="block"
       >
         <Summary />
@@ -107,7 +106,6 @@ export function RatingShowcase() {
       <Demo
         title="Sizes, icons and states"
         description="Small, medium and large; any icon, recoloured with --rating; and disabled."
-        wide
         className="grid items-start gap-4 sm:grid-cols-2"
       >
         <div className="grid gap-3">

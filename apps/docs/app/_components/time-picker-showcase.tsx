@@ -74,7 +74,7 @@ function Alarm() {
 
 export function TimePickerShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="A booking"
         description="Type the digits, or use the arrow keys: Up and Down change a part, Left and Right move between them. Digits roll as they change. The clock opens columns to pick from, in 15-minute steps here."

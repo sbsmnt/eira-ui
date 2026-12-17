@@ -58,7 +58,7 @@ function VerifyDemo() {
 
 export function OTPInputShowcase() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
       <Demo
         title="Verify"
         description="Each digit pops into its box and the ring slides on to the next one. Pasting a whole code works, even with a dash in it. A wrong code shakes the boxes."

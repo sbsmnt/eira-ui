@@ -1,0 +1,570 @@
+/**
+ * Every component's docs page: its slug (which is also its registry name), title, one-line
+ * description, and the showcase file whose demos it shows. In A–Z order, which is also the
+ * order of the previous and next links. Backticks in a description show as code.
+ */
+export type ComponentPage = {
+  slug: string;
+  title: string;
+  description: string;
+  /** The showcase's file in app/_components, read at build time for each demo's code. */
+  showcase: string;
+};
+
+export const componentPages: ComponentPage[] = [
+  {
+    slug: "accordion",
+    title: "Accordion",
+    description: "Sections that open and close in place, for FAQs, settings and long details.",
+    showcase: "accordion-showcase.tsx",
+  },
+  {
+    slug: "alert",
+    title: "Alert",
+    description:
+      "Messages that stay on the page until they're dealt with. For brief confirmations, use a toast.",
+    showcase: "alert-showcase.tsx",
+  },
+  {
+    slug: "alert-dialog",
+    title: "Alert dialog",
+    description: "Asks for confirmation before something that can't easily be undone.",
+    showcase: "alert-dialog-showcase.tsx",
+  },
+  {
+    slug: "aspect-ratio",
+    title: "Aspect ratio",
+    description: "Keeps media at a fixed shape as the width changes.",
+    showcase: "aspect-ratio-showcase.tsx",
+  },
+  {
+    slug: "avatar",
+    title: "Avatar",
+    description: "A person's picture, with their initials while it loads or when there isn't one.",
+    showcase: "avatar-showcase.tsx",
+  },
+  {
+    slug: "badge",
+    title: "Badge",
+    description: "Short labels for status, categories and counts.",
+    showcase: "badge-showcase.tsx",
+  },
+  {
+    slug: "breadcrumb",
+    title: "Breadcrumb",
+    description:
+      "The path from the top of a site to the current page, so people know where they are and can step back up.",
+    showcase: "breadcrumb-showcase.tsx",
+  },
+  {
+    slug: "bubble",
+    title: "Bubble",
+    description:
+      "Chat messages grouped by sender, with a typing indicator and replies that stream in.",
+    showcase: "bubble-showcase.tsx",
+  },
+  {
+    slug: "button",
+    title: "Button",
+    description: "Actions people can take, from saving a form to deleting a project.",
+    showcase: "button-showcase.tsx",
+  },
+  {
+    slug: "button-group",
+    title: "Button group",
+    description:
+      "Joins related buttons into one control, like a split button or a toolbar segment.",
+    showcase: "button-group-showcase.tsx",
+  },
+  {
+    slug: "calendar",
+    title: "Calendar",
+    description:
+      "A month grid for picking a day or a range, in any language, with no date library.",
+    showcase: "calendar-showcase.tsx",
+  },
+  {
+    slug: "card",
+    title: "Card",
+    description:
+      "A surface that groups related content, with slots for a header, an action, content and a footer.",
+    showcase: "card-showcase.tsx",
+  },
+  {
+    slug: "carousel",
+    title: "Carousel",
+    description: "A row of slides you swipe, drag or step through.",
+    showcase: "carousel-showcase.tsx",
+  },
+  {
+    slug: "chart",
+    title: "Chart",
+    description:
+      "Bar, area, line and donut charts on Recharts, coloured by the theme's chart tokens.",
+    showcase: "chart-showcase.tsx",
+  },
+  {
+    slug: "checkbox",
+    title: "Checkbox",
+    description: "For choosing any number of options, or agreeing to something before submitting.",
+    showcase: "checkbox-showcase.tsx",
+  },
+  {
+    slug: "code-block",
+    title: "Code block",
+    description: "Highlighted code with a copy button, line numbers, marked lines and folding.",
+    showcase: "code-block-showcase.tsx",
+  },
+  {
+    slug: "collapsible",
+    title: "Collapsible",
+    description:
+      "Shows and hides one section in place, such as a longer list or advanced settings.",
+    showcase: "collapsible-showcase.tsx",
+  },
+  {
+    slug: "color-picker",
+    title: "Color picker",
+    description:
+      "Pick a colour by eye, by hex or from swatches, with optional opacity and an eyedropper.",
+    showcase: "color-picker-showcase.tsx",
+  },
+  {
+    slug: "combobox",
+    title: "Combobox",
+    description:
+      "A select you can type into, for lists too long to scroll through. Built on Popover.",
+    showcase: "combobox-showcase.tsx",
+  },
+  {
+    slug: "command",
+    title: "Command",
+    description:
+      "A searchable list of commands, inline or as a ⌘K palette. Good for jumping around an app and for actions that are hard to find.",
+    showcase: "command-showcase.tsx",
+  },
+  {
+    slug: "compare",
+    title: "Compare",
+    description:
+      "Two versions of one thing with a handle that wipes between them, for edits, redesigns and before-and-afters.",
+    showcase: "compare-showcase.tsx",
+  },
+  {
+    slug: "confetti",
+    title: "Confetti",
+    description: "A burst of confetti for a moment worth celebrating, like finishing setup.",
+    showcase: "confetti-showcase.tsx",
+  },
+  {
+    slug: "context-menu",
+    title: "Context menu",
+    description:
+      "The same menu, opened at the pointer with a right-click or a long press. Use it for shortcuts to actions that also live somewhere visible.",
+    showcase: "context-menu-showcase.tsx",
+  },
+  {
+    slug: "data-table",
+    title: "Data table",
+    description: "Records to search, sort, filter, select and page through.",
+    showcase: "data-table-showcase.tsx",
+  },
+  {
+    slug: "date-picker",
+    title: "Date picker",
+    description: "A field that opens a calendar to pick a date or a range of dates.",
+    showcase: "date-picker-showcase.tsx",
+  },
+  {
+    slug: "dialog",
+    title: "Dialog",
+    description:
+      "A modal window for a focused task or a decision. The rest of the page waits until it closes.",
+    showcase: "dialog-showcase.tsx",
+  },
+  {
+    slug: "dock",
+    title: "Dock",
+    description: "A bar of app or tool icons that swell as the pointer passes over them.",
+    showcase: "dock-showcase.tsx",
+  },
+  {
+    slug: "drawer",
+    title: "Drawer",
+    description:
+      "A panel that slides in from an edge of the screen and closes with a drag, like a native sheet.",
+    showcase: "drawer-showcase.tsx",
+  },
+  {
+    slug: "dropdown-menu",
+    title: "Dropdown menu",
+    description:
+      "A menu of actions or options that opens from a button, with groups, shortcuts, submenus, checkboxes and radios.",
+    showcase: "dropdown-menu-showcase.tsx",
+  },
+  {
+    slug: "empty",
+    title: "Empty",
+    description: "What to show when there's nothing there yet.",
+    showcase: "empty-showcase.tsx",
+  },
+  {
+    slug: "file-upload",
+    title: "File upload",
+    description:
+      "Drop files on a zone or browse for them, with type and size limits and a list that can show upload progress.",
+    showcase: "file-upload-showcase.tsx",
+  },
+  {
+    slug: "form",
+    title: "Form",
+    description:
+      "Forms checked against a schema from Zod, Valibot or any Standard Schema library. No form library needed.",
+    showcase: "form-showcase.tsx",
+  },
+  {
+    slug: "gauge",
+    title: "Gauge",
+    description:
+      "A half-circle meter for a single reading against its range, like load or a score.",
+    showcase: "gauge-showcase.tsx",
+  },
+  {
+    slug: "hold-button",
+    title: "Hold button",
+    description: "A button you press and hold to confirm, for actions that are hard to undo.",
+    showcase: "hold-button-showcase.tsx",
+  },
+  {
+    slug: "hover-card",
+    title: "Hover card",
+    description:
+      "A preview that opens while the pointer rests on a link, such as a profile behind an @mention.",
+    showcase: "hover-card-showcase.tsx",
+  },
+  {
+    slug: "inline-edit",
+    title: "Inline edit",
+    description: "Text people can rename where it sits: click it, type, press Enter.",
+    showcase: "inline-edit-showcase.tsx",
+  },
+  {
+    slug: "input",
+    title: "Input & Field",
+    description:
+      "A text field, with its label, hint and error from a Field. `@eira/input` installs Field with it.",
+    showcase: "input-showcase.tsx",
+  },
+  {
+    slug: "input-group",
+    title: "Input group",
+    description: "A text field with prefixes, units, icons, buttons or a toolbar attached.",
+    showcase: "input-group-showcase.tsx",
+  },
+  {
+    slug: "item",
+    title: "Item",
+    description: "A row of media, text and actions, the building block of settings and file lists.",
+    showcase: "item-showcase.tsx",
+  },
+  {
+    slug: "kanban",
+    title: "Kanban",
+    description: "A board of columns whose cards people drag along, from to do to done.",
+    showcase: "kanban-showcase.tsx",
+  },
+  {
+    slug: "kbd",
+    title: "Kbd",
+    description: "Keyboard keys and shortcuts for menus, tooltips and help text.",
+    showcase: "kbd-showcase.tsx",
+  },
+  {
+    slug: "label",
+    title: "Label",
+    description:
+      "For a checkbox, switch or radio with its text beside it. Inside a Field, FieldLabel does the same job.",
+    showcase: "label-showcase.tsx",
+  },
+  {
+    slug: "lightbox",
+    title: "Lightbox",
+    description: "A grid of thumbnails that open into a full-screen viewer to browse through.",
+    showcase: "lightbox-showcase.tsx",
+  },
+  {
+    slug: "list",
+    title: "List",
+    description:
+      "Lists whose items animate in, out and into new positions, so changes are easy to follow.",
+    showcase: "list-showcase.tsx",
+  },
+  {
+    slug: "marquee",
+    title: "Marquee",
+    description:
+      "Content that scrolls past on a loop, such as logos, quotes or a live feed, and slows to a stop when you reach for it.",
+    showcase: "marquee-showcase.tsx",
+  },
+  {
+    slug: "mention-input",
+    title: "Mention input",
+    description:
+      "A text field for comments and messages that suggests people after @ and tags after #.",
+    showcase: "mention-input-showcase.tsx",
+  },
+  {
+    slug: "menubar",
+    title: "Menubar",
+    description: "A bar of menus, like an app's File, Edit and View.",
+    showcase: "menubar-showcase.tsx",
+  },
+  {
+    slug: "navigation-menu",
+    title: "Navigation menu",
+    description: "A site's top navigation, with panels of links that open on hover.",
+    showcase: "navigation-menu-showcase.tsx",
+  },
+  {
+    slug: "number-input",
+    title: "Number input",
+    description:
+      "For quantities, prices and measurements. Shows the number formatted for the locale, and plain digits while you edit.",
+    showcase: "number-input-showcase.tsx",
+  },
+  {
+    slug: "number-ticker",
+    title: "Number ticker",
+    description: "A number whose digits roll to each new value, in any format or locale.",
+    showcase: "number-ticker-showcase.tsx",
+  },
+  {
+    slug: "otp-input",
+    title: "OTP input",
+    description: "One-time codes and PINs, one character per box, with paste and SMS autofill.",
+    showcase: "otp-input-showcase.tsx",
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    description: "Moves between pages of a long list, with the current page marked.",
+    showcase: "pagination-showcase.tsx",
+  },
+  {
+    slug: "password-strength",
+    title: "Password strength",
+    description:
+      "A password field with a meter and a checklist, so people can see how strong a password is as they type it.",
+    showcase: "password-strength-showcase.tsx",
+  },
+  {
+    slug: "popover",
+    title: "Popover",
+    description:
+      "A floating panel for small, related controls, anchored to the button that opens it.",
+    showcase: "popover-showcase.tsx",
+  },
+  {
+    slug: "progress",
+    title: "Progress",
+    description:
+      "How far a task has got, as a bar or a ring. For content that's loading, use Skeleton.",
+    showcase: "progress-showcase.tsx",
+  },
+  {
+    slug: "prompt-input",
+    title: "Prompt input",
+    description:
+      "The message box of an AI chat, with attachments and a send button that becomes stop.",
+    showcase: "prompt-input-showcase.tsx",
+  },
+  {
+    slug: "radio-group",
+    title: "Radio group",
+    description: "For choosing exactly one of a few options that should all stay visible.",
+    showcase: "radio-group-showcase.tsx",
+  },
+  {
+    slug: "rating",
+    title: "Rating",
+    description:
+      "Stars to give a score, or to show one. Halves, any icon, and a read-only display.",
+    showcase: "rating-showcase.tsx",
+  },
+  {
+    slug: "resizable",
+    title: "Resizable",
+    description: "Panels with handles between them that you drag to resize.",
+    showcase: "resizable-showcase.tsx",
+  },
+  {
+    slug: "scroll-area",
+    title: "Scroll area",
+    description:
+      "A scrolling box with slim scrollbars that look the same everywhere, and soft fades at the edges.",
+    showcase: "scroll-area-showcase.tsx",
+  },
+  {
+    slug: "select",
+    title: "Select",
+    description:
+      "For choosing one option from a short, fixed list. For long lists that people search, use Combobox.",
+    showcase: "select-showcase.tsx",
+  },
+  {
+    slug: "separator",
+    title: "Separator",
+    description: "A thin line between groups of content, across or down, with an optional label.",
+    showcase: "separator-showcase.tsx",
+  },
+  {
+    slug: "sheet",
+    title: "Sheet",
+    description: "A side panel for settings, details or navigation.",
+    showcase: "sheet-showcase.tsx",
+  },
+  {
+    slug: "sidebar",
+    title: "Sidebar",
+    description:
+      "Navigation with groups, collapsible sections, badges and sub-menus. The highlight slides to the active item with a spring.",
+    showcase: "sidebar-showcase.tsx",
+  },
+  {
+    slug: "signature-pad",
+    title: "Signature pad",
+    description: "Sign by drawing or by typing a name, for forms and agreements.",
+    showcase: "signature-pad-showcase.tsx",
+  },
+  {
+    slug: "skeleton",
+    title: "Skeleton",
+    description:
+      "Placeholders shaped like the content that's loading, so the page doesn't jump when it arrives.",
+    showcase: "skeleton-showcase.tsx",
+  },
+  {
+    slug: "slider",
+    title: "Slider",
+    description:
+      "For picking a value, or a range, where the rough position matters more than the exact number.",
+    showcase: "slider-showcase.tsx",
+  },
+  {
+    slug: "sortable-list",
+    title: "Sortable list",
+    description: "A list people put in their own order, by dragging or from the keyboard.",
+    showcase: "sortable-list-showcase.tsx",
+  },
+  {
+    slug: "spinner",
+    title: "Spinner",
+    description: "Shows that something is loading when you can't say how long it will take.",
+    showcase: "spinner-showcase.tsx",
+  },
+  {
+    slug: "stat",
+    title: "Stat",
+    description: "A dashboard number with its trend and a sparkline.",
+    showcase: "stat-showcase.tsx",
+  },
+  {
+    slug: "stepper",
+    title: "Stepper",
+    description: "Progress through a wizard or checkout, one numbered step at a time.",
+    showcase: "stepper-showcase.tsx",
+  },
+  {
+    slug: "switch",
+    title: "Switch",
+    description: "For settings that apply as soon as they change, with no save button.",
+    showcase: "switch-showcase.tsx",
+  },
+  {
+    slug: "table",
+    title: "Table",
+    description: "Rows of data with sortable columns and row selection.",
+    showcase: "table-showcase.tsx",
+  },
+  {
+    slug: "tabs",
+    title: "Tabs",
+    description: "Switch between views that share one place on the page.",
+    showcase: "tabs-showcase.tsx",
+  },
+  {
+    slug: "tag-input",
+    title: "Tag input",
+    description: "Turns what you type or paste into tags, for topics, labels or recipients.",
+    showcase: "tag-input-showcase.tsx",
+  },
+  {
+    slug: "text-effect",
+    title: "Text effect",
+    description: "Headings and lines that animate in: rising, typing or scrambling.",
+    showcase: "text-effect-showcase.tsx",
+  },
+  {
+    slug: "textarea",
+    title: "Textarea",
+    description:
+      "Multi-line text that can grow as you type. Like Input, it joins a Field and shakes when it turns invalid.",
+    showcase: "textarea-showcase.tsx",
+  },
+  {
+    slug: "time-picker",
+    title: "Time picker",
+    description: "A time of day, typed part by part or picked from a list.",
+    showcase: "time-picker-showcase.tsx",
+  },
+  {
+    slug: "timeline",
+    title: "Timeline",
+    description: "Events in order: an activity feed, an order&apos;s journey, a release pipeline.",
+    showcase: "timeline-showcase.tsx",
+  },
+  {
+    slug: "toast",
+    title: "Toast",
+    description:
+      "Short messages about something that just happened. Add `<Toaster />` once near the root of the app, then call `toast()` from anywhere.",
+    showcase: "toast-showcase.tsx",
+  },
+  {
+    slug: "toggle",
+    title: "Toggle",
+    description: "Buttons that stay pressed, alone or in groups where one or several can be on.",
+    showcase: "toggle-showcase.tsx",
+  },
+  {
+    slug: "tooltip",
+    title: "Tooltip",
+    description:
+      "Short labels on hover or keyboard focus, mostly for icon buttons. Keep anything someone needs to act on out of them.",
+    showcase: "tooltip-showcase.tsx",
+  },
+  {
+    slug: "tour",
+    title: "Tour",
+    description:
+      "A guided walk through a page, one spotlighted element at a time, for onboarding and new features.",
+    showcase: "tour-showcase.tsx",
+  },
+  {
+    slug: "trace",
+    title: "Trace",
+    description: "What an AI agent did on the way to its answer, step by step, as it happens.",
+    showcase: "trace-showcase.tsx",
+  },
+  {
+    slug: "tree-view",
+    title: "Tree view",
+    description:
+      "Nested items that open in place: files, categories, permissions. Full keyboard support and optional checkboxes.",
+    showcase: "tree-view-showcase.tsx",
+  },
+];
+
+export function findComponentPage(slug: string) {
+  return componentPages.find((page) => page.slug === slug);
+}
