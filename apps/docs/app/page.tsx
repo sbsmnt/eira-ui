@@ -20,6 +20,7 @@ import { ColorPickerShowcase } from "~/app/_components/color-picker-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
 import { CommandShowcase } from "~/app/_components/command-showcase";
 import { CompareShowcase } from "~/app/_components/compare-showcase";
+import { ConfettiShowcase } from "~/app/_components/confetti-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
 import { DataTableShowcase } from "~/app/_components/data-table-showcase";
 import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
@@ -31,6 +32,7 @@ import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
 import { EmptyShowcase } from "~/app/_components/empty-showcase";
 import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
 import { FormShowcase } from "~/app/_components/form-showcase";
+import { GaugeShowcase } from "~/app/_components/gauge-showcase";
 import { HoldButtonShowcase } from "~/app/_components/hold-button-showcase";
 import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
@@ -39,11 +41,13 @@ import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
 import { InstallCommand } from "~/app/_components/install-command";
 import { ItemShowcase } from "~/app/_components/item-showcase";
+import { KanbanShowcase } from "~/app/_components/kanban-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { LabelShowcase } from "~/app/_components/label-showcase";
 import { LightboxShowcase } from "~/app/_components/lightbox-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
+import { MentionInputShowcase } from "~/app/_components/mention-input-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
 import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
@@ -358,6 +362,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="confetti"
+            title="Confetti"
+            description="A burst of confetti for a moment worth celebrating, like finishing setup."
+          >
+            <ConfettiShowcase />
+          </DocSection>
+
+          <DocSection
             id="context-menu"
             title="Context menu"
             description="The same menu, opened at the pointer with a right-click or a long press. Use it for shortcuts to actions that also live somewhere visible."
@@ -438,6 +450,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="gauge"
+            title="Gauge"
+            description="A half-circle meter for a single reading against its range, like load or a score."
+          >
+            <GaugeShowcase />
+          </DocSection>
+
+          <DocSection
             id="hold-button"
             title="Hold button"
             description="A button you press and hold to confirm, for actions that are hard to undo."
@@ -490,6 +510,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="kanban"
+            title="Kanban"
+            description="A board of columns whose cards people drag along, from to do to done."
+          >
+            <KanbanShowcase />
+          </DocSection>
+
+          <DocSection
             id="kbd"
             title="Kbd"
             description="Keyboard keys and shortcuts for menus, tooltips and help text."
@@ -527,6 +555,14 @@ export default function Home() {
             description="Content that scrolls past on a loop, such as logos, quotes or a live feed, and slows to a stop when you reach for it."
           >
             <MarqueeShowcase />
+          </DocSection>
+
+          <DocSection
+            id="mention-input"
+            title="Mention input"
+            description="A text field for comments and messages that suggests people after @ and tags after #."
+          >
+            <MentionInputShowcase />
           </DocSection>
 
           <DocSection

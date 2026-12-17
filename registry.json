@@ -1551,6 +1551,66 @@
       ]
     },
     {
+      "name": "gauge",
+      "type": "registry:ui",
+      "title": "Gauge",
+      "description": "A half-circle meter whose arc fills and needle swings to the value, with coloured zones and a rolling number.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/number-ticker"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/gauge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/gauge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confetti",
+      "type": "registry:ui",
+      "title": "Confetti",
+      "description": "A burst of tumbling confetti from a button or any point, drawn on one canvas that cleans itself up, and skipped for reduced motion.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/button"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/confetti.tsx",
+          "type": "registry:ui",
+          "target": "@ui/confetti.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention Input",
+      "description": "A text field that suggests people or tags after @ or #, under the caret, and tints chosen mentions in the text.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/field"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/mention-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mention-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "A board of columns whose cards are dragged between columns, with a gap opening where they'll land, or moved by keyboard with announcements.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/kanban.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kanban.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
