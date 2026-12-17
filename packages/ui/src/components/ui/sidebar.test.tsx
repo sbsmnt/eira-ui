@@ -198,8 +198,16 @@ describe("Sidebar collapsing", () => {
       "aria-expanded",
       "false",
     );
-    const inbox = screen.getByRole("button", { name: "Inbox" });
-    expect(inbox).toHaveAttribute("title", "Inbox");
+    await user.hover(screen.getByRole("button", { name: "Inbox" }));
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Inbox");
+  });
+
+  it("shows no tooltip while the labels are showing", async () => {
+    const user = userEvent.setup();
+    render(<Collapsible collapsible="icon" />);
+    await user.hover(screen.getByRole("button", { name: "Inbox" }));
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 
   it("hides off-canvas content from keyboard and screen readers when collapsed", async () => {

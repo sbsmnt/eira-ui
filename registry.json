@@ -1869,7 +1869,14 @@
       "title": "Sidebar",
       "description": "Navigation sidebar that collapses to an icon rail or off-canvas, with groups, badges, sub-menus and a sliding active highlight.",
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "motion"],
-      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/button"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/scroll-area",
+        "@eira/tooltip"
+      ],
       "files": [
         {
           "path": "packages/ui/src/components/ui/sidebar.tsx",

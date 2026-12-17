@@ -45,7 +45,7 @@ export function CarouselShowcase() {
         description="Swipe, scroll sideways, drag with the mouse, or use the arrows and the arrow keys. The dot marker slides to the current slide. This one loops and advances every 4 seconds, pausing while you hover or focus it."
         className="block"
       >
-        <Carousel label="Places in Portugal" loop autoplay={4000}>
+        <Carousel label="Places in Portugal" loop autoplay={4000} className="mx-auto max-w-2xl">
           <CarouselContent>
             {places.map(([name, caption, hue]) => (
               <CarouselItem key={name}>

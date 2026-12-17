@@ -5,6 +5,8 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -152,7 +154,7 @@ type SidebarProps = React.ComponentProps<"aside"> &
   VariantProps<typeof sidebarVariants> & {
     /** CSS width when expanded. Defaults to 16rem. */
     width?: string;
-    /** CSS width of the icon rail when collapsed with collapsible="icon". Defaults to 3rem. */
+    /** CSS width of the icon rail when collapsed with collapsible="icon". Defaults to 3.5rem. */
     iconWidth?: string;
     /**
      * How it collapses inside a SidebarProvider: "icon" shrinks to an icon rail,
@@ -165,7 +167,7 @@ function Sidebar({
   className,
   variant,
   width = "16rem",
-  iconWidth = "3rem",
+  iconWidth = "3.5rem",
   collapsible = "offcanvas",
   style,
   children,
@@ -208,8 +210,11 @@ function Sidebar({
         )}
       >
         <SidebarStateContext.Provider value={state}>
-          {/* Scopes the sliding highlight to this sidebar. */}
-          <LayoutGroup id={layoutId}>{children}</LayoutGroup>
+          {/* Scopes the sliding highlight to this sidebar. Moving along the rail, the next
+              item's tooltip shows at once. */}
+          <TooltipProvider delayDuration={200}>
+            <LayoutGroup id={layoutId}>{children}</LayoutGroup>
+          </TooltipProvider>
         </SidebarStateContext.Provider>
       </div>
     </aside>
@@ -286,16 +291,27 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** The scrollable middle of the sidebar, rendered as a `<nav>` landmark. Give it an aria-label. */
+/**
+ * The scrolling middle of the sidebar. It scrolls in a ScrollArea, whose slim scrollbar sits
+ * over the items instead of taking width from them, which matters on the narrow icon rail.
+ */
 function SidebarContent({ className, ...props }: React.ComponentProps<"nav">) {
   return (
-    <nav
-      data-slot="sidebar-content"
-      className={cn(
-        "flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3 group-data-[collapsible=icon]/sidebar:p-2",
-        className,
-      )}
-      {...props}
-    />
+    <ScrollArea
+      data-slot="sidebar-scroll"
+      className="min-h-0 flex-1"
+      // Radix sizes its content wrapper as a table, which can grow past the rail's width.
+      viewportClassName="[&>div]:!block"
+    >
+      <nav
+        data-slot="sidebar-content"
+        className={cn(
+          "flex flex-col gap-4 overflow-x-hidden p-3 group-data-[collapsible=icon]/sidebar:p-2",
+          className,
+        )}
+        {...props}
+      />
+    </ScrollArea>
   );
 }
 
@@ -429,20 +445,22 @@ const menuButtonVariants = cva(
   [
     "relative flex w-full cursor-pointer items-center gap-2.5 overflow-hidden rounded-md text-left whitespace-nowrap text-muted-foreground",
     // On the icon rail, a square button that clips its label (still read by screen readers).
-    "group-data-[collapsible=icon]/sidebar:size-8 group-data-[collapsible=icon]/sidebar:p-2",
+    // 40px, a comfortable target, with the icon centred in it.
+    // The wide gap pushes the label fully past the clipped edge.
+    "group-data-[collapsible=icon]/sidebar:size-10 group-data-[collapsible=icon]/sidebar:gap-6 group-data-[collapsible=icon]/sidebar:p-[0.6875rem]",
     "[transition:color_var(--duration-fast)_var(--ease-smooth),background-color_var(--duration-fast)_var(--ease-smooth),transform_var(--duration-slow)_var(--ease-spring)]",
     "hover:bg-accent/60 hover:text-foreground active:scale-[0.98] active:[transition-duration:var(--duration-instant)]",
     "data-active:font-medium data-active:text-foreground data-active:hover:bg-transparent",
     "outline-none focus-visible:ring-2 focus-visible:ring-ring",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
-    "[&_svg]:size-4 [&_svg]:shrink-0",
+    "[&_svg]:shrink-0",
   ],
   {
     variants: {
       size: {
-        sm: "h-7 px-2 text-[0.8125rem]",
-        md: "h-8 px-2",
-        lg: "h-10 px-2.5",
+        sm: "h-7 px-2 text-[0.8125rem] [&_svg]:size-4",
+        md: "h-8 px-2 [&_svg]:size-[1.125rem]",
+        lg: "h-10 px-2.5 [&_svg]:size-5",
       },
     },
     defaultVariants: { size: "md" },
@@ -457,7 +475,7 @@ type SidebarMenuButtonProps = React.ComponentProps<"button"> &
     isActive?: boolean;
     /** aria-current value while active: "page" for routes, "location" for in-page sections. */
     current?: "page" | "location" | "true";
-    /** Shown as a native tooltip while the sidebar is collapsed to icons. */
+    /** The item's name, shown in a tooltip beside it while the sidebar is collapsed to icons. */
     tooltip?: string;
   };
 
@@ -473,6 +491,16 @@ function SidebarMenuButton({
 }: SidebarMenuButtonProps) {
   const Comp = asChild ? Slot : "button";
   const { iconCollapsed } = React.useContext(SidebarStateContext);
+  const button = (
+    <Comp
+      data-slot="sidebar-menu-button"
+      data-active={isActive || undefined}
+      aria-current={isActive ? current : undefined}
+      type={asChild ? undefined : (type ?? "button")}
+      className={cn(menuButtonVariants({ size }), className)}
+      {...props}
+    />
+  );
   return (
     <>
       {isActive && (
@@ -486,15 +514,18 @@ function SidebarMenuButton({
           <span className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-primary" />
         </motion.span>
       )}
-      <Comp
-        data-slot="sidebar-menu-button"
-        data-active={isActive || undefined}
-        aria-current={isActive ? current : undefined}
-        type={asChild ? undefined : (type ?? "button")}
-        title={iconCollapsed ? tooltip : undefined}
-        className={cn(menuButtonVariants({ size }), className)}
-        {...props}
-      />
+      {tooltip ? (
+        // Always wrapped, so collapsing doesn't remount the button and lose focus; while the
+        // label is showing, the tooltip stays shut.
+        <Tooltip open={iconCollapsed ? undefined : false}>
+          <TooltipTrigger asChild>{button}</TooltipTrigger>
+          <TooltipContent side="right" sideOffset={10}>
+            {tooltip}
+          </TooltipContent>
+        </Tooltip>
+      ) : (
+        button
+      )}
     </>
   );
 }
