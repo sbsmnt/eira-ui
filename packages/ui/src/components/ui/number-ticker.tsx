@@ -31,7 +31,7 @@ const digits = "0123456789";
 /** One reel: a column of 0–9 that slides so `digit` shows. */
 function Reel({ digit, reduced }: { digit: number; reduced: boolean }) {
   return (
-    <span className="relative inline-block h-[1lh] overflow-hidden">
+    <span className="relative inline-block h-[1lh] overflow-hidden align-top">
       {/* Holds the width of the widest digit, so the reel doesn't jitter as it rolls. */}
       <span className="invisible">0</span>
       <motion.span

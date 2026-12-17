@@ -2,6 +2,7 @@ import { Badge } from "@eira/ui/components/badge";
 import Link from "next/link";
 import { componentPages } from "~/app/_components/component-pages";
 import { components } from "~/app/_components/docs-nav";
+import { Hero } from "~/app/_components/hero";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { LegacyAnchors } from "~/app/_components/legacy-anchors";
 import { RichText } from "~/app/_components/rich-text";
@@ -47,31 +48,7 @@ export default function Home() {
   return (
     <>
       <LegacyAnchors />
-      <section id="introduction" className="scroll-mt-32 lg:scroll-mt-20">
-        <p className="text-sm font-medium text-primary">Design system · v0</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-          Components that feel alive.
-        </h1>
-        <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-          Eira is a motion-first React design system of {componentCount} components and {iconCount}{" "}
-          animated icons. Every component shares one set of colour and motion tokens, respects
-          reduced-motion settings, and installs into your app with the shadcn CLI.
-        </p>
-        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <Link
-            href="#components"
-            className="font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Browse the components ↓
-          </Link>
-          <Link
-            href="/themes"
-            className="font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Try the theme playground →
-          </Link>
-        </p>
-      </section>
+      <Hero componentCount={componentCount} iconCount={iconCount} />
 
       <Section id="install" title="Install">
         <ol className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-6 text-sm">
