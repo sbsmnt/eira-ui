@@ -267,7 +267,7 @@ function Tour({
                 ref={card}
                 data-slot="tour"
                 className={cn(
-                  "fixed top-0 left-0 z-50 grid w-80 max-w-[calc(100vw-1.5rem)] gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg outline-none",
+                  "fixed top-0 left-0 z-50 grid w-80 max-w-[calc(100vw-1.5rem)] gap-3 rounded-xl border bg-surface p-4 text-surface-foreground shadow-lg outline-none",
                   className,
                 )}
                 initial={{
@@ -354,7 +354,7 @@ function Tour({
                       type="button"
                       data-primary=""
                       onClick={() => (isLast ? finish() : go(index + 1))}
-                      className="h-8 cursor-pointer rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover"
+                      className="h-8 cursor-pointer rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     >
                       {isLast ? (labels?.finish ?? "Done") : (labels?.next ?? "Next")}
                     </button>

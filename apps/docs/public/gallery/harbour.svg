@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0.0" stop-color="#1e1b4b"/><stop offset="0.5" stop-color="#7c3aed"/><stop offset="1.0" stop-color="#f472b6"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#s)"/>
+<circle cx="1086" cy="240" r="80" fill="#fffbeb" opacity=".85"/>
+<path d="M0 500 Q120 453 241 483 Q364 443 488 473 Q554 449 621 479 Q692 466 764 496 Q859 444 954 474 Q1054 463 1153 493 Q1216 463 1280 493 Q1330 455 1381 485 Q1490 443 1600 473 V1000 H0Z" fill="#312e81"/>
+<path d="M0 640 Q108 606 216 636 Q276 591 336 621 Q396 599 456 629 Q540 606 623 636 Q700 599 776 629 Q842 588 909 618 Q1002 596 1096 626 Q1187 597 1278 627 Q1353 594 1428 624 Q1514 601 1600 631 V1000 H0Z" fill="#1e1b4b"/>
+<path d="M0 780 Q86 736 172 766 Q254 746 336 776 Q458 738 580 768 Q693 748 806 778 Q880 744 954 774 Q1055 748 1156 778 Q1268 746 1379 776 Q1457 744 1535 774 Q1568 744 1600 774 V1000 H0Z" fill="#0f172a"/>
+</svg>

@@ -1403,6 +1403,51 @@
       ]
     },
     {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "A bar of icon buttons that swell on a spring as the pointer passes, with floating labels, active dots, links and arrow-key navigation.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dock.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold Button",
+      "description": "A button you press and hold to confirm, with a sweeping fill, a drain on early release, keyboard holding and a drawn tick when done.",
+      "dependencies": ["class-variance-authority", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/button"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/hold-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "description": "A thumbnail grid that opens into a full-screen viewer: photos grow out of and back into their thumbnails, with swipes, arrow keys and drag to close.",
+      "dependencies": ["@radix-ui/react-dialog", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/lightbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/lightbox.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

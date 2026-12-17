@@ -24,12 +24,14 @@ import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
 import { DataTableShowcase } from "~/app/_components/data-table-showcase";
 import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
 import { DialogShowcase } from "~/app/_components/dialog-showcase";
+import { DockShowcase } from "~/app/_components/dock-showcase";
 import { DocsMobileNav, DocsSidebar } from "~/app/_components/docs-sidebar";
 import { DrawerShowcase } from "~/app/_components/drawer-showcase";
 import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
 import { EmptyShowcase } from "~/app/_components/empty-showcase";
 import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
 import { FormShowcase } from "~/app/_components/form-showcase";
+import { HoldButtonShowcase } from "~/app/_components/hold-button-showcase";
 import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
@@ -38,6 +40,7 @@ import { InstallCommand } from "~/app/_components/install-command";
 import { ItemShowcase } from "~/app/_components/item-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { LabelShowcase } from "~/app/_components/label-showcase";
+import { LightboxShowcase } from "~/app/_components/lightbox-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
@@ -381,6 +384,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="dock"
+            title="Dock"
+            description="A bar of app or tool icons that swell as the pointer passes over them."
+          >
+            <DockShowcase />
+          </DocSection>
+
+          <DocSection
             id="drawer"
             title="Drawer"
             description="A panel that slides in from an edge of the screen and closes with a drag, like a native sheet."
@@ -418,6 +429,14 @@ export default function Home() {
             description="Forms checked against a schema from Zod, Valibot or any Standard Schema library. No form library needed."
           >
             <FormShowcase />
+          </DocSection>
+
+          <DocSection
+            id="hold-button"
+            title="Hold button"
+            description="A button you press and hold to confirm, for actions that are hard to undo."
+          >
+            <HoldButtonShowcase />
           </DocSection>
 
           <DocSection
@@ -470,6 +489,14 @@ export default function Home() {
             description="For a checkbox, switch or radio with its text beside it. Inside a Field, FieldLabel does the same job."
           >
             <LabelShowcase />
+          </DocSection>
+
+          <DocSection
+            id="lightbox"
+            title="Lightbox"
+            description="A grid of thumbnails that open into a full-screen viewer to browse through."
+          >
+            <LightboxShowcase />
           </DocSection>
 
           <DocSection

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0.0" stop-color="#fb923c"/><stop offset="0.5" stop-color="#fcd34d"/><stop offset="1.0" stop-color="#fef3c7"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#s)"/>
+<circle cx="687" cy="240" r="80" fill="#fffbeb" opacity=".85"/>
+<path d="M0 500 Q58 447 115 477 Q212 420 308 450 Q360 404 412 434 Q482 399 553 429 Q644 427 736 457 Q838 429 941 459 Q996 407 1052 437 Q1126 394 1200 424 Q1308 376 1416 406 Q1508 419 1600 449 V1000 H0Z" fill="#c2410c"/>
+<path d="M0 640 Q112 573 224 603 Q280 557 335 587 Q429 558 523 588 Q588 595 653 625 Q702 551 752 581 Q874 606 996 636 Q1114 535 1231 565 Q1336 561 1442 591 Q1514 546 1585 576 Q1592 563 1600 593 V1000 H0Z" fill="#ea580c"/>
+<path d="M0 780 Q63 695 126 725 Q254 738 382 768 Q498 701 613 731 Q680 747 748 777 Q803 702 858 732 Q913 701 968 731 Q1084 749 1199 779 Q1254 697 1310 727 Q1419 748 1528 778 Q1564 733 1600 763 V1000 H0Z" fill="#9a3412"/>
+</svg>
