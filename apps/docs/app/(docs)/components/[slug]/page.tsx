@@ -87,6 +87,27 @@ export default async function ComponentPage({ params }: Props) {
         </p>
       </section>
 
+      {usage && (
+        <section aria-labelledby="usage" className="grid gap-3">
+          <Heading id="usage">Usage</Heading>
+          <CodeBlock code={usage} lang="tsx" />
+        </section>
+      )}
+
+      {demos.length > 1 && (
+        <section aria-labelledby="examples" className="grid gap-8">
+          <div>
+            <Heading id="examples">Examples</Heading>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Each one is live; the code below it is a complete example you can copy.
+            </p>
+          </div>
+          <DemoCodeProvider code={code} skip={featured}>
+            <Showcase slug={slug} />
+          </DemoCodeProvider>
+        </section>
+      )}
+
       <section aria-labelledby="dependencies" className="grid gap-3">
         <Heading id="dependencies">Dependencies</Heading>
         <p className="max-w-3xl text-sm text-muted-foreground">
@@ -169,27 +190,6 @@ export default async function ComponentPage({ params }: Props) {
           </p>
         )}
       </section>
-
-      {usage && (
-        <section aria-labelledby="usage" className="grid gap-3">
-          <Heading id="usage">Usage</Heading>
-          <CodeBlock code={usage} lang="tsx" />
-        </section>
-      )}
-
-      {demos.length > 1 && (
-        <section aria-labelledby="examples" className="grid gap-8">
-          <div>
-            <Heading id="examples">Examples</Heading>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Each one is live; the code below it is a complete example you can copy.
-            </p>
-          </div>
-          <DemoCodeProvider code={code} skip={featured}>
-            <Showcase slug={slug} />
-          </DemoCodeProvider>
-        </section>
-      )}
 
       <nav aria-label="More components" className="grid gap-3 border-t pt-8 sm:grid-cols-2">
         {previous ? (
