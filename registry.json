@@ -331,7 +331,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Text input with sizes, icon slots and a shake when it turns invalid. Joins a Field automatically.",
-      "dependencies": ["class-variance-authority", "motion"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": ["utils", "@eira/theme", "@eira/field"],
       "files": [
         {
@@ -346,7 +346,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "Multi-line text input that can grow with its content and shakes when it turns invalid. Joins a Field automatically.",
-      "dependencies": ["motion"],
+      "dependencies": [],
       "registryDependencies": ["utils", "@eira/theme", "@eira/field"],
       "files": [
         {
@@ -361,7 +361,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "Checkbox whose tick draws itself in, with an indeterminate state and a springy press. Joins a Field automatically.",
-      "dependencies": ["@radix-ui/react-checkbox", "motion"],
+      "dependencies": ["@radix-ui/react-checkbox"],
       "registryDependencies": ["utils", "@eira/theme", "@eira/field"],
       "files": [
         {
@@ -376,7 +376,7 @@
       "type": "registry:ui",
       "title": "Radio Group",
       "description": "Single-choice options with arrow-key navigation and a dot that springs in. Labelled by its Field.",
-      "dependencies": ["@radix-ui/react-radio-group", "motion"],
+      "dependencies": ["@radix-ui/react-radio-group"],
       "registryDependencies": ["utils", "@eira/theme", "@eira/field"],
       "files": [
         {
@@ -391,7 +391,7 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "On/off toggle whose thumb springs across and stretches while pressed. Joins a Field automatically.",
-      "dependencies": ["@radix-ui/react-switch", "class-variance-authority", "motion"],
+      "dependencies": ["@radix-ui/react-switch", "class-variance-authority"],
       "registryDependencies": ["utils", "@eira/theme", "@eira/field"],
       "files": [
         {
@@ -406,7 +406,7 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "Single value or range slider with a thumb that grows under the pointer and an optional value bubble. Labelled by its Field.",
-      "dependencies": ["@radix-ui/react-slider", "motion"],
+      "dependencies": ["@radix-ui/react-slider"],
       "registryDependencies": ["utils", "@eira/theme", "@eira/field"],
       "files": [
         {
@@ -1727,6 +1727,67 @@
           "path": "packages/ui/src/components/ui/step-sequencer.tsx",
           "type": "registry:ui",
           "target": "@ui/step-sequencer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter Bar",
+      "description": "Filters as chips, such as Status is Active or Price > 50, added from a searchable list and edited in place, with a matcher that applies them to your records.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/command",
+        "@eira/dropdown-menu",
+        "@eira/input",
+        "@eira/popover"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/filter-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/filter-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification Center",
+      "description": "A bell with a rolling unread count that opens an inbox grouped by day, with All and Unread tabs, mark as read, and dismiss by button or swipe.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/popover",
+        "@eira/tabs",
+        "@eira/number-ticker",
+        "@eira/icon-bell"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/notification-center.tsx",
+          "type": "registry:ui",
+          "target": "@ui/notification-center.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:ui",
+      "title": "Rich Text Editor",
+      "description": "A light rich text editor on the browser's own editing, with a formatting toolbar that floats over the selection or sits above the text.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/rich-text-editor.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rich-text-editor.tsx"
         }
       ]
     },

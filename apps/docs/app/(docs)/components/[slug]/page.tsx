@@ -9,6 +9,7 @@ import { InstallCommand } from "~/app/_components/install-command";
 import { plainText, RichText } from "~/app/_components/rich-text";
 import { Showcase } from "~/app/_components/showcases";
 import { getDemoCode, getUsage } from "~/app/_lib/demo-source";
+import { getBuiltOn, getLibraries } from "~/app/_lib/dependencies";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,6 +40,10 @@ export default async function ComponentPage({ params }: Props) {
   if (!page) notFound();
 
   const usage = getUsage(slug);
+  const libraries = getLibraries(slug);
+  const builtOn = getBuiltOn(slug);
+  // Motion is in almost everything; a component with nothing else says so plainly.
+  const onlyMotion = libraries.every((library) => library.name === "motion");
   const demos = getDemoCode(page.showcase);
   const code = Object.fromEntries(demos.map((demo) => [demo.title, demo.code]));
   // The showcase's first demo is the featured example under the title; the rest follow
@@ -80,6 +85,89 @@ export default async function ComponentPage({ params }: Props) {
           </Link>
           .
         </p>
+      </section>
+
+      <section aria-labelledby="dependencies" className="grid gap-3">
+        <Heading id="dependencies">Dependencies</Heading>
+        <p className="max-w-3xl text-sm text-muted-foreground">
+          {libraries.length === 0
+            ? "No third-party libraries: it needs only React and Eira's theme."
+            : onlyMotion
+              ? "No third-party libraries beyond Motion, which animates it."
+              : "The third-party libraries it uses, installed with it by the shadcn CLI."}
+        </p>
+        {page.dependencyNote && (
+          <p className="max-w-3xl text-sm text-muted-foreground">
+            <RichText>{page.dependencyNote}</RichText>
+          </p>
+        )}
+        {libraries.length > 0 && (
+          <ul className="divide-y overflow-hidden rounded-lg border text-sm">
+            {libraries.map((library) => (
+              <li
+                key={library.name}
+                className="grid gap-x-4 gap-y-0.5 px-4 py-2.5 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_auto] sm:items-center"
+              >
+                <a
+                  href={library.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="truncate font-mono text-[0.8125rem] font-medium underline-offset-2 hover:underline"
+                >
+                  {library.name}
+                </a>
+                <span className="text-muted-foreground">{library.purpose}</span>
+                <span className="text-xs text-muted-foreground">
+                  {library.via ? (
+                    <>
+                      through{" "}
+                      {findComponentPage(library.via.name) ? (
+                        <Link
+                          href={`/components/${library.via.name}`}
+                          className="underline underline-offset-2 hover:text-foreground"
+                        >
+                          {library.via.title}
+                        </Link>
+                      ) : (
+                        library.via.title
+                      )}
+                    </>
+                  ) : (
+                    "used directly"
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {builtOn.length > 0 && (
+          <p className="text-sm text-muted-foreground">
+            Built on{" "}
+            {builtOn.map((dependency, position) => (
+              <span key={dependency.name}>
+                {position > 0 && (position === builtOn.length - 1 ? " and " : ", ")}
+                {findComponentPage(dependency.name) ? (
+                  <Link
+                    href={`/components/${dependency.name}`}
+                    className="font-medium text-foreground underline-offset-2 hover:underline"
+                  >
+                    {dependency.title}
+                  </Link>
+                ) : dependency.name.startsWith("icon-") ? (
+                  <Link
+                    href="/icons"
+                    className="font-medium text-foreground underline-offset-2 hover:underline"
+                  >
+                    {dependency.title}
+                  </Link>
+                ) : (
+                  <span className="font-medium text-foreground">{dependency.title}</span>
+                )}
+              </span>
+            ))}
+            , installed with it.
+          </p>
+        )}
       </section>
 
       {usage && (

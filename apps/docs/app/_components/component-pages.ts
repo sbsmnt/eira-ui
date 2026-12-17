@@ -11,6 +11,8 @@ export type ComponentPage = {
   showcase: string;
   /** Marked "New" on the home page. Clear it once the next batch lands. */
   isNew?: boolean;
+  /** Shown under Dependencies, for what the library list can't say. Backticks show as code. */
+  dependencyNote?: string;
 };
 
 export const componentPages: ComponentPage[] = [
@@ -223,7 +225,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A mixer-style vertical fader with a decibel scale and a level meter whose peak holds, then falls.",
     showcase: "fader-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "file-upload",
@@ -231,6 +232,14 @@ export const componentPages: ComponentPage[] = [
     description:
       "Drop files on a zone or browse for them, with type and size limits and a list that can show upload progress.",
     showcase: "file-upload-showcase.tsx",
+  },
+  {
+    slug: "filter-bar",
+    title: "Filter bar",
+    description:
+      "Filters as chips, like Status is Active or Price > 50, added from a list and edited in place.",
+    showcase: "filter-bar-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "form",
@@ -316,7 +325,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A rotary control you drag, scroll or key to turn, ready for a synth panel or a MIDI controller.",
     showcase: "knob-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "label",
@@ -363,6 +371,13 @@ export const componentPages: ComponentPage[] = [
     title: "Navigation menu",
     description: "A site's top navigation, with panels of links that open on hover.",
     showcase: "navigation-menu-showcase.tsx",
+  },
+  {
+    slug: "notification-center",
+    title: "Notification center",
+    description: "A bell with a rolling unread count that opens an inbox grouped by day.",
+    showcase: "notification-center-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "number-input",
@@ -435,6 +450,15 @@ export const componentPages: ComponentPage[] = [
     title: "Resizable",
     description: "Panels with handles between them that you drag to resize.",
     showcase: "resizable-showcase.tsx",
+  },
+  {
+    slug: "rich-text-editor",
+    title: "Rich text editor",
+    description: "A light editor whose formatting toolbar floats over the selected text.",
+    showcase: "rich-text-editor-showcase.tsx",
+    dependencyNote:
+      "There's no editor library such as Tiptap, Lexical or Quill: editing runs on the browser's own `contenteditable` and editing commands, which keeps it small but means it suits comments, posts and descriptions rather than complex documents.",
+    isNew: true,
   },
   {
     slug: "scroll-area",
@@ -519,7 +543,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A grid of steps per track with a sweeping playhead, for drum patterns, or schedules over a week.",
     showcase: "step-sequencer-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "stepper",

@@ -456,6 +456,8 @@ function CommandDialog({
     if (!shortcut) return;
     const key = shortcut.toLowerCase();
     const onKeyDown = (event: KeyboardEvent) => {
+      // Something on the page, such as an editor's own ⌘K, already took this key press.
+      if (event.defaultPrevented) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === key) {
         event.preventDefault();
         toggle();

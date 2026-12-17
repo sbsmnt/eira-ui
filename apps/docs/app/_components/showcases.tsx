@@ -34,6 +34,7 @@ import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
 import { EmptyShowcase } from "~/app/_components/empty-showcase";
 import { FaderShowcase } from "~/app/_components/fader-showcase";
 import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
+import { FilterBarShowcase } from "~/app/_components/filter-bar-showcase";
 import { FormShowcase } from "~/app/_components/form-showcase";
 import { FunnelShowcase } from "~/app/_components/funnel-showcase";
 import { GaugeShowcase } from "~/app/_components/gauge-showcase";
@@ -54,6 +55,7 @@ import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
 import { MentionInputShowcase } from "~/app/_components/mention-input-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
 import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
+import { NotificationCenterShowcase } from "~/app/_components/notification-center-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
 import { NumberTickerShowcase } from "~/app/_components/number-ticker-showcase";
 import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
@@ -65,6 +67,7 @@ import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
 import { RatingShowcase } from "~/app/_components/rating-showcase";
 import { ResizableShowcase } from "~/app/_components/resizable-showcase";
+import { RichTextEditorShowcase } from "~/app/_components/rich-text-editor-showcase";
 import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
 import { SegmentedBarShowcase } from "~/app/_components/segmented-bar-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
@@ -129,6 +132,7 @@ const showcases: Record<string, ComponentType> = {
   "dropdown-menu": DropdownMenuShowcase,
   empty: EmptyShowcase,
   "file-upload": FileUploadShowcase,
+  "filter-bar": FilterBarShowcase,
   form: FormShowcase,
   fader: FaderShowcase,
   funnel: FunnelShowcase,
@@ -150,6 +154,7 @@ const showcases: Record<string, ComponentType> = {
   "mention-input": MentionInputShowcase,
   menubar: MenubarShowcase,
   "navigation-menu": NavigationMenuShowcase,
+  "notification-center": NotificationCenterShowcase,
   "number-input": NumberInputShowcase,
   "number-ticker": NumberTickerShowcase,
   "otp-input": OTPInputShowcase,
@@ -161,6 +166,7 @@ const showcases: Record<string, ComponentType> = {
   "radio-group": RadioGroupShowcase,
   rating: RatingShowcase,
   resizable: ResizableShowcase,
+  "rich-text-editor": RichTextEditorShowcase,
   "scroll-area": ScrollAreaShowcase,
   "segmented-bar": SegmentedBarShowcase,
   select: SelectShowcase,
