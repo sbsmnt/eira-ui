@@ -49,6 +49,7 @@ import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
 import { NumberTickerShowcase } from "~/app/_components/number-ticker-showcase";
 import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
 import { PaginationShowcase } from "~/app/_components/pagination-showcase";
+import { PasswordStrengthShowcase } from "~/app/_components/password-strength-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
@@ -64,11 +65,13 @@ import { SiteHeader } from "~/app/_components/site-header";
 import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
 import { SliderShowcase } from "~/app/_components/slider-showcase";
 import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
+import { StatShowcase } from "~/app/_components/stat-showcase";
 import { StepperShowcase } from "~/app/_components/stepper-showcase";
 import { SwitchShowcase } from "~/app/_components/switch-showcase";
 import { TableShowcase } from "~/app/_components/table-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
 import { TagInputShowcase } from "~/app/_components/tag-input-showcase";
+import { TextEffectShowcase } from "~/app/_components/text-effect-showcase";
 import { TextareaShowcase } from "~/app/_components/textarea-showcase";
 import { TimePickerShowcase } from "~/app/_components/time-picker-showcase";
 import { TimelineShowcase } from "~/app/_components/timeline-showcase";
@@ -564,6 +567,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="password-strength"
+            title="Password strength"
+            description="A password field with a meter and a checklist, so people can see how strong a password is as they type it."
+          >
+            <PasswordStrengthShowcase />
+          </DocSection>
+
+          <DocSection
             id="popover"
             title="Popover"
             description="A floating panel for small, related controls, anchored to the button that opens it."
@@ -676,6 +687,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="stat"
+            title="Stat"
+            description="A dashboard number with its trend and a sparkline."
+          >
+            <StatShowcase />
+          </DocSection>
+
+          <DocSection
             id="stepper"
             title="Stepper"
             description="Progress through a wizard or checkout, one numbered step at a time."
@@ -713,6 +732,14 @@ export default function Home() {
             description="Turns what you type or paste into tags, for topics, labels or recipients."
           >
             <TagInputShowcase />
+          </DocSection>
+
+          <DocSection
+            id="text-effect"
+            title="Text effect"
+            description="Headings and lines that animate in: rising, typing or scrambling."
+          >
+            <TextEffectShowcase />
           </DocSection>
 
           <DocSection

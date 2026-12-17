@@ -1448,6 +1448,57 @@
       ]
     },
     {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "A dashboard number with a label, a trend badge and a sparkline: the value rolls up and the line draws in when it scrolls into view, with skeletons while loading.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/number-ticker",
+        "@eira/skeleton"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stat.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-effect",
+      "type": "registry:ui",
+      "title": "Text Effect",
+      "description": "Text that rises in word by word or letter by letter, types itself out behind a caret, or scrambles into place, once it scrolls into view.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/text-effect.tsx",
+          "type": "registry:ui",
+          "target": "@ui/text-effect.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:ui",
+      "title": "Password Strength",
+      "description": "A password field with a show/hide button, and a four-bar strength meter with a checklist of rules that tick themselves off.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/input"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/password-strength.tsx",
+          "type": "registry:ui",
+          "target": "@ui/password-strength.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
