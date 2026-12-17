@@ -19,6 +19,7 @@ import { CollapsibleShowcase } from "~/app/_components/collapsible-showcase";
 import { ColorPickerShowcase } from "~/app/_components/color-picker-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
 import { CommandShowcase } from "~/app/_components/command-showcase";
+import { CompareShowcase } from "~/app/_components/compare-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
 import { DataTableShowcase } from "~/app/_components/data-table-showcase";
 import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
@@ -38,6 +39,7 @@ import { ItemShowcase } from "~/app/_components/item-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { LabelShowcase } from "~/app/_components/label-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
+import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
 import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
@@ -70,6 +72,7 @@ import { TimelineShowcase } from "~/app/_components/timeline-showcase";
 import { ToastShowcase } from "~/app/_components/toast-showcase";
 import { ToggleShowcase } from "~/app/_components/toggle-showcase";
 import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
+import { TourShowcase } from "~/app/_components/tour-showcase";
 import { TraceShowcase } from "~/app/_components/trace-showcase";
 import { TreeViewShowcase } from "~/app/_components/tree-view-showcase";
 import registry from "../../../registry.json";
@@ -338,6 +341,14 @@ export default function Home() {
           </DocSection>
 
           <DocSection
+            id="compare"
+            title="Compare"
+            description="Two versions of one thing with a handle that wipes between them, for edits, redesigns and before-and-afters."
+          >
+            <CompareShowcase />
+          </DocSection>
+
+          <DocSection
             id="context-menu"
             title="Context menu"
             description="The same menu, opened at the pointer with a right-click or a long press. Use it for shortcuts to actions that also live somewhere visible."
@@ -467,6 +478,14 @@ export default function Home() {
             description="Lists whose items animate in, out and into new positions, so changes are easy to follow."
           >
             <ListShowcase />
+          </DocSection>
+
+          <DocSection
+            id="marquee"
+            title="Marquee"
+            description="Content that scrolls past on a loop, such as logos, quotes or a live feed, and slows to a stop when you reach for it."
+          >
+            <MarqueeShowcase />
           </DocSection>
 
           <DocSection
@@ -721,6 +740,14 @@ export default function Home() {
             description="Short labels on hover or keyboard focus, mostly for icon buttons. Keep anything someone needs to act on out of them."
           >
             <TooltipShowcase />
+          </DocSection>
+
+          <DocSection
+            id="tour"
+            title="Tour"
+            description="A guided walk through a page, one spotlighted element at a time, for onboarding and new features."
+          >
+            <TourShowcase />
           </DocSection>
 
           <DocSection

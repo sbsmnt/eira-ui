@@ -1358,6 +1358,51 @@
       ]
     },
     {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "Content that scrolls past on a seamless loop, easing to a stop on hover or focus, in any direction, with a pause control and reduced-motion support.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/marquee.tsx",
+          "type": "registry:ui",
+          "target": "@ui/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "compare",
+      "type": "registry:ui",
+      "title": "Compare",
+      "description": "Two versions wiped between by a draggable, springy handle: horizontal or vertical, follow-the-pointer mode, corner labels and a keyboard slider.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/compare.tsx",
+          "type": "registry:ui",
+          "target": "@ui/compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "A guided walkthrough: a spotlight that glides between targets, a card placed on the side with room, and modal focus with arrow-key steps.",
+      "dependencies": ["@radix-ui/react-dialog", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tour.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tour.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

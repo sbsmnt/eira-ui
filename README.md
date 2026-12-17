@@ -14,7 +14,7 @@
 
 ---
 
-Eira is 70 components and 401 animated icons built on Radix primitives, Tailwind CSS v4 and
+Eira is 73 components and 401 animated icons built on Radix primitives, Tailwind CSS v4 and
 Motion. Every interaction is designed, not just styled: menus spring open and a highlight
 slides between items, dialogs pulse when a choice is required, fields shake once when they
 turn invalid, sorted table rows glide into place, and an AI agent's steps stream into a
