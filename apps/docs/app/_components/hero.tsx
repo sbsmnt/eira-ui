@@ -343,8 +343,9 @@ export function Hero({ componentCount, iconCount }: { componentCount: number; ic
           {...enter(0.35)}
           className="mt-6 max-w-2xl text-lg text-pretty text-muted-foreground"
         >
-          Buttons that press back. Numbers that roll. Icons that ring, wave and draw themselves.
-          Eira is a motion-first React design system of{" "}
+          In Portuguese, an <em>eira</em> is the flat stone floor where grain is threshed and dried
+          in the sun, the common ground where the harvest work gets done. Eira is that ground for
+          interfaces: a motion-first React design system of{" "}
           <NumberTicker value={componentCount} from={0} className="font-semibold text-foreground" />{" "}
           components and{" "}
           <NumberTicker value={iconCount} from={0} className="font-semibold text-foreground" />{" "}

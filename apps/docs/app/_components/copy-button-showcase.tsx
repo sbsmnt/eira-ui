@@ -9,7 +9,7 @@ const key = "demo_key_7f3k9q2m8x1v4b6n0p5r2w";
 function ApiKey() {
   const [shown, setShown] = useState(false);
   return (
-    <div className="grid w-full max-w-md gap-4 rounded-xl border bg-surface p-5">
+    <div className="grid w-full max-w-md grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border bg-surface p-5">
       <div>
         <p className="font-medium">Secret key</p>
         <p className="text-sm text-muted-foreground">
@@ -72,8 +72,11 @@ export function CopyButtonShowcase() {
       <Demo title="Palette" description="Small buttons on each swatch, copying its hex value.">
         <div className="grid w-full max-w-lg grid-cols-2 gap-3 sm:grid-cols-4">
           {swatches.map((swatch) => (
-            <div key={swatch.hex} className="overflow-hidden rounded-lg border bg-surface">
-              <div className="h-16" style={{ background: swatch.hex }} />
+            <div key={swatch.hex} className="rounded-lg border bg-surface">
+              <div
+                className="h-16 rounded-t-[calc(var(--radius-lg)-1px)]"
+                style={{ background: swatch.hex }}
+              />
               <div className="flex items-center justify-between py-1 pr-1 pl-2.5">
                 <div className="text-xs">
                   <p className="font-medium">{swatch.name}</p>
