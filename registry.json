@@ -1780,14 +1780,86 @@
       "name": "rich-text-editor",
       "type": "registry:ui",
       "title": "Rich Text Editor",
-      "description": "A light rich text editor on the browser's own editing, with a formatting toolbar that floats over the selection or sits above the text.",
+      "description": "A light rich text editor on the browser's own editing, with a formatting toolbar that floats over the selection or sits above the text, and an emoji picker.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/emoji-picker"],
       "files": [
         {
           "path": "packages/ui/src/components/ui/rich-text-editor.tsx",
           "type": "registry:ui",
           "target": "@ui/rich-text-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "A button that copies text, its icon turning into a drawn check, with a Copied bubble or rolling label, and a shake if copying fails.",
+      "dependencies": ["class-variance-authority", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/button"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji Picker",
+      "description": "A searchable panel of every emoji by category, with recent picks, skin tones and keyboard navigation, on its own or in a popover by an input.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/popover"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/emoji-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/emoji-picker.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/ui/emoji-data.ts",
+          "type": "registry:ui",
+          "target": "@ui/emoji-data.ts"
+        }
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image Cropper",
+      "description": "Drag, scroll or pinch to crop a picture to a square, round or any aspect frame that springs back at the edges, with cropImage to export the result.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/slider"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-cropper.tsx",
+          "type": "registry:ui",
+          "target": "@ui/image-cropper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reactions",
+      "type": "registry:ui",
+      "title": "Reactions",
+      "description": "Emoji reactions with rolling counts: click to add or take back yours with a pop, see who reacted, and add more from quick picks or the emoji picker.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/emoji-picker",
+        "@eira/number-ticker",
+        "@eira/tooltip"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/reactions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reactions.tsx"
         }
       ]
     },

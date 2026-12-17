@@ -175,6 +175,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "context-menu-showcase.tsx",
   },
   {
+    slug: "copy-button",
+    title: "Copy button",
+    description:
+      "A button that copies text, its icon turning into a check, with a Copied bubble or rolling label, and a shake if copying fails.",
+    showcase: "copy-button-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "data-table",
     title: "Data table",
     description: "Records to search, sort, filter, select and page through.",
@@ -214,6 +222,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "dropdown-menu-showcase.tsx",
   },
   {
+    slug: "emoji-picker",
+    title: "Emoji picker",
+    description:
+      "Every emoji, searchable and by category, with recent picks and skin tones, for message boxes, statuses and the rich text editor.",
+    showcase: "emoji-picker-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "empty",
     title: "Empty",
     description: "What to show when there's nothing there yet.",
@@ -239,7 +255,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Filters as chips, like Status is Active or Price > 50, added from a list and edited in place.",
     showcase: "filter-bar-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "form",
@@ -287,6 +302,14 @@ export const componentPages: ComponentPage[] = [
     title: "Inline edit",
     description: "Text people can rename where it sits: click it, type, press Enter.",
     showcase: "inline-edit-showcase.tsx",
+  },
+  {
+    slug: "image-cropper",
+    title: "Image cropper",
+    description:
+      "Drag, scroll or pinch to frame a picture as a round avatar or any shape, then export the crop at the size you need.",
+    showcase: "image-cropper-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "input",
@@ -377,7 +400,6 @@ export const componentPages: ComponentPage[] = [
     title: "Notification center",
     description: "A bell with a rolling unread count that opens an inbox grouped by day.",
     showcase: "notification-center-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "number-input",
@@ -446,6 +468,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "rating-showcase.tsx",
   },
   {
+    slug: "reactions",
+    title: "Reactions",
+    description:
+      "Emoji reactions with rolling counts, like under a message: click to add yours with a pop, and hover to see who reacted.",
+    showcase: "reactions-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "resizable",
     title: "Resizable",
     description: "Panels with handles between them that you drag to resize.",
@@ -458,7 +488,6 @@ export const componentPages: ComponentPage[] = [
     showcase: "rich-text-editor-showcase.tsx",
     dependencyNote:
       "There's no editor library such as Tiptap, Lexical or Quill: editing runs on the browser's own `contenteditable` and editing commands, which keeps it small but means it suits comments, posts and descriptions rather than complex documents.",
-    isNew: true,
   },
   {
     slug: "scroll-area",

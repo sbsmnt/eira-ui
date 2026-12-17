@@ -29,7 +29,7 @@ export function RichTextEditorShowcase() {
       </Demo>
       <Demo
         title="Fixed toolbar"
-        description='toolbar="fixed" keeps it above the text, where it is always in reach.'
+        description='toolbar="fixed" keeps it above the text, where it is always in reach, with the Emoji Picker one click away.'
       >
         <RichTextEditor
           className="w-full max-w-2xl"
@@ -47,7 +47,7 @@ export function RichTextEditorShowcase() {
           contentClassName="min-h-20"
           label="Comment"
           toolbar="both"
-          actions={["bold", "italic", "strike", "link"]}
+          actions={["bold", "italic", "strike", "link", "emoji"]}
           placeholder="Write a comment…"
         />
       </Demo>

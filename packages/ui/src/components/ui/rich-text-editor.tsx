@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import * as React from "react";
 import { createPortal } from "react-dom";
+import { EmojiPickerPopover } from "@/components/ui/emoji-picker";
 import { duration, ease, spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +32,8 @@ type RichTextAction =
   | "quote"
   | "bulletList"
   | "numberedList"
-  | "link";
+  | "link"
+  | "emoji";
 
 type RichTextEditorProps = Omit<
   React.ComponentProps<"div">,
@@ -63,6 +65,7 @@ const allActions: RichTextAction[] = [
   "bulletList",
   "numberedList",
   "link",
+  "emoji",
 ];
 
 const meta: Record<RichTextAction, { label: string; shortcut?: string; path: string }> = {
@@ -83,6 +86,10 @@ const meta: Record<RichTextAction, { label: string; shortcut?: string; path: str
   numberedList: {
     label: "Numbered list",
     path: "M10 12h11M10 18h11M10 6h11M4 10h2M4 6h1v4M6 18H4c0-1 2-2 2-3s-1-1.5-2-1",
+  },
+  emoji: {
+    label: "Emoji",
+    path: "M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20ZM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01",
   },
   link: {
     label: "Link",
@@ -138,6 +145,8 @@ function RichTextEditor({
   const floating = React.useRef<HTMLDivElement>(null);
   const fixed = React.useRef<HTMLDivElement>(null);
   const saved = React.useRef<Range | null>(null);
+  // While the emoji panel is open, focus is in it, but the toolbar it belongs to stays.
+  const pickingEmoji = React.useRef(false);
   // One object for the life of the editor: React rewrites the content whenever this object
   // changes, which would throw away the selection and anything typed.
   const initial = React.useRef({ __html: defaultValue });
@@ -164,7 +173,7 @@ function RichTextEditor({
       const focusInToolbar =
         floating.current?.contains(document.activeElement) ||
         fixed.current?.contains(document.activeElement);
-      if (!focusInToolbar) setAnchor(null);
+      if (!focusInToolbar && !pickingEmoji.current) setAnchor(null);
       return;
     }
     saved.current = range.cloneRange();
@@ -258,7 +267,16 @@ function RichTextEditor({
       case "link":
         if (active.link) return withSelection(() => exec("unlink"));
         setLinking(true);
+        return;
+      case "emoji":
+        // The emoji button opens its panel; insertEmoji does the rest.
+        return;
     }
+  };
+
+  const insertEmoji = (emoji: string) => {
+    pickingEmoji.current = false;
+    withSelection(() => exec("insertText", emoji));
   };
 
   const applyLink = (input: string) => {
@@ -293,6 +311,10 @@ function RichTextEditor({
       disabled={disabled}
       onRun={run}
       onLink={applyLink}
+      onEmoji={insertEmoji}
+      onEmojiOpenChange={(open) => {
+        pickingEmoji.current = open;
+      }}
       onCancelLink={() => {
         setLinking(false);
         editor.current?.focus();
@@ -408,6 +430,8 @@ type ToolbarProps = {
   disabled: boolean;
   onRun: (action: RichTextAction) => void;
   onLink: (url: string) => void;
+  onEmoji: (emoji: string) => void;
+  onEmojiOpenChange: (open: boolean) => void;
   onCancelLink: () => void;
   onEscape: () => void;
 };
@@ -425,9 +449,13 @@ function Toolbar({
   disabled,
   onRun,
   onLink,
+  onEmoji,
+  onEmojiOpenChange,
   onCancelLink,
   onEscape,
 }: ToolbarProps) {
+  // Set when an emoji is picked, so focus stays in the text rather than going to the button.
+  const picked = React.useRef(false);
   const reduced = useReducedMotionConfig();
   const inverted = place === "floating";
   const [url, setUrl] = React.useState("");
@@ -437,6 +465,8 @@ function Toolbar({
 
   // Arrow keys move along the toolbar; Escape goes back to the text.
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    // Keys pressed in the emoji panel reach here through React, though it's elsewhere on the page.
+    if (!event.currentTarget.contains(event.target as Node)) return;
     if (event.key === "Escape") {
       event.preventDefault();
       if (linking) onCancelLink();
@@ -526,54 +556,118 @@ function Toolbar({
                       className={cn("mx-1 h-5 w-px", inverted ? "bg-background/20" : "bg-border")}
                     />
                   )}
-                  <button
-                    type="button"
-                    tabIndex={index === 0 ? 0 : -1}
-                    aria-pressed={pressed}
-                    aria-label={info.label}
-                    aria-keyshortcuts={info.shortcut?.replace("⌘", "Meta+")}
-                    title={info.shortcut ? `${info.label} (${info.shortcut})` : info.label}
-                    disabled={disabled}
-                    data-action={action}
-                    // Keep the text selected while the button is pressed.
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => onRun(action)}
-                    className={cn(
-                      "relative grid size-8 place-items-center rounded-md outline-none",
-                      "transition-colors duration-(--duration-fast) focus-visible:ring-2 focus-visible:ring-ring",
-                      inverted
-                        ? "text-background/65 hover:bg-background/12 hover:text-background"
-                        : "text-muted-foreground hover:bg-accent hover:text-foreground",
-                      pressed && (inverted ? "text-background" : "text-primary"),
-                    )}
-                  >
-                    {pressed && (
-                      <motion.span
-                        aria-hidden="true"
-                        className={cn(
-                          "absolute inset-0 rounded-md",
-                          inverted ? "bg-background/20" : "bg-primary/12",
-                        )}
-                        initial={reduced ? false : { opacity: 0, scale: 0.7 }}
-                        animate={{ opacity: 1, scale: 1, transition: spring.bouncy }}
-                      />
-                    )}
-                    <motion.svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="relative size-4"
-                      initial={false}
-                      animate={{ scale: pressed && !reduced ? [1, 1.25, 1] : 1 }}
-                      transition={{ duration: duration.base, ease: ease.emphasized }}
+                  {action === "emoji" ? (
+                    <EmojiPickerPopover
+                      align="start"
+                      onOpenChange={(open) => {
+                        if (open) picked.current = false;
+                        onEmojiOpenChange(open);
+                      }}
+                      onSelect={(emoji) => {
+                        picked.current = true;
+                        onEmoji(emoji);
+                      }}
+                      onCloseAutoFocus={(event) => {
+                        if (picked.current) event.preventDefault();
+                      }}
                     >
-                      <path d={info.path} />
-                    </motion.svg>
-                  </button>
+                      <button
+                        type="button"
+                        tabIndex={index === 0 ? 0 : -1}
+                        aria-label={info.label}
+                        aria-keyshortcuts={info.shortcut?.replace("⌘", "Meta+")}
+                        title={info.shortcut ? `${info.label} (${info.shortcut})` : info.label}
+                        disabled={disabled}
+                        data-action={action}
+                        // Keep the text selected while the button is pressed.
+                        onMouseDown={(event) => event.preventDefault()}
+                        className={cn(
+                          "relative grid size-8 place-items-center rounded-md outline-none",
+                          "transition-colors duration-(--duration-fast) focus-visible:ring-2 focus-visible:ring-ring",
+                          inverted
+                            ? "text-background/65 hover:bg-background/12 hover:text-background"
+                            : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                          pressed && (inverted ? "text-background" : "text-primary"),
+                        )}
+                      >
+                        {pressed && (
+                          <motion.span
+                            aria-hidden="true"
+                            className={cn(
+                              "absolute inset-0 rounded-md",
+                              inverted ? "bg-background/20" : "bg-primary/12",
+                            )}
+                            initial={reduced ? false : { opacity: 0, scale: 0.7 }}
+                            animate={{ opacity: 1, scale: 1, transition: spring.bouncy }}
+                          />
+                        )}
+                        <motion.svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="relative size-4"
+                          initial={false}
+                          animate={{ scale: pressed && !reduced ? [1, 1.25, 1] : 1 }}
+                          transition={{ duration: duration.base, ease: ease.emphasized }}
+                        >
+                          <path d={info.path} />
+                        </motion.svg>
+                      </button>
+                    </EmojiPickerPopover>
+                  ) : (
+                    <button
+                      type="button"
+                      tabIndex={index === 0 ? 0 : -1}
+                      aria-pressed={pressed}
+                      aria-label={info.label}
+                      aria-keyshortcuts={info.shortcut?.replace("⌘", "Meta+")}
+                      title={info.shortcut ? `${info.label} (${info.shortcut})` : info.label}
+                      disabled={disabled}
+                      data-action={action}
+                      // Keep the text selected while the button is pressed.
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => onRun(action)}
+                      className={cn(
+                        "relative grid size-8 place-items-center rounded-md outline-none",
+                        "transition-colors duration-(--duration-fast) focus-visible:ring-2 focus-visible:ring-ring",
+                        inverted
+                          ? "text-background/65 hover:bg-background/12 hover:text-background"
+                          : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                        pressed && (inverted ? "text-background" : "text-primary"),
+                      )}
+                    >
+                      {pressed && (
+                        <motion.span
+                          aria-hidden="true"
+                          className={cn(
+                            "absolute inset-0 rounded-md",
+                            inverted ? "bg-background/20" : "bg-primary/12",
+                          )}
+                          initial={reduced ? false : { opacity: 0, scale: 0.7 }}
+                          animate={{ opacity: 1, scale: 1, transition: spring.bouncy }}
+                        />
+                      )}
+                      <motion.svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="relative size-4"
+                        initial={false}
+                        animate={{ scale: pressed && !reduced ? [1, 1.25, 1] : 1 }}
+                        transition={{ duration: duration.base, ease: ease.emphasized }}
+                      >
+                        <path d={info.path} />
+                      </motion.svg>
+                    </button>
+                  )}
                 </React.Fragment>
               );
             })}

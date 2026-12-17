@@ -25,12 +25,14 @@ import { CommandShowcase } from "~/app/_components/command-showcase";
 import { CompareShowcase } from "~/app/_components/compare-showcase";
 import { ConfettiShowcase } from "~/app/_components/confetti-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
+import { CopyButtonShowcase } from "~/app/_components/copy-button-showcase";
 import { DataTableShowcase } from "~/app/_components/data-table-showcase";
 import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
 import { DialogShowcase } from "~/app/_components/dialog-showcase";
 import { DockShowcase } from "~/app/_components/dock-showcase";
 import { DrawerShowcase } from "~/app/_components/drawer-showcase";
 import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
+import { EmojiPickerShowcase } from "~/app/_components/emoji-picker-showcase";
 import { EmptyShowcase } from "~/app/_components/empty-showcase";
 import { FaderShowcase } from "~/app/_components/fader-showcase";
 import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
@@ -41,6 +43,7 @@ import { GaugeShowcase } from "~/app/_components/gauge-showcase";
 import { HeatmapShowcase } from "~/app/_components/heatmap-showcase";
 import { HoldButtonShowcase } from "~/app/_components/hold-button-showcase";
 import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
+import { ImageCropperShowcase } from "~/app/_components/image-cropper-showcase";
 import { InlineEditShowcase } from "~/app/_components/inline-edit-showcase";
 import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
@@ -66,6 +69,7 @@ import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
 import { RatingShowcase } from "~/app/_components/rating-showcase";
+import { ReactionsShowcase } from "~/app/_components/reactions-showcase";
 import { ResizableShowcase } from "~/app/_components/resizable-showcase";
 import { RichTextEditorShowcase } from "~/app/_components/rich-text-editor-showcase";
 import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
@@ -133,6 +137,10 @@ const showcases: Record<string, ComponentType> = {
   empty: EmptyShowcase,
   "file-upload": FileUploadShowcase,
   "filter-bar": FilterBarShowcase,
+  "copy-button": CopyButtonShowcase,
+  "emoji-picker": EmojiPickerShowcase,
+  "image-cropper": ImageCropperShowcase,
+  reactions: ReactionsShowcase,
   form: FormShowcase,
   fader: FaderShowcase,
   funnel: FunnelShowcase,
