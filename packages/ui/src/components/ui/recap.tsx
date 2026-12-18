@@ -976,39 +976,106 @@ function RecapRanking({ items, delay = 0.9, className, ...props }: RecapRankingP
   );
 }
 
-type RecapChartProps = Omit<React.ComponentProps<"ul">, "children"> &
+type RecapChartType = "bar" | "line" | "area" | "donut";
+
+type RecapChartProps = Omit<React.ComponentProps<"div">, "children"> &
   Delayed & {
-    /** One bar each, such as the twelve months. The tallest is picked out. */
+    /**
+     * "bar" compares amounts, "line" and "area" show change over time, and "donut" shows
+     * shares of a whole, best with six or fewer. Default "bar".
+     */
+    type?: RecapChartType;
+    /** One point each, such as the twelve months. The biggest is picked out. */
     data: { label: string; value: number }[];
-    /** Writes the tallest bar's value. */
+    /** Writes the values shown, and those read out. */
     formatValue?: (value: number) => string;
   };
 
-/** Bars that grow in turn; then the tallest lights up and shows its value. */
+type PlotProps = {
+  data: { label: string; value: number }[];
+  max: number;
+  /** The index of the biggest value. */
+  peak: number;
+  formatValue: (value: number) => string;
+  delay: number;
+};
+
+/** A chart that draws itself; then its biggest value lights up and is written out. */
 function RecapChart({
+  type = "bar",
   data,
   formatValue = String,
   delay = 0.8,
   className,
   ...props
 }: RecapChartProps) {
-  const { reduced } = useInternal();
-  const max = Math.max(1, ...data.map((item) => item.value));
-  const peak = data.findIndex((item) => item.value === max);
-  const reveal = delay + data.length * 0.06 + 0.5;
+  const values = data.map((item) => item.value);
+  const max = Math.max(0, ...values) || 1;
+  const peak = values.indexOf(Math.max(...values));
+  const plot = { data, max, peak, formatValue, delay };
   return (
-    <ul
+    <div
       data-slot="recap-chart"
-      className={cn("flex h-[65cqmin] items-stretch gap-[1.4cqmin] pt-[9cqmin]", className)}
+      data-type={type}
+      className={cn(type !== "donut" && "h-[65cqmin] pt-[9cqmin]", className)}
       {...props}
     >
+      {type === "bar" && <BarPlot {...plot} />}
+      {(type === "line" || type === "area") && <LinePlot {...plot} filled={type === "area"} />}
+      {type === "donut" && <DonutPlot {...plot} />}
+    </div>
+  );
+}
+
+/** The biggest value, popping in over its bar or point. */
+function PeakValue({
+  delay,
+  x = 0.5,
+  children,
+}: {
+  delay: number;
+  /** How far across the chart it is, from 0 to 1, so it never hangs over the edge. */
+  x?: number;
+  children: React.ReactNode;
+}) {
+  const { reduced } = useInternal();
+  const shift = `${-x * 100}%`;
+  return (
+    <motion.span
+      className="absolute bottom-full left-1/2 pb-[1cqmin] text-[6cqmin] leading-none font-black whitespace-nowrap"
+      initial={reduced ? { x: shift } : { x: shift, y: 12, scale: 0, opacity: 0 }}
+      animate={{ x: shift, y: 0, scale: 1, opacity: 1 }}
+      transition={{ ...spring.bouncy, delay }}
+    >
+      {children}
+    </motion.span>
+  );
+}
+
+/** The first letter of a label, under its bar or point. */
+function Initial({ label, peak }: { label: string; peak: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("text-[3.4cqmin] leading-none", peak ? "font-black" : "opacity-75")}
+    >
+      {label.charAt(0)}
+    </span>
+  );
+}
+
+function BarPlot({ data, max, peak, formatValue, delay }: PlotProps) {
+  const { reduced } = useInternal();
+  const reveal = delay + data.length * 0.06 + 0.5;
+  return (
+    <ul className="flex h-full items-stretch gap-[1.4cqmin]">
       {data.map((item, index) => (
         <li key={item.label} className="flex min-w-0 flex-1 flex-col items-center gap-[1.5cqmin]">
           <span className="sr-only">{`${item.label}: ${formatValue(item.value)}`}</span>
           <span aria-hidden="true" className="relative flex w-full flex-1 items-end">
             <motion.span
               className="relative w-full origin-bottom overflow-hidden rounded-[1.4cqmin] bg-(--recap-ink)/25"
-              style={{ height: `${(item.value / max) * 100}%` }}
+              style={{ height: `${(Math.max(0, item.value) / max) * 100}%` }}
               initial={reduced ? false : { scaleY: 0 }}
               animate={{ scaleY: 1 }}
               transition={{ ...spring.smooth, delay: delay + index * 0.06 }}
@@ -1023,28 +1090,197 @@ function RecapChart({
               )}
             </motion.span>
             {index === peak && (
-              <motion.span
-                className="absolute bottom-full left-1/2 pb-[1cqmin] text-[6cqmin] leading-none font-black whitespace-nowrap"
-                initial={reduced ? { x: "-50%" } : { x: "-50%", y: 12, scale: 0, opacity: 0 }}
-                animate={{ x: "-50%", y: 0, scale: 1, opacity: 1 }}
-                transition={{ ...spring.bouncy, delay: reveal + 0.2 }}
-              >
+              <PeakValue delay={reveal + 0.2} x={(index + 0.5) / data.length}>
                 {formatValue(item.value)}
-              </motion.span>
+              </PeakValue>
             )}
           </span>
-          <span
-            aria-hidden="true"
-            className={cn(
-              "text-[3.4cqmin] leading-none",
-              index === peak ? "font-black" : "opacity-75",
-            )}
-          >
-            {item.label.charAt(0)}
-          </span>
+          <Initial label={item.label} peak={index === peak} />
         </li>
       ))}
     </ul>
+  );
+}
+
+const DRAW_TIME = 1.2;
+
+/** A smooth line that draws from left to right, filled below for an area chart. */
+function LinePlot({
+  data,
+  max,
+  peak,
+  formatValue,
+  delay,
+  filled,
+}: PlotProps & { filled: boolean }) {
+  const { reduced } = useInternal();
+  const points = data.map((item, index) => ({
+    x: ((index + 0.5) / data.length) * 100,
+    y: 100 - (Math.max(0, item.value) / max) * 100,
+  }));
+  const first = points[0];
+  const last = points.at(-1);
+  const top = points[peak];
+  // Each curve leaves and arrives level, so the line never swings past a real value.
+  const line = points
+    .map((point, index) => {
+      const before = points[index - 1];
+      if (!before) return `M${point.x} ${point.y}`;
+      const middle = (before.x + point.x) / 2;
+      return `C${middle} ${before.y} ${middle} ${point.y} ${point.x} ${point.y}`;
+    })
+    .join(" ");
+  const reveal = delay + DRAW_TIME;
+  return (
+    <div className="flex h-full flex-col gap-[2.5cqmin]">
+      <div aria-hidden="true" className="relative min-h-0 flex-1">
+        <motion.div
+          className="absolute inset-0"
+          // Reaches past the box, so the thick line isn't cut at the top and bottom.
+          initial={reduced ? false : { clipPath: "inset(-10% 100% -10% 0%)" }}
+          animate={{ clipPath: "inset(-10% 0% -10% 0%)" }}
+          transition={{ duration: DRAW_TIME, ease: ease.smooth, delay }}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="size-full overflow-visible"
+          >
+            {filled && first && last && (
+              <path
+                d={`${line} L${last.x} 100 L${first.x} 100 Z`}
+                fill="var(--recap-ink)"
+                fillOpacity={0.25}
+              />
+            )}
+            <path
+              d={line}
+              fill="none"
+              stroke="var(--recap-ink)"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+              style={{ strokeWidth: "1.8cqmin" }}
+            />
+          </svg>
+        </motion.div>
+        {top && (
+          <span className="absolute size-0" style={{ left: `${top.x}%`, top: `${top.y}%` }}>
+            <motion.span
+              className="absolute -top-[2.5cqmin] -left-[2.5cqmin] size-[5cqmin] rounded-full border-[1.4cqmin] border-(--recap-ink) bg-(--recap-bg)"
+              initial={reduced ? false : { scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ ...spring.bouncy, delay: reveal }}
+            />
+            <span className="absolute bottom-[2.5cqmin] left-0">
+              <PeakValue delay={reveal + 0.15} x={top.x / 100}>
+                {formatValue(data[peak]?.value ?? 0)}
+              </PeakValue>
+            </span>
+          </span>
+        )}
+      </div>
+      <ul className="flex">
+        {data.map((item, index) => (
+          <li key={item.label} className="flex min-w-0 flex-1 justify-center">
+            <span className="sr-only">{`${item.label}: ${formatValue(item.value)}`}</span>
+            <Initial label={item.label} peak={index === peak} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Slices swept round in turn, the biggest written in the middle, with a key beside or below. */
+function DonutPlot({ data, peak, formatValue, delay }: PlotProps) {
+  const { reduced } = useInternal();
+  const total = data.reduce((sum, item) => sum + Math.max(0, item.value), 0) || 1;
+  let end = 0;
+  const slices = data.map((item, index) => {
+    const share = Math.max(0, item.value) / total;
+    const start = end;
+    end += share;
+    // The biggest is solid; the rest step down from it so neighbours stay apart.
+    const step = data.length > 2 ? (index - (index > peak ? 1 : 0)) / (data.length - 2) : 0;
+    return { ...item, share, start, opacity: index === peak ? 1 : 0.6 - step * 0.42 };
+  });
+  const top = data[peak];
+  return (
+    // The key goes below in a tall frame, and beside the ring where height is short.
+    <div className="flex flex-col gap-[5cqmin] [@container_(min-aspect-ratio:3/4)]:flex-row [@container_(min-aspect-ratio:3/4)]:items-center">
+      <div
+        aria-hidden="true"
+        // Sized in em, so the ring and the words in it shrink together.
+        className="relative size-[5.4em] shrink-0 text-[10cqmin] [@container_(min-aspect-ratio:3/4)]:text-[7.6cqmin]"
+      >
+        <svg aria-hidden="true" viewBox="0 0 100 100" className="size-full -rotate-90">
+          {slices.map((slice) => {
+            // A sliver of space between slices, unless there's only one.
+            const length = Math.max(0, slice.share - (slice.share < 1 ? 0.008 : 0));
+            return (
+              <motion.circle
+                key={slice.label}
+                cx={50}
+                cy={50}
+                r={41}
+                fill="none"
+                stroke="var(--recap-ink)"
+                strokeOpacity={slice.opacity}
+                strokeWidth={18}
+                pathLength={1}
+                strokeDashoffset={-slice.start}
+                initial={reduced ? false : { strokeDasharray: "0 1" }}
+                animate={{ strokeDasharray: `${length} 1` }}
+                transition={{
+                  duration: Math.max(0.15, slice.share * DRAW_TIME),
+                  ease: "linear",
+                  delay: delay + slice.start * DRAW_TIME,
+                }}
+              />
+            );
+          })}
+        </svg>
+        {top && (
+          <motion.div
+            className="absolute inset-0 m-auto flex size-[3.2em] flex-col items-center justify-center text-center"
+            initial={reduced ? false : { opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ ...spring.bouncy, delay: delay + DRAW_TIME }}
+          >
+            <span className="text-[0.8em] leading-none font-black tracking-tighter">
+              {formatValue(top.value)}
+            </span>
+            <span className="mt-[0.25em] text-[0.38em] leading-tight font-semibold">
+              {top.label}
+            </span>
+          </motion.div>
+        )}
+      </div>
+      <ul className="grid min-w-0 gap-[1.8cqmin] text-[4cqmin] leading-tight [@container_(min-aspect-ratio:3/4)]:flex-1">
+        {slices.map((slice, index) => (
+          <motion.li
+            key={slice.label}
+            className={cn(
+              "flex items-center gap-[2cqmin]",
+              index === peak ? "font-extrabold" : "font-medium",
+            )}
+            initial={reduced ? false : { opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ ...spring.smooth, delay: delay + slice.start * DRAW_TIME }}
+          >
+            <span
+              aria-hidden="true"
+              className="size-[3cqmin] shrink-0 rounded-full bg-(--recap-ink)"
+              style={{ opacity: slice.opacity }}
+            />
+            <span className="min-w-0 flex-1 text-balance">{slice.label}</span>{" "}
+            <span className="shrink-0 tabular-nums">{formatValue(slice.value)}</span>
+          </motion.li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -1140,6 +1376,7 @@ export {
   type RecapCardProps,
   RecapChart,
   type RecapChartProps,
+  type RecapChartType,
   RecapEyebrow,
   RecapHeadline,
   type RecapHeadlineProps,

@@ -124,6 +124,53 @@ function TeamYear() {
   );
 }
 
+const distance = [
+  { label: "January", value: 42 },
+  { label: "February", value: 38 },
+  { label: "March", value: 61 },
+  { label: "April", value: 74 },
+  { label: "May", value: 96 },
+  { label: "June", value: 118 },
+  { label: "July", value: 87 },
+  { label: "August", value: 65 },
+  { label: "September", value: 102 },
+  { label: "October", value: 79 },
+  { label: "November", value: 54 },
+  { label: "December", value: 31 },
+];
+
+const terrain = [
+  { label: "Road", value: 46 },
+  { label: "Trail", value: 28 },
+  { label: "Track", value: 17 },
+  { label: "Treadmill", value: 9 },
+];
+
+const kilometres = (value: number) => `${value} km`;
+
+function YearOfRunning() {
+  return (
+    <Recap label="A year of running" autoplay={false} className="aspect-[4/5]">
+      <RecapSlide tone="sky">
+        <RecapHeadline>June was the big one</RecapHeadline>
+        <RecapChart type="bar" data={distance} formatValue={kilometres} />
+      </RecapSlide>
+      <RecapSlide tone="coral" transition="push">
+        <RecapHeadline>You peaked twice</RecapHeadline>
+        <RecapChart type="line" data={distance} formatValue={kilometres} />
+      </RecapSlide>
+      <RecapSlide tone="grape" transition="wipe">
+        <RecapHeadline>It all added up</RecapHeadline>
+        <RecapChart type="area" data={distance} formatValue={kilometres} />
+      </RecapSlide>
+      <RecapSlide tone="lime">
+        <RecapHeadline>Mostly on the road</RecapHeadline>
+        <RecapChart type="donut" data={terrain} formatValue={(value) => `${value}%`} />
+      </RecapSlide>
+    </Recap>
+  );
+}
+
 export function RecapShowcase() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
@@ -138,6 +185,13 @@ export function RecapShowcase() {
         description="With autoplay off, slides wait for you. Type follows the size of the frame, so the same parts fit a wide shape."
       >
         <TeamYear />
+      </Demo>
+      <Demo
+        title="Chart types"
+        description="Set type on RecapChart to draw bars, a line, an area or a donut. Each one picks out its biggest value. Step through to see all four."
+        className="justify-center"
+      >
+        <YearOfRunning />
       </Demo>
     </div>
   );

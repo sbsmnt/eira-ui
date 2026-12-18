@@ -187,4 +187,48 @@ describe("Recap's parts", () => {
     expect(screen.getByText("August: 30 km")).toBeInTheDocument();
     expect(screen.getByText("Books").tagName).toBe("DT");
   });
+
+  it.each(["bar", "line", "area", "donut"] as const)(
+    "draws a %s chart with every value as text",
+    (type) => {
+      render(
+        <Recap label="Parts" autoplay={false}>
+          <RecapSlide>
+            <RecapChart
+              type={type}
+              data={[
+                { label: "Road", value: 0.2 },
+                { label: "Trail", value: 0.7 },
+                { label: "Track", value: 0 },
+              ]}
+              formatValue={(value) => `${value * 100}%`}
+            />
+          </RecapSlide>
+        </Recap>,
+      );
+      const chart = document.querySelector("[data-slot=recap-chart]") as HTMLElement;
+      expect(chart).toHaveAttribute("data-type", type);
+      const items = screen.getAllByRole("listitem").map((item) => item.textContent);
+      expect(items).toHaveLength(3);
+      expect(items[0]).toMatch(/Road:? 20%/);
+      expect(items[1]).toMatch(/Trail:? 70%/);
+      // The biggest value is also written on the chart itself.
+      expect(screen.getAllByText("70%").length).toBeGreaterThan(0);
+      expect(chart.innerHTML).not.toContain("NaN");
+    },
+  );
+
+  it("copes with a chart that has no data", () => {
+    for (const type of ["bar", "line", "area", "donut"] as const) {
+      const { unmount } = render(
+        <Recap label="Parts" autoplay={false}>
+          <RecapSlide>
+            <RecapChart type={type} data={[]} />
+          </RecapSlide>
+        </Recap>,
+      );
+      expect(document.querySelector("[data-slot=recap-chart]")?.innerHTML).not.toContain("NaN");
+      unmount();
+    }
+  });
 });

@@ -10,6 +10,7 @@ import ts from "typescript";
  * - getDemoCode: for each <Demo> in a showcase file, the demo's JSX plus every top-level
  *   function, constant and type it uses, and the imports those need, as one example file.
  * - getUsage: the usage examples from a component's header comment, with its import.
+ * - getImport: the import for every part of a component, checked against its exports.
  */
 
 const root = path.join(process.cwd(), "..", "..");
@@ -288,6 +289,21 @@ function exportedNames(text: string) {
     .flatMap((match) => (match[1] ?? "").split(","))
     .map((part) => part.trim())
     .filter((part) => part && !part.startsWith("type "));
+}
+
+/**
+ * The import for all of a component's parts, in the order given. Throws when the names
+ * aren't exactly what the component exports, so its docs can't fall behind.
+ */
+export function getImport(name: string, parts: string[]) {
+  const exported = exportedNames(readFileSync(path.join(componentDir, `${name}.tsx`), "utf8"));
+  const missing = exported.filter((part) => !parts.includes(part));
+  const unknown = parts.filter((part) => !exported.includes(part));
+  if (missing.length || unknown.length)
+    throw new Error(
+      `component-parts.ts is out of step with ${name}.tsx. Undocumented: ${missing.join(", ") || "none"}. Not exported: ${unknown.join(", ") || "none"}.`,
+    );
+  return importLine(parts, `@/components/ui/${name}`);
 }
 
 /**

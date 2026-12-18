@@ -4,8 +4,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { componentPages, findComponentPage } from "~/app/_components/component-pages";
+import { componentParts } from "~/app/_components/component-parts";
 import { DemoCodeProvider } from "~/app/_components/demo";
 import { InstallCommand } from "~/app/_components/install-command";
+import { PartsReference } from "~/app/_components/parts-reference";
 import { plainText, RichText } from "~/app/_components/rich-text";
 import { Showcase } from "~/app/_components/showcases";
 import { getDemoCode, getUsage } from "~/app/_lib/demo-source";
@@ -105,6 +107,19 @@ export default async function ComponentPage({ params }: Props) {
           <DemoCodeProvider code={code} skip={featured}>
             <Showcase slug={slug} />
           </DemoCodeProvider>
+        </section>
+      )}
+
+      {componentParts[slug] && (
+        <section aria-labelledby="parts" className="grid grid-cols-[minmax(0,1fr)] gap-3">
+          <div>
+            <Heading id="parts">Parts</Heading>
+            <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
+              Everything you can import, and the props each part adds. They also take{" "}
+              <code>className</code> and the usual attributes of the element they render.
+            </p>
+          </div>
+          <PartsReference slug={slug} />
         </section>
       )}
 
