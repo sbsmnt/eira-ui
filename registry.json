@@ -1864,6 +1864,57 @@
       ]
     },
     {
+      "name": "chat-thread",
+      "type": "registry:ui",
+      "title": "Chat Thread",
+      "description": "A conversation with an AI model: a thread that follows the newest message, Markdown answers that stream in word by word, numbered citations with source cards, and actions to copy, retry, edit and page between answers.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/copy-button",
+        "@eira/tooltip"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/chat-thread.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chat-thread.tsx"
+        }
+      ]
+    },
+    {
+      "name": "morphing-dialog",
+      "type": "registry:ui",
+      "title": "Morphing Dialog",
+      "description": "A card that grows into a dialog: its picture, title and subtitle travel into place as the frame stretches into the panel, and closing plays it back.",
+      "dependencies": ["motion", "@radix-ui/react-dialog"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/morphing-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/morphing-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "description": "A calendar of events in month, week and day views: drag events to a new time or day, stretch them from the bottom edge, with overlaps laid out side by side and a line for the current time.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/event-calendar.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

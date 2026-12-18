@@ -115,6 +115,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "chart-showcase.tsx",
   },
   {
+    slug: "chat-thread",
+    title: "Chat thread",
+    description:
+      "An AI conversation that follows the newest message, with Markdown answers streaming in word by word, citations and source cards, and copy, retry and edit.",
+    showcase: "chat-thread-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "checkbox",
     title: "Checkbox",
     description: "For choosing any number of options, or agreeing to something before submitting.",
@@ -180,7 +188,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A button that copies text, its icon turning into a check, with a Copied bubble or rolling label, and a shake if copying fails.",
     showcase: "copy-button-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "data-table",
@@ -227,13 +234,20 @@ export const componentPages: ComponentPage[] = [
     description:
       "Every emoji, searchable and by category, with recent picks and skin tones, for message boxes, statuses and the rich text editor.",
     showcase: "emoji-picker-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "empty",
     title: "Empty",
     description: "What to show when there's nothing there yet.",
     showcase: "empty-showcase.tsx",
+  },
+  {
+    slug: "event-calendar",
+    title: "Event calendar",
+    description:
+      "Month, week and day views of events you drag to a new time or day and stretch to a new length, with overlaps side by side.",
+    showcase: "event-calendar-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "fader",
@@ -309,7 +323,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Drag, scroll or pinch to frame a picture as a round avatar or any shape, then export the crop at the size you need.",
     showcase: "image-cropper-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "input",
@@ -388,6 +401,14 @@ export const componentPages: ComponentPage[] = [
     title: "Menubar",
     description: "A bar of menus, like an app's File, Edit and View.",
     showcase: "menubar-showcase.tsx",
+  },
+  {
+    slug: "morphing-dialog",
+    title: "Morphing dialog",
+    description:
+      "A card that grows into a dialog, its picture and title travelling into place, then plays back into the card when closed.",
+    showcase: "morphing-dialog-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "navigation-menu",
@@ -473,7 +494,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Emoji reactions with rolling counts, like under a message: click to add yours with a pop, and hover to see who reacted.",
     showcase: "reactions-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "resizable",

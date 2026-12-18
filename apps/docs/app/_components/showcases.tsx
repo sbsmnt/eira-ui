@@ -16,6 +16,7 @@ import { CalendarShowcase } from "~/app/_components/calendar-showcase";
 import { CardShowcase } from "~/app/_components/card-showcase";
 import { CarouselShowcase } from "~/app/_components/carousel-showcase";
 import { ChartShowcase } from "~/app/_components/chart-showcase";
+import { ChatThreadShowcase } from "~/app/_components/chat-thread-showcase";
 import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
 import { CodeBlockShowcase } from "~/app/_components/code-block-showcase";
 import { CollapsibleShowcase } from "~/app/_components/collapsible-showcase";
@@ -34,6 +35,7 @@ import { DrawerShowcase } from "~/app/_components/drawer-showcase";
 import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
 import { EmojiPickerShowcase } from "~/app/_components/emoji-picker-showcase";
 import { EmptyShowcase } from "~/app/_components/empty-showcase";
+import { EventCalendarShowcase } from "~/app/_components/event-calendar-showcase";
 import { FaderShowcase } from "~/app/_components/fader-showcase";
 import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
 import { FilterBarShowcase } from "~/app/_components/filter-bar-showcase";
@@ -57,6 +59,7 @@ import { ListShowcase } from "~/app/_components/list-showcase";
 import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
 import { MentionInputShowcase } from "~/app/_components/mention-input-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
+import { MorphingDialogShowcase } from "~/app/_components/morphing-dialog-showcase";
 import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
 import { NotificationCenterShowcase } from "~/app/_components/notification-center-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
@@ -119,6 +122,7 @@ const showcases: Record<string, ComponentType> = {
   card: CardShowcase,
   carousel: CarouselShowcase,
   chart: ChartShowcase,
+  "chat-thread": ChatThreadShowcase,
   checkbox: CheckboxShowcase,
   "code-block": CodeBlockShowcase,
   collapsible: CollapsibleShowcase,
@@ -135,6 +139,7 @@ const showcases: Record<string, ComponentType> = {
   drawer: DrawerShowcase,
   "dropdown-menu": DropdownMenuShowcase,
   empty: EmptyShowcase,
+  "event-calendar": EventCalendarShowcase,
   "file-upload": FileUploadShowcase,
   "filter-bar": FilterBarShowcase,
   "copy-button": CopyButtonShowcase,
@@ -161,6 +166,7 @@ const showcases: Record<string, ComponentType> = {
   marquee: MarqueeShowcase,
   "mention-input": MentionInputShowcase,
   menubar: MenubarShowcase,
+  "morphing-dialog": MorphingDialogShowcase,
   "navigation-menu": NavigationMenuShowcase,
   "notification-center": NotificationCenterShowcase,
   "number-input": NumberInputShowcase,
