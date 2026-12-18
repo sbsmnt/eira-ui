@@ -1,6 +1,7 @@
 {
   "name": "eira",
   "private": true,
+  "license": "MIT",
   "description": "Eira \u2014 a motion-first React design system distributed as a shadcn-compatible registry.",
   "packageManager": "pnpm@10.33.4",
   "engines": {

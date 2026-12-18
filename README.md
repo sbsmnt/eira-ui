@@ -144,3 +144,12 @@ step 2, Eira components take on the app's own colours.
   their parts move (a bell that swings, a lid that lifts, strokes that draw). Import them in
   place of `lucide-react`'s and the JSX stays the same; pick an `animation`, `loop` it, or play
   it on `tap`, in `view` or from app state with `animate`. The shapes are Lucide's (ISC).
+
+## Licence
+
+[MIT](LICENSE) © 2026 Tiago Eira. Use it in personal and commercial projects, and change it as
+you like.
+
+The animated icons' shapes come from [Lucide](https://lucide.dev) (ISC, and MIT for those from
+Feather), and the Emoji Picker's list from Unicode (Unicode License). Their notices are in
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
