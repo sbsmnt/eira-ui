@@ -70,6 +70,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "audio-player-showcase.tsx",
   },
   {
+    slug: "aurora-background",
+    title: "Aurora background",
+    description: "Soft light that drifts slowly behind a hero or a section.",
+    showcase: "aurora-background-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "avatar",
     title: "Avatar",
     description: "A person's picture, with their initials while it loads or when there isn't one.",
@@ -350,6 +357,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "gauge-showcase.tsx",
   },
   {
+    slug: "grid-background",
+    title: "Grid background",
+    description: "A fine grid that lights up around the pointer, in lines, dots or crosses.",
+    showcase: "grid-background-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "heatmap",
     title: "Heatmap",
     description:
@@ -458,7 +472,6 @@ export const componentPages: ComponentPage[] = [
     title: "Magnetic button",
     description: "A button that leans towards the pointer as it comes near, and springs back.",
     showcase: "magnetic-button-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "marquee",
@@ -659,7 +672,6 @@ export const componentPages: ComponentPage[] = [
     title: "Scroll reveal",
     description: "Brings content in as you scroll to it, one after another if you like.",
     showcase: "scroll-reveal-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "segmented-bar",

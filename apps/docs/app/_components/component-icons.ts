@@ -51,6 +51,7 @@ import { GalleryHorizontal } from "@eira/ui/components/icons/gallery-horizontal"
 import { Gauge } from "@eira/ui/components/icons/gauge";
 import { Gift } from "@eira/ui/components/icons/gift";
 import { GitCommitVertical } from "@eira/ui/components/icons/git-commit-vertical";
+import { Grid2x2 } from "@eira/ui/components/icons/grid-2x2";
 import { Grid3x3 } from "@eira/ui/components/icons/grid-3x3";
 import { Hash } from "@eira/ui/components/icons/hash";
 import { IdCard } from "@eira/ui/components/icons/id-card";
@@ -77,6 +78,7 @@ import { Mic } from "@eira/ui/components/icons/mic";
 import { MousePointerClick } from "@eira/ui/components/icons/mouse-pointer-click";
 import { MoveHorizontal } from "@eira/ui/components/icons/move-horizontal";
 import { OctagonAlert } from "@eira/ui/components/icons/octagon-alert";
+import { Palette } from "@eira/ui/components/icons/palette";
 import { PanelBottom } from "@eira/ui/components/icons/panel-bottom";
 import { PanelLeft } from "@eira/ui/components/icons/panel-left";
 import { PanelRight } from "@eira/ui/components/icons/panel-right";
@@ -144,6 +146,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "artifact-panel": PanelRightOpen,
   "aspect-ratio": Ratio,
   "audio-player": AudioLines,
+  "aurora-background": Palette,
   avatar: CircleUser,
   badge: Tag,
   "bar-list": ChartBarDecreasing,
@@ -186,6 +189,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   funnel: Funnel,
   gantt: ChartGantt,
   gauge: CircleGauge,
+  "grid-background": Grid2x2,
   heatmap: Grid3x3,
   "hold-button": Timer,
   "hover-card": IdCard,

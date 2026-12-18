@@ -9,6 +9,7 @@ import { AnnouncementBannerShowcase } from "~/app/_components/announcement-banne
 import { ArtifactPanelShowcase } from "~/app/_components/artifact-panel-showcase";
 import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
 import { AudioPlayerShowcase } from "~/app/_components/audio-player-showcase";
+import { AuroraBackgroundShowcase } from "~/app/_components/aurora-background-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
 import { BarListShowcase } from "~/app/_components/bar-list-showcase";
@@ -51,6 +52,7 @@ import { FormShowcase } from "~/app/_components/form-showcase";
 import { FunnelShowcase } from "~/app/_components/funnel-showcase";
 import { GanttShowcase } from "~/app/_components/gantt-showcase";
 import { GaugeShowcase } from "~/app/_components/gauge-showcase";
+import { GridBackgroundShowcase } from "~/app/_components/grid-background-showcase";
 import { HeatmapShowcase } from "~/app/_components/heatmap-showcase";
 import { HoldButtonShowcase } from "~/app/_components/hold-button-showcase";
 import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
@@ -145,6 +147,7 @@ const showcases: Record<string, ComponentType> = {
   "artifact-panel": ArtifactPanelShowcase,
   "aspect-ratio": AspectRatioShowcase,
   "audio-player": AudioPlayerShowcase,
+  "aurora-background": AuroraBackgroundShowcase,
   avatar: AvatarShowcase,
   badge: BadgeShowcase,
   "bar-list": BarListShowcase,
@@ -182,6 +185,7 @@ const showcases: Record<string, ComponentType> = {
   "filter-bar": FilterBarShowcase,
   "copy-button": CopyButtonShowcase,
   "emoji-picker": EmojiPickerShowcase,
+  "grid-background": GridBackgroundShowcase,
   "image-cropper": ImageCropperShowcase,
   "magnetic-button": MagneticButtonShowcase,
   "onboarding-checklist": OnboardingChecklistShowcase,

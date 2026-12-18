@@ -2482,6 +2482,36 @@
       ]
     },
     {
+      "name": "aurora-background",
+      "type": "registry:ui",
+      "title": "Aurora Background",
+      "description": "Soft light that drifts behind a hero, as pools of colour, swaying rays or a glow on the horizon.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/aurora-background.tsx",
+          "type": "registry:ui",
+          "target": "@ui/aurora-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grid-background",
+      "type": "registry:ui",
+      "title": "Grid Background",
+      "description": "A grid of lines, dots or crosses that lights up around the pointer, with beams that run along it.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/grid-background.tsx",
+          "type": "registry:ui",
+          "target": "@ui/grid-background.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
