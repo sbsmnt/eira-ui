@@ -3176,4 +3176,22 @@ export const icons = {
     "json code object curly data",
     { default: "0:nudge x=-1.5; 1:nudge x=1.5 | The braces spring apart to make room." },
   ],
+  "chart-gantt": [
+    "charts time",
+    "plan schedule project timeline tasks",
+    { default: "0,3,1:trace stagger=0.12 | Its tasks are drawn in, one after another." },
+  ],
+  "file-diff": [
+    "files development",
+    "compare changes patch version",
+    {
+      default:
+        "1,2:bounce y=-1.5; 3:bounce y=1.5 delay=0.1 | The plus hops up, then the minus down.",
+    },
+  ],
+  "square-terminal": [
+    "development",
+    "console command shell log output",
+    { default: "0:nudge x=1.5; 1:flash | The prompt leans in and its cursor blinks." },
+  ],
 };

@@ -2077,6 +2077,110 @@
       ]
     },
     {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "title": "Diff Viewer",
+      "description": "What changed between two texts, in one column or side by side, with the changed words marked, syntax highlighting and folded unchanged lines.",
+      "dependencies": ["shiki"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/code-block", "@eira/toggle"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/diff-viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/diff-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt",
+      "type": "registry:ui",
+      "title": "Gantt",
+      "description": "A plan on a time line: bars to drag and stretch, progress, milestones, arrows between dependent tasks, folding groups and three scales.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/toggle"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/gantt.tsx",
+          "type": "registry:ui",
+          "target": "@ui/gantt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "Log Viewer",
+      "description": "Live output with its terminal colours. Follows new lines until you scroll up, with search, level filters and tens of thousands of lines.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/copy-button",
+        "@eira/motion",
+        "@eira/toggle",
+        "@eira/virtual-list"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/log-viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/log-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-selector",
+      "type": "registry:ui",
+      "title": "Model Selector",
+      "description": "Compact picker for the AI model that answers, grouped by provider, with search and a panel of context size, prices and features.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/popover"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/model-selector.tsx",
+          "type": "registry:ui",
+          "target": "@ui/model-selector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "token-usage",
+      "type": "registry:ui",
+      "title": "Token Usage",
+      "description": "How full an AI model's context window is, and with what: a small ring that opens the details, or a card. Warns as it fills.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/number-ticker",
+        "@eira/popover",
+        "@eira/segmented-bar"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/token-usage.tsx",
+          "type": "registry:ui",
+          "target": "@ui/token-usage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voice-input",
+      "type": "registry:ui",
+      "title": "Voice Input",
+      "description": "Microphone button that opens into a live waveform and hands over the recording, or its words from the service you plug in.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/spinner"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/voice-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/voice-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -3146,6 +3250,20 @@
           "path": "packages/ui/src/components/ui/icons/chart-column.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/chart-column.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-chart-gantt",
+      "type": "registry:ui",
+      "title": "Chart Gantt icon",
+      "description": "Lucide chart-gantt, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/chart-gantt.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/chart-gantt.tsx"
         }
       ]
     },
@@ -4294,6 +4412,20 @@
           "path": "packages/ui/src/components/ui/icons/file-check.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/file-check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-file-diff",
+      "type": "registry:ui",
+      "title": "File Diff icon",
+      "description": "Lucide file-diff, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/file-diff.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/file-diff.tsx"
         }
       ]
     },
@@ -7486,6 +7618,20 @@
           "path": "packages/ui/src/components/ui/icons/square-stack.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/square-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-square-terminal",
+      "type": "registry:ui",
+      "title": "Square Terminal icon",
+      "description": "Lucide square-terminal, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/square-terminal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/square-terminal.tsx"
         }
       ]
     },

@@ -32,6 +32,7 @@ import { CurrencyInputShowcase } from "~/app/_components/currency-input-showcase
 import { DataTableShowcase } from "~/app/_components/data-table-showcase";
 import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
 import { DialogShowcase } from "~/app/_components/dialog-showcase";
+import { DiffViewerShowcase } from "~/app/_components/diff-viewer-showcase";
 import { DockShowcase } from "~/app/_components/dock-showcase";
 import { DrawerShowcase } from "~/app/_components/drawer-showcase";
 import { DropdownMenuShowcase } from "~/app/_components/dropdown-menu-showcase";
@@ -43,6 +44,7 @@ import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
 import { FilterBarShowcase } from "~/app/_components/filter-bar-showcase";
 import { FormShowcase } from "~/app/_components/form-showcase";
 import { FunnelShowcase } from "~/app/_components/funnel-showcase";
+import { GanttShowcase } from "~/app/_components/gantt-showcase";
 import { GaugeShowcase } from "~/app/_components/gauge-showcase";
 import { HeatmapShowcase } from "~/app/_components/heatmap-showcase";
 import { HoldButtonShowcase } from "~/app/_components/hold-button-showcase";
@@ -59,10 +61,12 @@ import { KnobShowcase } from "~/app/_components/knob-showcase";
 import { LabelShowcase } from "~/app/_components/label-showcase";
 import { LightboxShowcase } from "~/app/_components/lightbox-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
+import { LogViewerShowcase } from "~/app/_components/log-viewer-showcase";
 import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
 import { MaskedInputShowcase } from "~/app/_components/masked-input-showcase";
 import { MentionInputShowcase } from "~/app/_components/mention-input-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
+import { ModelSelectorShowcase } from "~/app/_components/model-selector-showcase";
 import { MorphingDialogShowcase } from "~/app/_components/morphing-dialog-showcase";
 import { MultiSelectShowcase } from "~/app/_components/multi-select-showcase";
 import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
@@ -107,12 +111,14 @@ import { TimePickerShowcase } from "~/app/_components/time-picker-showcase";
 import { TimelineShowcase } from "~/app/_components/timeline-showcase";
 import { ToastShowcase } from "~/app/_components/toast-showcase";
 import { ToggleShowcase } from "~/app/_components/toggle-showcase";
+import { TokenUsageShowcase } from "~/app/_components/token-usage-showcase";
 import { TooltipShowcase } from "~/app/_components/tooltip-showcase";
 import { TourShowcase } from "~/app/_components/tour-showcase";
 import { TraceShowcase } from "~/app/_components/trace-showcase";
 import { TreeViewShowcase } from "~/app/_components/tree-view-showcase";
 import { TreemapShowcase } from "~/app/_components/treemap-showcase";
 import { VirtualListShowcase } from "~/app/_components/virtual-list-showcase";
+import { VoiceInputShowcase } from "~/app/_components/voice-input-showcase";
 
 /** Each component page's showcase, by slug. */
 const showcases: Record<string, ComponentType> = {
@@ -146,6 +152,7 @@ const showcases: Record<string, ComponentType> = {
   "data-table": DataTableShowcase,
   "date-picker": DatePickerShowcase,
   dialog: DialogShowcase,
+  "diff-viewer": DiffViewerShowcase,
   dock: DockShowcase,
   drawer: DrawerShowcase,
   "dropdown-menu": DropdownMenuShowcase,
@@ -161,6 +168,7 @@ const showcases: Record<string, ComponentType> = {
   form: FormShowcase,
   fader: FaderShowcase,
   funnel: FunnelShowcase,
+  gantt: GanttShowcase,
   gauge: GaugeShowcase,
   heatmap: HeatmapShowcase,
   "hold-button": HoldButtonShowcase,
@@ -176,10 +184,12 @@ const showcases: Record<string, ComponentType> = {
   label: LabelShowcase,
   lightbox: LightboxShowcase,
   list: ListShowcase,
+  "log-viewer": LogViewerShowcase,
   marquee: MarqueeShowcase,
   "masked-input": MaskedInputShowcase,
   "mention-input": MentionInputShowcase,
   menubar: MenubarShowcase,
+  "model-selector": ModelSelectorShowcase,
   "morphing-dialog": MorphingDialogShowcase,
   "multi-select": MultiSelectShowcase,
   "navigation-menu": NavigationMenuShowcase,
@@ -222,12 +232,14 @@ const showcases: Record<string, ComponentType> = {
   timeline: TimelineShowcase,
   toast: ToastShowcase,
   toggle: ToggleShowcase,
+  "token-usage": TokenUsageShowcase,
   tooltip: TooltipShowcase,
   tour: TourShowcase,
   trace: TraceShowcase,
   "tree-view": TreeViewShowcase,
   treemap: TreemapShowcase,
   "virtual-list": VirtualListShowcase,
+  "voice-input": VoiceInputShowcase,
 };
 
 /** Renders a component page's demos. A client component, so the server page passes a slug. */

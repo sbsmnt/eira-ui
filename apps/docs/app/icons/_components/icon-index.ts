@@ -74,6 +74,7 @@ import { CarFront as CarFrontIcon } from "@eira/ui/components/icons/car-front";
 import { ChartBarDecreasing as ChartBarDecreasingIcon } from "@eira/ui/components/icons/chart-bar-decreasing";
 import { ChartBarStacked as ChartBarStackedIcon } from "@eira/ui/components/icons/chart-bar-stacked";
 import { ChartColumn as ChartColumnIcon } from "@eira/ui/components/icons/chart-column";
+import { ChartGantt as ChartGanttIcon } from "@eira/ui/components/icons/chart-gantt";
 import { ChartLine as ChartLineIcon } from "@eira/ui/components/icons/chart-line";
 import { ChartNoAxesColumn as ChartNoAxesColumnIcon } from "@eira/ui/components/icons/chart-no-axes-column";
 import { ChartNoAxesCombined as ChartNoAxesCombinedIcon } from "@eira/ui/components/icons/chart-no-axes-combined";
@@ -156,6 +157,7 @@ import { Factory as FactoryIcon } from "@eira/ui/components/icons/factory";
 import { Feather as FeatherIcon } from "@eira/ui/components/icons/feather";
 import { File as FileIcon } from "@eira/ui/components/icons/file";
 import { FileCheck as FileCheckIcon } from "@eira/ui/components/icons/file-check";
+import { FileDiff as FileDiffIcon } from "@eira/ui/components/icons/file-diff";
 import { FileDown as FileDownIcon } from "@eira/ui/components/icons/file-down";
 import { FilePenLine as FilePenLineIcon } from "@eira/ui/components/icons/file-pen-line";
 import { FilePlusCorner as FilePlusCornerIcon } from "@eira/ui/components/icons/file-plus-corner";
@@ -384,6 +386,7 @@ import { SquarePen as SquarePenIcon } from "@eira/ui/components/icons/square-pen
 import { SquarePlus as SquarePlusIcon } from "@eira/ui/components/icons/square-plus";
 import { SquareSplitHorizontal as SquareSplitHorizontalIcon } from "@eira/ui/components/icons/square-split-horizontal";
 import { SquareStack as SquareStackIcon } from "@eira/ui/components/icons/square-stack";
+import { SquareTerminal as SquareTerminalIcon } from "@eira/ui/components/icons/square-terminal";
 import { Star as StarIcon } from "@eira/ui/components/icons/star";
 import { Stethoscope as StethoscopeIcon } from "@eira/ui/components/icons/stethoscope";
 import { StickyNote as StickyNoteIcon } from "@eira/ui/components/icons/sticky-note";
@@ -5005,6 +5008,36 @@ export const iconIndex: IconIndexEntry[] = [
     tags: ["json", "code", "object", "curly", "data"],
     animations: {
       default: "The braces spring apart to make room.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "chart-gantt",
+    Icon: ChartGanttIcon,
+    categories: ["charts", "time"],
+    tags: ["plan", "schedule", "project", "timeline", "tasks"],
+    animations: {
+      default: "Its tasks are drawn in, one after another.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "file-diff",
+    Icon: FileDiffIcon,
+    categories: ["files", "development"],
+    tags: ["compare", "changes", "patch", "version"],
+    animations: {
+      default: "The plus hops up, then the minus down.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "square-terminal",
+    Icon: SquareTerminalIcon,
+    categories: ["development"],
+    tags: ["console", "command", "shell", "log", "output"],
+    animations: {
+      default: "The prompt leans in and its cursor blinks.",
       draw: "Draws its strokes, one part after another.",
     },
   },

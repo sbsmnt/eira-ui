@@ -12,12 +12,14 @@ import { Bold } from "@eira/ui/components/icons/bold";
 import { BookOpenText } from "@eira/ui/components/icons/book-open-text";
 import { BotMessageSquare } from "@eira/ui/components/icons/bot-message-square";
 import { Braces } from "@eira/ui/components/icons/braces";
+import { BrainCircuit } from "@eira/ui/components/icons/brain-circuit";
 import { Calendar } from "@eira/ui/components/icons/calendar";
 import { CalendarClock } from "@eira/ui/components/icons/calendar-clock";
 import { CalendarDays } from "@eira/ui/components/icons/calendar-days";
 import { ChartBarDecreasing } from "@eira/ui/components/icons/chart-bar-decreasing";
 import { ChartBarStacked } from "@eira/ui/components/icons/chart-bar-stacked";
 import { ChartColumn } from "@eira/ui/components/icons/chart-column";
+import { ChartGantt } from "@eira/ui/components/icons/chart-gantt";
 import { ChartSpline } from "@eira/ui/components/icons/chart-spline";
 import { ChevronsDownUp } from "@eira/ui/components/icons/chevrons-down-up";
 import { ChevronsRight } from "@eira/ui/components/icons/chevrons-right";
@@ -27,6 +29,7 @@ import { CircleGauge } from "@eira/ui/components/icons/circle-gauge";
 import { CircleUser } from "@eira/ui/components/icons/circle-user";
 import { ClipboardCheck } from "@eira/ui/components/icons/clipboard-check";
 import { Clock } from "@eira/ui/components/icons/clock";
+import { Coins } from "@eira/ui/components/icons/coins";
 import { Columns3 } from "@eira/ui/components/icons/columns-3";
 import { Command } from "@eira/ui/components/icons/command";
 import { Copy } from "@eira/ui/components/icons/copy";
@@ -35,6 +38,7 @@ import { Crop } from "@eira/ui/components/icons/crop";
 import { Disc3 } from "@eira/ui/components/icons/disc-3";
 import { Drum } from "@eira/ui/components/icons/drum";
 import { Expand } from "@eira/ui/components/icons/expand";
+import { FileDiff } from "@eira/ui/components/icons/file-diff";
 import { FolderKanban } from "@eira/ui/components/icons/folder-kanban";
 import { Footprints } from "@eira/ui/components/icons/footprints";
 import { Funnel } from "@eira/ui/components/icons/funnel";
@@ -62,6 +66,7 @@ import { MapPin } from "@eira/ui/components/icons/map-pin";
 import { MessageSquare } from "@eira/ui/components/icons/message-square";
 import { MessageSquareText } from "@eira/ui/components/icons/message-square-text";
 import { MessagesSquare } from "@eira/ui/components/icons/messages-square";
+import { Mic } from "@eira/ui/components/icons/mic";
 import { MousePointerClick } from "@eira/ui/components/icons/mouse-pointer-click";
 import { MoveHorizontal } from "@eira/ui/components/icons/move-horizontal";
 import { OctagonAlert } from "@eira/ui/components/icons/octagon-alert";
@@ -94,6 +99,7 @@ import { SquareMenu } from "@eira/ui/components/icons/square-menu";
 import { SquareMousePointer } from "@eira/ui/components/icons/square-mouse-pointer";
 import { SquareSplitHorizontal } from "@eira/ui/components/icons/square-split-horizontal";
 import { SquareStack } from "@eira/ui/components/icons/square-stack";
+import { SquareTerminal } from "@eira/ui/components/icons/square-terminal";
 import { Star } from "@eira/ui/components/icons/star";
 import { Table2 } from "@eira/ui/components/icons/table-2";
 import { Tag } from "@eira/ui/components/icons/tag";
@@ -146,6 +152,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "data-table": Sheet,
   "date-picker": CalendarDays,
   dialog: SquareStack,
+  "diff-viewer": FileDiff,
   dock: AppWindowMac,
   drawer: PanelBottom,
   "dropdown-menu": SquareMenu,
@@ -157,6 +164,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "filter-bar": ListFilter,
   form: ClipboardCheck,
   funnel: Funnel,
+  gantt: ChartGantt,
   gauge: CircleGauge,
   heatmap: Grid3x3,
   "hold-button": Timer,
@@ -173,10 +181,12 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   label: Type,
   lightbox: Images,
   list: ListChecks,
+  "log-viewer": SquareTerminal,
   marquee: MoveHorizontal,
   "masked-input": Asterisk,
   "mention-input": AtSign,
   menubar: AppWindow,
+  "model-selector": BrainCircuit,
   "morphing-dialog": Expand,
   "multi-select": ListTodo,
   "navigation-menu": PanelTop,
@@ -221,10 +231,12 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   timeline: GitCommitVertical,
   toast: BellRing,
   toggle: Bold,
+  "token-usage": Coins,
   tooltip: MessageSquareText,
   tour: Footprints,
   trace: Workflow,
   "tree-view": ListTree,
   treemap: LayoutDashboard,
   "virtual-list": Logs,
+  "voice-input": Mic,
 };

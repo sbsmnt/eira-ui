@@ -331,4 +331,10 @@ function CodeBlock({
   );
 }
 
-export { CodeBlock, CodeBlockCopyButton, type CodeBlockCopyButtonProps, type CodeBlockProps };
+export {
+  CodeBlock,
+  CodeBlockCopyButton,
+  type CodeBlockCopyButtonProps,
+  type CodeBlockProps,
+  useTokens,
+};

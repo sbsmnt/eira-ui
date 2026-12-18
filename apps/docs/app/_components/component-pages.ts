@@ -28,7 +28,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A field that suggests addresses as you type, from any address service you plug in.",
     showcase: "address-autocomplete-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "alert",
@@ -224,6 +223,12 @@ export const componentPages: ComponentPage[] = [
     showcase: "dialog-showcase.tsx",
   },
   {
+    slug: "diff-viewer",
+    title: "Diff viewer",
+    description: "What changed between two versions of a text, in one column or side by side.",
+    showcase: "diff-viewer-showcase.tsx",
+  },
+  {
     slug: "dock",
     title: "Dock",
     description: "A bar of app or tool icons that swell as the pointer passes over them.",
@@ -299,6 +304,12 @@ export const componentPages: ComponentPage[] = [
     showcase: "funnel-showcase.tsx",
   },
   {
+    slug: "gantt",
+    title: "Gantt",
+    description: "A plan on a time line, with tasks to drag, stretch and join up.",
+    showcase: "gantt-showcase.tsx",
+  },
+  {
     slug: "gauge",
     title: "Gauge",
     description:
@@ -362,7 +373,6 @@ export const componentPages: ComponentPage[] = [
     title: "JSON viewer",
     description: "Data as a tree you can fold, search and copy from, such as an API response.",
     showcase: "json-viewer-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "kanban",
@@ -404,6 +414,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "list-showcase.tsx",
   },
   {
+    slug: "log-viewer",
+    title: "Log viewer",
+    description:
+      "Live output from a build or a server, with its terminal colours, search and levels.",
+    showcase: "log-viewer-showcase.tsx",
+  },
+  {
     slug: "marquee",
     title: "Marquee",
     description:
@@ -429,6 +446,14 @@ export const componentPages: ComponentPage[] = [
     title: "Menubar",
     description: "A bar of menus, like an app's File, Edit and View.",
     showcase: "menubar-showcase.tsx",
+  },
+  {
+    slug: "model-selector",
+    title: "Model selector",
+    description:
+      "A compact picker for the AI model that answers, with what each one costs and can do.",
+    showcase: "model-selector-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "morphing-dialog",
@@ -626,7 +651,6 @@ export const componentPages: ComponentPage[] = [
     title: "Sparkline",
     description: "A tiny chart without axes, for showing a trend in a card or a table cell.",
     showcase: "sparkline-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "spinner",
@@ -716,6 +740,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "toggle-showcase.tsx",
   },
   {
+    slug: "token-usage",
+    title: "Token usage",
+    description: "How full an AI model's context window is, and what filled it.",
+    showcase: "token-usage-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "tooltip",
     title: "Tooltip",
     description:
@@ -755,6 +786,14 @@ export const componentPages: ComponentPage[] = [
     description:
       "A list that scrolls smoothly through tens of thousands of rows, by drawing only the ones in view.",
     showcase: "virtual-list-showcase.tsx",
+  },
+  {
+    slug: "voice-input",
+    title: "Voice input",
+    description:
+      "A microphone button that opens into a live waveform and hands you the recording or its words.",
+    showcase: "voice-input-showcase.tsx",
+    isNew: true,
   },
 ];
 
