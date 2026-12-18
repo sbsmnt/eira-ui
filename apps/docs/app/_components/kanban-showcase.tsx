@@ -78,7 +78,7 @@ export function KanbanShowcase() {
     <div className="grid gap-6">
       <Demo
         title="Sprint board"
-        description="Drag a card: it lifts and tilts, a gap opens where it will land and the others slide aside. Or focus a card, press Space, move it with the arrow keys (left and right change column) and press Space to drop; Escape puts it back. onCardMove reports each finished move."
+        description="Drag a card: it lifts and tilts, a gap opens where it will land and the others slide aside. Or focus a card, press Space, move it with the arrow keys (left and right change column) and press Space to drop; Escape puts it back. onCardMove reports each finished move. Pass onCardClick to open a card with a press or Enter."
       >
         <Board />
       </Demo>

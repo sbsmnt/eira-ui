@@ -27,6 +27,8 @@ trace as it works.
 - **Yours to change.** Components ship as source through a
   [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). They land in your
   `components/ui/` folder, not in `node_modules`.
+- **Full example pages.** A dashboard, a landing page, an AI chat and a project workspace, to
+  see the components working together.
 - **A theme playground.** Tune hue, contrast, radius and spring feel against real components
   in light and dark mode, with WCAG contrast checks, then export the result.
 
@@ -47,6 +49,7 @@ packages/ui/          Component source (what the registry ships)
   src/theme/            Theme generator, presets and WCAG contrast helpers
   src/components/ui/    Components + tests (same layout as a shadcn app)
 apps/docs/            Docs and showcase site (Next.js)
+  app/examples/         Full pages made with the components
   app/themes/           Theme playground
 registry.json         shadcn registry definition → apps/docs/public/r/*.json
 scripts/build-theme.mjs  Generates the `theme` item in registry.json from eira.css

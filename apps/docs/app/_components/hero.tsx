@@ -360,6 +360,9 @@ export function Hero({ componentCount, iconCount }: { componentCount: number; ic
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
+            <Link href="/examples">See examples</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
             <Link href="/themes">
               <Palette /> Theme playground
             </Link>

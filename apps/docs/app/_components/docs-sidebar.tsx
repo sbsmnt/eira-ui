@@ -25,7 +25,7 @@ import {
 } from "@eira/ui/components/sidebar";
 import { spring } from "@eira/ui/lib/motion";
 import { cn } from "@eira/ui/lib/utils";
-import { ChevronRight, Menu, Palette } from "lucide-react";
+import { AppWindow, ChevronRight, Menu, Palette } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -124,6 +124,13 @@ export function DocsSidebar() {
             <SidebarGroupLabel>Tools</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Examples">
+                    <Link href="/examples">
+                      <AppWindow /> Examples
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="Theme playground">
                     <Link href="/themes">
@@ -239,6 +246,13 @@ export function DocsMobileNav() {
               ))}
               <div className="grid gap-1">
                 <p className="px-3 text-xs font-medium text-muted-foreground">Tools</p>
+                <Link
+                  href="/examples"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors duration-(--duration-fast) outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4"
+                >
+                  <AppWindow /> Examples
+                </Link>
                 <Link
                   href="/themes"
                   onClick={() => setOpen(false)}

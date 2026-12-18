@@ -559,7 +559,12 @@ function PanelBody({ artifact, number }: { artifact: Artifact; number: number })
       onValueChange={(next) => setView(next as View)}
       className="min-h-0 flex-1 gap-0"
     >
-      <div className="flex min-h-11 flex-wrap items-center gap-x-2 border-b px-2 pb-2">
+      {/* Only the line when there's nothing to put above it: one version, with just a preview. */}
+      <div
+        data-slot="artifact-toolbar"
+        className="flex min-h-11 flex-wrap items-center gap-x-2 border-b px-2 pb-2 data-empty:min-h-0 data-empty:p-0"
+        data-empty={(!hasCode && !writing && total === 1) || undefined}
+      >
         {hasPreview && hasCode && (
           <TabsList variant="pills" size="sm" aria-label="View">
             <TabsTrigger value="preview" className="h-7! px-2.5">

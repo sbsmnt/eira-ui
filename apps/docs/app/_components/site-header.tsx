@@ -9,6 +9,8 @@ import { ThemeToggle } from "~/app/_components/theme-toggle";
 const links = [
   { href: "/", label: "Components" },
   { href: "/icons", label: "Icons" },
+  // Phones have no room for a fourth, and find it in the menu and the search instead.
+  { href: "/examples", label: "Examples", wide: true },
   { href: "/themes", label: "Theme playground", short: "Themes" },
 ] as const;
 
@@ -59,7 +61,10 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className="rounded-md px-2 py-1.5 whitespace-nowrap text-muted-foreground transition-colors sm:px-3 duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground aria-[current=page]:text-foreground aria-[current=page]:font-medium"
+                className={cn(
+                  "rounded-md px-2 py-1.5 whitespace-nowrap text-muted-foreground transition-colors sm:px-3 duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground aria-[current=page]:text-foreground aria-[current=page]:font-medium",
+                  "wide" in link && "hidden sm:block",
+                )}
               >
                 {"short" in link ? (
                   <>

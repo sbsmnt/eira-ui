@@ -655,7 +655,8 @@ export const componentPages: ComponentPage[] = [
   {
     slug: "rich-text-editor",
     title: "Rich text editor",
-    description: "A light editor whose formatting toolbar floats over the selected text.",
+    description:
+      "A light editor that formats Markdown as you type, with a toolbar that floats over the selected text.",
     showcase: "rich-text-editor-showcase.tsx",
     dependencyNote:
       "There's no editor library such as Tiptap, Lexical or Quill: editing runs on the browser's own `contenteditable` and editing commands, which keeps it small but means it suits comments, posts and descriptions rather than complex documents.",

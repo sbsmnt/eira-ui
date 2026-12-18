@@ -18,7 +18,17 @@ import { cn } from "@/lib/utils";
  * lists and links. It follows the selection as it changes, and buttons show what's applied
  * there. ⌘B, ⌘I and ⌘U work as usual, ⌘K adds a link, Alt+F10 moves into the toolbar
  * (arrow keys move along it, Escape goes back to the text), and pasting keeps the text but
- * drops outside formatting. It's built on the browser's own editing, so there's no editor
+ * drops outside formatting.
+ *
+ * Markdown turns into formatting as it's typed: `# ` to `### ` for headings, `> ` for a quote,
+ * `- ` and `1. ` for lists, ``` and Enter for a block of code, `---` and Enter for a line, and
+ * **bold**, *italic*, ~~strikethrough~~, `code` and [links](https://example.com) in the text.
+ * ⌘Z or Backspace right after gives back what was typed. Pasted Markdown is formatted too;
+ * ⇧⌘V pastes it as it is. Only what's in `actions` is turned into formatting, and
+ * `markdown={false}` turns all of it off. For content that's stored as Markdown, start with
+ * `defaultValue={markdownToHtml(text)}`.
+ *
+ * It's built on the browser's own editing, so there's no editor
  * library to load; the value is HTML, passed to `onValueChange` as it changes. Content given
  * as `defaultValue` is set as HTML as-is, so sanitise anything that came from users.
  */
@@ -50,6 +60,8 @@ type RichTextEditorProps = Omit<
   toolbar?: "floating" | "fixed" | "both";
   /** Which buttons to offer, in order. Defaults to all of them. */
   actions?: RichTextAction[];
+  /** Turn Markdown into formatting as it's typed or pasted. Default true. */
+  markdown?: boolean;
   disabled?: boolean;
   /** Classes for the editable area, such as a minimum height. */
   contentClassName?: string;
@@ -126,6 +138,227 @@ function safeUrl(input: string) {
   }
 }
 
+/* -------------------------------------------------------------------------------------------- */
+/* Markdown                                                                                     */
+/* -------------------------------------------------------------------------------------------- */
+
+const escapeHtml = (text: string) =>
+  text.replace(
+    /[&<>"]/g,
+    (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char] ?? char,
+  );
+
+/** A link's address, unless it's one that only makes sense inside some other site. */
+const linkUrl = (text: string) =>
+  /^[a-z][a-z0-9+.-]*:/i.test(text) || /^[^/#.]+\./.test(text) ? safeUrl(text) : null;
+
+type InlineMatch = {
+  /** Where the match starts, and where the words inside the marks start and end. */
+  start: number;
+  from: number;
+  to: number;
+  open: string;
+  close: string;
+};
+
+/** What each pair of marks becomes, once the last one is typed. */
+const inlineRules: { action: RichTextAction; tag: string; marks: number; pattern: RegExp }[] = [
+  {
+    action: "bold",
+    tag: "strong",
+    marks: 2,
+    pattern: /\*\*(?=\S)((?:(?!\*\*)[^\n])+)(?<=\S)\*\*$/,
+  },
+  {
+    action: "bold",
+    tag: "strong",
+    marks: 2,
+    pattern: /(?<![\w_])__(?=\S)((?:(?!__)[^\n])+)(?<=\S)__$/,
+  },
+  { action: "strike", tag: "s", marks: 2, pattern: /~~(?=\S)((?:(?!~~)[^\n])+)(?<=\S)~~$/ },
+  { action: "italic", tag: "em", marks: 1, pattern: /(?<![\w*])\*(?=\S)([^*\n]+)(?<=\S)\*$/ },
+  { action: "italic", tag: "em", marks: 1, pattern: /(?<![\w_])_(?=\S)([^_\n]+)(?<=\S)_$/ },
+];
+
+/** Finds Markdown that has just been finished, at the end of `text`. */
+function matchInline(text: string, actions: RichTextAction[]): InlineMatch | null {
+  const link = actions.includes("link") && /(?<!!)\[([^\]\n]+)\]\(([^()\s]+)\)$/.exec(text);
+  const url = link && linkUrl(link[2] ?? "");
+  if (link && url) {
+    const from = link.index + 1;
+    const to = from + (link[1] ?? "").length;
+    return { start: link.index, from, to, open: `<a href="${escapeHtml(url)}">`, close: "</a>" };
+  }
+  for (const { action, tag, marks, pattern } of inlineRules) {
+    const match = actions.includes(action) && pattern.exec(text);
+    if (!match) continue;
+    return {
+      start: match.index,
+      from: match.index + marks,
+      to: text.length - marks,
+      open: `<${tag}>`,
+      close: `</${tag}>`,
+    };
+  }
+  return null;
+}
+
+/** Code waits for the next character, so that what's typed after it isn't code as well. */
+const typedCode = /(?<!`)`(?=\S)([^`\n]+)(?<=\S)`([^`]?)$/;
+
+const inlineMarkdown =
+  /\\([!-/:-@[-`{-~])|`([^`\n]+)`|(?<!!)\[([^\]\n]+)\]\(([^()\s]+)\)|\*\*(?=\S)(.+?)(?<=\S)\*\*|(?<![\w_])__(?=\S)(.+?)(?<=\S)__(?!\w)|~~(?=\S)(.+?)(?<=\S)~~|(?<![\w*])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*])|(?<![\w_])_(?=[^\s_])(.+?)(?<=[^\s_])_(?![\w_])/g;
+
+function inlineToHtml(text: string, actions: RichTextAction[]): string {
+  let html = "";
+  let last = 0;
+  for (const match of text.matchAll(inlineMarkdown)) {
+    const [whole, escaped, code, words, address, stars, lines, struck, star, line] = match;
+    const wrap = (action: RichTextAction, tag: string, inner: string) =>
+      actions.includes(action) ? `<${tag}>${inlineToHtml(inner, actions)}</${tag}>` : null;
+    const bold = stars ?? lines;
+    const italic = star ?? line;
+    const url = address && actions.includes("link") ? linkUrl(address) : null;
+    const formatted =
+      escaped !== undefined
+        ? escapeHtml(escaped)
+        : code !== undefined
+          ? `<code>${escapeHtml(code)}</code>`
+          : words !== undefined
+            ? url && `<a href="${escapeHtml(url)}">${inlineToHtml(words, actions)}</a>`
+            : bold !== undefined
+              ? wrap("bold", "strong", bold)
+              : struck !== undefined
+                ? wrap("strike", "s", struck)
+                : wrap("italic", "em", italic ?? "");
+    html += escapeHtml(text.slice(last, match.index)) + (formatted ?? escapeHtml(whole));
+    last = match.index + whole.length;
+  }
+  return html + escapeHtml(text.slice(last));
+}
+
+const HEADING = /^(#{1,3})\s+(.+?)(?:\s+#+)?\s*$/;
+const FENCE = /^\s*(`{3,}|~{3,})[^`]*$/;
+const RULE = /^\s*([-*_])(?:\s*\1){2,}\s*$/;
+const QUOTE = /^\s*>\s?(.*)$/;
+const ITEM = /^(\s*)(?:([-*+])|\d{1,9}[.)])\s+(.*)$/;
+
+/**
+ * Markdown as HTML for the editor. Any HTML in it is kept as text, and links that aren't for
+ * the web, mail or a phone are left alone, so it's safe with what people wrote. `actions`
+ * leaves out formatting the editor doesn't offer.
+ */
+function markdownToHtml(markdown: string, actions: RichTextAction[] = allActions): string {
+  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
+  const inline = (text: string) => inlineToHtml(text, actions);
+
+  const itemAt = (index: number) => {
+    const line = lines[index] ?? "";
+    const match = RULE.test(line) ? null : ITEM.exec(line);
+    if (!match) return null;
+    const tag = match[2] ? "ul" : "ol";
+    if (!actions.includes(tag === "ul" ? "bulletList" : "numberedList")) return null;
+    return { indent: (match[1] ?? "").replace(/\t/g, "    ").length, tag, text: match[3] ?? "" };
+  };
+
+  let at = 0;
+  const list = (indent: number, tag: string): string => {
+    let items = "";
+    for (let item = itemAt(at); item; item = itemAt(at)) {
+      if (item.indent < indent || (item.indent < indent + 2 && item.tag !== tag)) break;
+      at++;
+      const inner = itemAt(at);
+      const nested = inner && inner.indent >= item.indent + 2 ? list(inner.indent, inner.tag) : "";
+      items += `<li>${inline(item.text)}${nested}</li>`;
+      // A blank line between two items doesn't end the list.
+      if (!lines[at]?.trim() && itemAt(at + 1)?.tag === tag) at++;
+    }
+    return `<${tag}>${items}</${tag}>`;
+  };
+
+  /** Whether a line starts something other than a paragraph. */
+  const starts = (index: number) => {
+    const line = lines[index] ?? "";
+    return (
+      FENCE.test(line) ||
+      RULE.test(line) ||
+      (HEADING.test(line) && actions.includes("heading")) ||
+      (QUOTE.test(line) && actions.includes("quote")) ||
+      itemAt(index) !== null
+    );
+  };
+
+  let html = "";
+  while (at < lines.length) {
+    const line = lines[at] ?? "";
+    const fence = FENCE.exec(line)?.[1];
+    const heading = actions.includes("heading") && HEADING.exec(line);
+    const item = itemAt(at);
+    if (!line.trim()) at++;
+    else if (fence) {
+      const code: string[] = [];
+      for (at++; at < lines.length && !lines[at]?.trim().startsWith(fence); at++)
+        code.push(lines[at] ?? "");
+      at++;
+      html += `<pre>${escapeHtml(code.join("\n")) || "<br>"}</pre>`;
+    } else if (RULE.test(line)) {
+      html += "<hr>";
+      at++;
+    } else if (heading) {
+      const tag = `h${heading[1]?.length}`;
+      html += `<${tag}>${inline(heading[2] ?? "")}</${tag}>`;
+      at++;
+    } else if (QUOTE.test(line) && actions.includes("quote")) {
+      const quoted: string[] = [];
+      for (let match = QUOTE.exec(line); match; match = QUOTE.exec(lines[++at] ?? ""))
+        quoted.push(inline(match[1] ?? ""));
+      html += `<blockquote>${quoted.join("<br>")}</blockquote>`;
+    } else if (item) html += list(item.indent, item.tag);
+    else {
+      const words: string[] = [];
+      do words.push(inline((lines[at++] ?? "").trim()));
+      while (at < lines.length && lines[at]?.trim() && !starts(at));
+      html += `<p>${words.join("<br>")}</p>`;
+    }
+  }
+  return html;
+}
+
+const blocks = "h1, h2, h3, blockquote, pre, li, p, div";
+
+/** The text of a block up to the caret, and a way back from a place in it to the page. */
+function textBefore(block: Element, caret: Range) {
+  const parts: { node: Text; start: number; length: number }[] = [];
+  let text = "";
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node instanceof HTMLBRElement) text += "\n";
+    if (!(node instanceof Text)) continue;
+    const last = node === caret.startContainer;
+    const words = last ? node.data.slice(0, caret.startOffset) : node.data;
+    parts.push({ node, start: text.length, length: words.length });
+    // Marks inside code are only characters.
+    text += node.parentElement?.closest("code") ? "\uFFFC".repeat(words.length) : words;
+    if (last) break;
+  }
+  const range = (from: number, to: number) => {
+    const first = parts.find(({ start, length }) => from < start + length);
+    const end = parts.find(({ start, length }) => to <= start + length);
+    if (!first || !end) return null;
+    const found = document.createRange();
+    found.setStart(first.node, from - first.start);
+    found.setEnd(end.node, to - end.start);
+    return found;
+  };
+  return { text, range };
+}
+
+const htmlOf = (range: Range) => {
+  const box = document.createElement("div");
+  box.append(range.cloneContents());
+  return box.innerHTML;
+};
+
 type Active = Partial<Record<RichTextAction, boolean>>;
 
 function RichTextEditor({
@@ -135,6 +368,7 @@ function RichTextEditor({
   placeholder,
   toolbar = "floating",
   actions = allActions,
+  markdown = true,
   disabled = false,
   className,
   contentClassName,
@@ -147,6 +381,11 @@ function RichTextEditor({
   const saved = React.useRef<Range | null>(null);
   // While the emoji panel is open, focus is in it, but the toolbar it belongs to stays.
   const pickingEmoji = React.useRef(false);
+  /** Set while Markdown is being replaced, as that sends input events of its own. */
+  const replacing = React.useRef(false);
+  /** How many steps take back the formatting that was just made. 0 once anything else happens. */
+  const undoable = React.useRef(0);
+  const pastePlain = React.useRef(false);
   // One object for the life of the editor: React rewrites the content whenever this object
   // changes, which would throw away the selection and anything typed.
   const initial = React.useRef({ __html: defaultValue });
@@ -181,13 +420,13 @@ function RichTextEditor({
       range.startContainer instanceof Element
         ? range.startContainer
         : range.startContainer.parentElement;
-    const block = element?.closest("h2, h3, blockquote, li, p, div");
+    const block = element?.closest(blocks);
     setActive({
       bold: queryState("bold"),
       italic: queryState("italic"),
       underline: queryState("underline"),
       strike: queryState("strikeThrough"),
-      heading: Boolean(element?.closest("h2, h3")),
+      heading: Boolean(element?.closest("h1, h2, h3")),
       quote: Boolean(element?.closest("blockquote")),
       bulletList: Boolean(block?.closest("ul")),
       numberedList: Boolean(block?.closest("ol")),
@@ -222,7 +461,8 @@ function RichTextEditor({
   const changed = () => {
     const html = editor.current?.innerHTML ?? "";
     setEmpty(
-      !(editor.current?.textContent ?? "").trim() && !editor.current?.querySelector("li, img"),
+      !(editor.current?.textContent ?? "").trim() &&
+        !editor.current?.querySelector("li, img, hr, pre, blockquote, h1, h2, h3"),
     );
     onValueChange?.(html);
   };
@@ -246,6 +486,13 @@ function RichTextEditor({
   const toggleBlock = (tag: "h2" | "blockquote", on: boolean) =>
     withSelection(() => exec("formatBlock", on ? "p" : tag));
 
+  const toggleList = (command: string, on: boolean) =>
+    withSelection(() => {
+      // Left in its paragraph, as browsers do, a list isn't valid HTML.
+      if (!on && !active.bulletList && !active.numberedList) exec("formatBlock", "div");
+      exec(command);
+    });
+
   const run = (action: RichTextAction) => {
     switch (action) {
       case "bold":
@@ -261,9 +508,9 @@ function RichTextEditor({
       case "quote":
         return toggleBlock("blockquote", Boolean(active.quote));
       case "bulletList":
-        return withSelection(() => exec("insertUnorderedList"));
+        return toggleList("insertUnorderedList", Boolean(active.bulletList));
       case "numberedList":
-        return withSelection(() => exec("insertOrderedList"));
+        return toggleList("insertOrderedList", Boolean(active.numberedList));
       case "link":
         if (active.link) return withSelection(() => exec("unlink"));
         setLinking(true);
@@ -293,6 +540,182 @@ function RichTextEditor({
         );
       else exec("createLink", url);
     });
+  };
+
+  /* ---------- Markdown ---------- */
+
+  /** The caret and the block it's in, or null with text selected or outside the editor. */
+  const caretBlock = () => {
+    const selection = document.getSelection();
+    if (!selection?.rangeCount || !selection.isCollapsed) return null;
+    const caret = selection.getRangeAt(0);
+    const node = caret.startContainer;
+    if (!inEditor(node) || !editor.current) return null;
+    const element = node instanceof Element ? node : node.parentElement;
+    const closest = element?.closest<HTMLElement>(blocks);
+    // The first line can be loose text, with no block of its own yet.
+    const block = closest && inEditor(closest) ? closest : editor.current;
+    const tag = block === editor.current ? "DIV" : block.tagName;
+    return { caret, block, tag, inCode: Boolean(element?.closest("code, pre")) };
+  };
+
+  /** Runs editing commands in place of some text, as one thing to undo. */
+  const replace = (range: Range, commands: [command: string, value?: string][]) => {
+    const selection = document.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+    replacing.current = true;
+    exec("defaultParagraphSeparator", "p");
+    for (const [command, value] of commands) exec(command, value);
+    replacing.current = false;
+    undoable.current = commands.length;
+  };
+
+  /** Puts back what was typed, if formatting was the last thing that happened. */
+  const takeBack = () => {
+    const steps = undoable.current;
+    if (!steps) return false;
+    replacing.current = true;
+    for (let step = 0; step < steps; step++) exec("undo");
+    replacing.current = false;
+    undoable.current = 0;
+    changed();
+    return true;
+  };
+
+  /** `# `, `> `, `- ` and `1. ` at the start of a line. */
+  const formatLine = (place: NonNullable<ReturnType<typeof caretBlock>>) => {
+    const { caret, block, tag } = place;
+    const { text, range } = textBefore(block, caret);
+    const mark = /^(#{1,3}|>|[-*+]|1[.)])\s$/.exec(text)?.[1];
+    const marked = mark && range(0, text.length);
+    if (!mark || !marked) return false;
+    const isHeading = mark.startsWith("#");
+    if (!["P", "DIV"].includes(tag) && !(isHeading && /^H\d$/.test(tag))) return false;
+    const [action, command, value]: [RichTextAction, string, string?] = isHeading
+      ? ["heading", "formatBlock", `h${mark.length}`]
+      : mark === ">"
+        ? ["quote", "formatBlock", "blockquote"]
+        : mark.startsWith("1")
+          ? ["numberedList", "insertOrderedList"]
+          : ["bulletList", "insertUnorderedList"];
+    if (!actions.includes(action)) return false;
+    // A list goes in a div, as it isn't valid HTML inside a paragraph.
+    const list: [string, string][] = command === "formatBlock" ? [] : [["formatBlock", "div"]];
+    replace(marked, [["delete"], ...list, [command, value]]);
+    return true;
+  };
+
+  /** Code between backticks, once the character after it is typed. */
+  const formatCode = (place: NonNullable<ReturnType<typeof caretBlock>>, atEnd = false) => {
+    const { text, range } = textBefore(place.block, place.caret);
+    const match = typedCode.exec(text);
+    const all = match && range(match.index, text.length);
+    if (!match || !all || (!match[2] && !atEnd)) return false;
+    // With nothing after it, the browser would carry its look on to the next line.
+    const next = match[2]?.trim() ? escapeHtml(match[2]) : "&nbsp;";
+    const words = range(match.index + 1, match.index + 1 + (match[1] ?? "").length);
+    if (!words) return false;
+    replace(all, [["insertHTML", `<code>${escapeHtml(words.toString())}</code>${next}`]]);
+    return true;
+  };
+
+  /** **Bold**, *italic*, ~~strikethrough~~ and [links](…), once the last mark is typed. */
+  const formatWords = (place: NonNullable<ReturnType<typeof caretBlock>>) => {
+    const { text, range } = textBefore(place.block, place.caret);
+    const match = matchInline(text, actions);
+    const all = match && range(match.start, text.length);
+    const words = match && range(match.from, match.to);
+    if (!match || !all || !words) return false;
+    replace(all, [["insertHTML", `${match.open}${htmlOf(words)}${match.close}`]]);
+    // What's typed next is plain again.
+    for (const command of ["bold", "italic", "strikeThrough"])
+      if (queryState(command)) exec(command);
+    return true;
+  };
+
+  const onInput = (event: React.FormEvent<HTMLDivElement>) => {
+    if (replacing.current) return;
+    undoable.current = 0;
+    const { inputType, data, isComposing } = event.nativeEvent as InputEvent;
+    if (markdown && inputType === "insertText" && data && !isComposing) {
+      const place = caretBlock();
+      if (place && !place.inCode)
+        void ((/\s/.test(data) && formatLine(place)) || formatCode(place) || formatWords(place));
+    }
+    changed();
+  };
+
+  /** Enter after ``` or ---, in code, and on an empty line of a quote. True if it's handled. */
+  const onEnter = () => {
+    const place = caretBlock();
+    if (!place) return false;
+    const { caret, block, tag } = place;
+    if (tag === "PRE") {
+      const after = caret.cloneRange();
+      after.selectNodeContents(block);
+      after.setStart(caret.startContainer, caret.startOffset);
+      const { text } = textBefore(block, caret);
+      const atEnd = !after.toString().trim();
+      // A second empty line at the end leaves the code.
+      if (atEnd && (text.endsWith("\n") || !text)) {
+        if (text) exec("delete");
+        // The browser would put a new paragraph inside the code.
+        const next = document.createElement("p");
+        next.append(document.createElement("br"));
+        block.after(next);
+        document.getSelection()?.collapse(next, 0);
+        changed();
+      } else exec("insertLineBreak");
+      return true;
+    }
+    if (tag === "BLOCKQUOTE" && !block.textContent?.trim()) {
+      exec("formatBlock", "p");
+      return true;
+    }
+    if (!markdown || place.inCode) return false;
+    const { text, range } = textBefore(block, caret);
+    const line = ["P", "DIV"].includes(tag) ? range(0, text.length) : null;
+    if (line && /^```[\w+#.-]*$/.test(text)) {
+      replace(line, [["delete"], ["formatBlock", "pre"]]);
+      return true;
+    }
+    if (line && /^(-{3}|\*{3}|_{3})$/.test(text)) {
+      replace(line, [["delete"], ["insertHTML", "<hr><p><br></p>"]]);
+      return true;
+    }
+    // The line ends with code, so there's no next character to wait for.
+    formatCode(place, true);
+    return false;
+  };
+
+  /** Backspace at the start of a heading, quote or code makes it a paragraph. */
+  const onBackspace = () => {
+    if (takeBack()) return true;
+    const place = caretBlock();
+    if (!place || !["H1", "H2", "H3", "BLOCKQUOTE", "PRE"].includes(place.tag)) return false;
+    const before = document.createRange();
+    before.selectNodeContents(place.block);
+    before.setEnd(place.caret.startContainer, place.caret.startOffset);
+    if (before.toString() || before.cloneContents().querySelector("br")) return false;
+    exec("formatBlock", "p");
+    return true;
+  };
+
+  const onPaste = (event: React.ClipboardEvent<HTMLDivElement>) => {
+    // Keep the words, not the styles of wherever they came from.
+    event.preventDefault();
+    undoable.current = 0;
+    const text = event.clipboardData.getData("text/plain");
+    const node = document.getSelection()?.anchorNode;
+    const element = node instanceof Element ? node : node?.parentElement;
+    const plain = pastePlain.current || !markdown || element?.closest("code, pre");
+    pastePlain.current = false;
+    const html = plain ? "" : markdownToHtml(text, actions);
+    // Without any Markdown in it, it's only paragraphs and lines.
+    if (!html || !/<(?!\/|p>|br>)/.test(html)) exec("insertText", text);
+    // A few words go into the line they're pasted in.
+    else exec("insertHTML", html.replace(/^<p>((?:(?!<\/p>).)*)<\/p>$/s, "$1"));
   };
 
   const focusToolbar = () => {
@@ -328,7 +751,7 @@ function RichTextEditor({
       data-slot="rich-text-editor"
       data-disabled={disabled || undefined}
       className={cn(
-        "grid overflow-hidden rounded-lg border bg-surface text-sm shadow-xs transition-[border-color,box-shadow] duration-(--duration-fast)",
+        "grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-lg border bg-surface text-sm shadow-xs transition-[border-color,box-shadow] duration-(--duration-fast)",
         "focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/20",
         disabled && "opacity-60",
         className,
@@ -352,18 +775,29 @@ function RichTextEditor({
         // The starting HTML is set once; after that the browser owns the content.
         // biome-ignore lint/security/noDangerouslySetInnerHtml: rich text is HTML, set once from defaultValue
         dangerouslySetInnerHTML={initial.current}
-        onInput={changed}
-        onPaste={(event) => {
-          // Keep the words, not the styles of wherever they came from.
-          event.preventDefault();
-          exec("insertText", event.clipboardData.getData("text/plain"));
+        onFocus={() => exec("defaultParagraphSeparator", "p")}
+        onInput={onInput}
+        onPaste={onPaste}
+        onPointerDown={() => {
+          undoable.current = 0;
         }}
         onKeyDown={(event) => {
           const mod = event.metaKey || event.ctrlKey;
+          const key = event.key.toLowerCase();
+          const composing = event.nativeEvent.isComposing;
+          pastePlain.current = mod && event.shiftKey && key === "v";
+          if (mod && !event.shiftKey && key === "z") {
+            if (takeBack()) event.preventDefault();
+          } else if (key === "enter" && !event.shiftKey && !mod && !composing) {
+            undoable.current = 0;
+            if (onEnter()) event.preventDefault();
+          } else if (key === "backspace" && !mod && !event.altKey && !composing) {
+            if (onBackspace()) event.preventDefault();
+          } else if (key.startsWith("arrow")) undoable.current = 0;
           if (event.altKey && event.key === "F10") {
             event.preventDefault();
             focusToolbar();
-          } else if (mod && event.key.toLowerCase() === "k" && actions.includes("link")) {
+          } else if (mod && key === "k" && actions.includes("link")) {
             event.preventDefault();
             refresh();
             run("link");
@@ -374,6 +808,11 @@ function RichTextEditor({
           "data-empty:before:pointer-events-none data-empty:before:absolute data-empty:before:text-muted-foreground data-empty:before:content-[attr(data-placeholder)]",
           "[&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2",
           "[&_blockquote]:my-2 [&_blockquote]:border-l-2 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground",
+          "[&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em]",
+          "[&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed",
+          "[&_hr]:my-4 [&_hr]:border-border",
+          "[&_h1]:mt-4 [&_h1]:mb-1 [&_h1]:text-2xl [&_h1]:font-semibold [&_h1]:first:mt-0",
+          "[&_h3]:mt-3 [&_h3]:mb-1 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:first:mt-0",
           "[&_h2]:mt-3 [&_h2]:mb-1 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:first:mt-0",
           "[&_ol]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:my-1 [&_ul]:list-disc [&_ul]:pl-6",
           "[&_p]:my-1 [&_p]:first:mt-0",
@@ -543,7 +982,7 @@ function Toolbar({
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: duration.fast } }}
             exit={{ opacity: 0, transition: { duration: duration.fast } }}
-            className="flex items-center gap-0.5"
+            className={cn("flex items-center gap-0.5", !inverted && "flex-wrap")}
           >
             {actions.map((action, index) => {
               const pressed = Boolean(active[action]);
@@ -678,4 +1117,4 @@ function Toolbar({
   );
 }
 
-export { type RichTextAction, RichTextEditor, type RichTextEditorProps };
+export { markdownToHtml, type RichTextAction, RichTextEditor, type RichTextEditorProps };

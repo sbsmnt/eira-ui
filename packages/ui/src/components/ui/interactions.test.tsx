@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MotionConfig } from "motion/react";
 import { useState } from "react";
@@ -170,7 +170,13 @@ const board: KanbanColumn<Task>[] = [
   { id: "done", title: "Done", items: [] },
 ];
 
-function Board({ onMove }: { onMove?: (move: unknown) => void }) {
+function Board({
+  onMove,
+  onOpen,
+}: {
+  onMove?: (move: unknown) => void;
+  onOpen?: (task: Task) => void;
+}) {
   const [columns, setColumns] = useState(board);
   return (
     <Kanban
@@ -181,6 +187,7 @@ function Board({ onMove }: { onMove?: (move: unknown) => void }) {
       getLabel={(task) => task.title}
       renderCard={(task) => task.title}
       onCardMove={onMove}
+      onCardClick={onOpen}
     />
   );
 }
@@ -199,6 +206,37 @@ describe("Kanban", () => {
     expect(screen.getByRole("button", { name: "Plan sprint" })).toHaveAccessibleDescription(
       /Press Space to pick up/,
     );
+  });
+
+  it("opens a card with a press or Enter, while Space still picks it up", async () => {
+    const onOpen = vi.fn();
+    render(<Board onOpen={onOpen} />);
+    const card = screen.getByRole("button", { name: "Fix login" });
+    await userEvent.click(card);
+    await userEvent.keyboard("{Enter}");
+    expect(onOpen.mock.calls).toEqual([
+      [{ id: "b", title: "Fix login" }],
+      [{ id: "b", title: "Fix login" }],
+    ]);
+    await userEvent.keyboard(" ");
+    expect(card).toHaveAttribute("aria-pressed", "true");
+    await userEvent.keyboard("{Enter}");
+    expect(card).toHaveAttribute("aria-pressed", "false");
+    expect(onOpen).toHaveBeenCalledTimes(2);
+  });
+
+  it("doesn't open a card that was dragged, until it's pressed again", async () => {
+    const onOpen = vi.fn();
+    render(<Board onOpen={onOpen} />);
+    const card = screen.getByRole("button", { name: "Fix login" });
+    fireEvent.pointerDown(card, { button: 0, clientX: 0, clientY: 0 });
+    fireEvent.pointerMove(window, { clientX: 40, clientY: 0 });
+    fireEvent.pointerUp(window);
+    fireEvent.click(card);
+    expect(onOpen).not.toHaveBeenCalled();
+    await new Promise((resolve) => setTimeout(resolve));
+    fireEvent.click(card);
+    expect(onOpen).toHaveBeenCalledOnce();
   });
 
   it("moves a card between columns from the keyboard and reports the move", async () => {

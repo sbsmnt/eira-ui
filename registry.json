@@ -1796,7 +1796,7 @@
       "name": "rich-text-editor",
       "type": "registry:ui",
       "title": "Rich Text Editor",
-      "description": "A light rich text editor on the browser's own editing, with a formatting toolbar that floats over the selection or sits above the text, and an emoji picker.",
+      "description": "A light rich text editor on the browser's own editing, with Markdown that's formatted as it's typed or pasted, a toolbar that floats over the selection or sits above the text, and an emoji picker.",
       "dependencies": ["motion"],
       "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/emoji-picker"],
       "files": [

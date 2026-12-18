@@ -1,6 +1,6 @@
 "use client";
 
-import { RichTextEditor } from "@eira/ui/components/rich-text-editor";
+import { markdownToHtml, RichTextEditor } from "@eira/ui/components/rich-text-editor";
 import { useState } from "react";
 import { Demo } from "~/app/_components/demo";
 
@@ -18,6 +18,51 @@ function WithHtml() {
   );
 }
 
+const recipe = `# Pancakes
+
+Enough for **four people**, or *two* hungry ones.
+
+- 200 g of flour
+- 2 eggs
+- 300 ml of milk
+
+> Let the batter rest. You should too.
+`;
+
+const marks = [
+  ["# Title", "Heading, with ## and ### for smaller ones"],
+  ["- Item", "Bulleted list"],
+  ["1. Item", "Numbered list"],
+  ["> Words", "Quote"],
+  ["**bold**", "Bold"],
+  ["*italic*", "Italic"],
+  ["~~gone~~", "Strikethrough"],
+  ["`code`", "Code"],
+  ["[Eira](https://eira.example)", "Link"],
+  ["``` and Enter", "Block of code"],
+  ["--- and Enter", "Line across"],
+] as const;
+
+function WithMarkdown() {
+  return (
+    <div className="grid w-full max-w-2xl gap-5">
+      <RichTextEditor
+        label="Recipe"
+        defaultValue={markdownToHtml(recipe)}
+        contentClassName="min-h-64"
+      />
+      <dl className="grid gap-x-8 gap-y-2 text-xs sm:grid-cols-2">
+        {marks.map(([mark, meaning]) => (
+          <div key={mark} className="flex items-baseline justify-between gap-4">
+            <dt className="font-mono whitespace-nowrap">{mark}</dt>
+            <dd className="text-right text-muted-foreground">{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 export function RichTextEditorShowcase() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
@@ -26,6 +71,12 @@ export function RichTextEditorShowcase() {
         description="Select text and the toolbar springs up over it, following the selection as it changes. Buttons light up for what's applied there. ⌘K adds a link, and Alt+F10 moves into the toolbar from the keyboard. Below, the HTML it hands to onValueChange."
       >
         <WithHtml />
+      </Demo>
+      <Demo
+        title="Markdown"
+        description="Type Markdown and it turns into formatting as you go. Press ⌘Z or Backspace straight after to get back what you typed. Pasted Markdown is formatted too, and ⇧⌘V pastes it as it is. This one starts from Markdown, through markdownToHtml. Set markdown={false} to turn it off."
+      >
+        <WithMarkdown />
       </Demo>
       <Demo
         title="Fixed toolbar"

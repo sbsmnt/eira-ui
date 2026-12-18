@@ -186,6 +186,14 @@ describe("ArtifactPanel", () => {
     expect(name).toBe("timer.html");
     expect(createObjectURL).toHaveBeenCalled();
   });
+
+  it("leaves out the toolbar when there would be nothing in it", () => {
+    const bar = () => document.querySelector("[data-slot=artifact-toolbar]");
+    const { rerender } = render(<Example defaultActive="timer" />);
+    expect(bar()).not.toHaveAttribute("data-empty");
+    rerender(<Example artifacts={[{ ...timer, versions: [{ preview: <p>Only look</p> }] }]} />);
+    expect(bar()).toHaveAttribute("data-empty");
+  });
 });
 
 describe("ArtifactFrame", () => {

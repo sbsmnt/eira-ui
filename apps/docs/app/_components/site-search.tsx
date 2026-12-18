@@ -11,7 +11,7 @@ import {
 } from "@eira/ui/components/command";
 import { Kbd, KbdGroup } from "@eira/ui/components/kbd";
 import { cn } from "@eira/ui/lib/utils";
-import { BookOpen, Download, Palette, Search, Shapes } from "lucide-react";
+import { AppWindow, BookOpen, Download, Palette, Search, Shapes } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { components, hrefFor } from "~/app/_components/docs-nav";
@@ -99,6 +99,12 @@ export function SiteSearch({
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading="Pages">
+            <CommandItem
+              keywords={["dashboard", "landing", "chat", "workspace", "templates", "blocks"]}
+              onSelect={() => run(() => router.push("/examples"))}
+            >
+              <AppWindow /> Examples
+            </CommandItem>
             <CommandItem
               keywords={["colours", "colors", "brand", "presets", "tokens"]}
               onSelect={() => run(() => router.push("/themes"))}

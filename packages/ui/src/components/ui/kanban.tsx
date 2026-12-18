@@ -23,7 +23,8 @@ import { cn } from "@/lib/utils";
  * column), Space to drop it or Escape to put it back. Each step is announced.
  *
  * Cards are buttons, so what `renderCard` draws shouldn't hold other buttons or links.
- * `onCardMove` reports each finished move, for saving it.
+ * `onCardMove` reports each finished move, for saving it. With `onCardClick`, pressing a card
+ * without dragging it opens it, and so does Enter; Space still picks it up.
  */
 
 type KanbanColumn<T> = { id: string; title: string; items: T[] };
@@ -38,6 +39,8 @@ type KanbanProps<T> = {
   getLabel: (item: T) => string;
   renderCard: (item: T) => React.ReactNode;
   onCardMove?: (move: KanbanMove<T>) => void;
+  /** Called when a card is pressed without being dragged, or with Enter, such as to open it. */
+  onCardClick?: (item: T) => void;
   className?: string;
   /** Names the board. Default "Board". */
   "aria-label"?: string;
@@ -79,6 +82,7 @@ function Kanban<T>({
   getLabel,
   renderCard,
   onCardMove,
+  onCardClick,
   className,
   "aria-label": label = "Board",
 }: KanbanProps<T>) {
@@ -92,6 +96,8 @@ function Kanban<T>({
   const before = React.useRef<KanbanColumn<T>[]>(columns);
   const cards = React.useRef(new Map<string, HTMLButtonElement>());
   const lists = React.useRef(new Map<string, HTMLElement>());
+  /** A drag ends with a click on the card too, which shouldn't open it. */
+  const wasDragged = React.useRef(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -138,6 +144,8 @@ function Kanban<T>({
 
   const onKeyDown = (event: React.KeyboardEvent, key: string) => {
     if (drag) return;
+    // The browser turns this into a click.
+    if (event.key === "Enter" && onCardClick && lifted !== key) return;
     if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
       if (lifted === key) drop(key);
@@ -220,6 +228,7 @@ function Kanban<T>({
       if (!started) {
         if (Math.hypot(moveEvent.clientX - start.x, moveEvent.clientY - start.y) < 5) return;
         started = true;
+        wasDragged.current = true;
         x.set(box.left);
         y.set(box.top);
         setDrag({ key, width: box.width, dropping: false });
@@ -240,6 +249,10 @@ function Kanban<T>({
       window.removeEventListener("keydown", onEscape);
       document.body.style.userSelect = "";
       if (!started) return;
+      // The drag's own click, if there is one, comes before this.
+      setTimeout(() => {
+        wasDragged.current = false;
+      });
       if (cancel) onColumnsChange(snapshot);
       setDrag((current) => (current ? { ...current, dropping: true } : current));
       // Settle the floating card into its slot, then hand back to the real one.
@@ -351,6 +364,11 @@ function Kanban<T>({
                         aria-describedby={`${id}-hint`}
                         onPointerDown={(event) => onPointerDown(event, key)}
                         onKeyDown={(event) => onKeyDown(event, key)}
+                        // Firefox clicks when Space is let go, unless it's stopped here.
+                        onKeyUp={(event) => event.key === " " && event.preventDefault()}
+                        onClick={() => {
+                          if (!wasDragged.current && lifted === null) onCardClick?.(item);
+                        }}
                         onBlur={() => {
                           if (lifted !== key) return;
                           requestAnimationFrame(() => {
@@ -379,8 +397,8 @@ function Kanban<T>({
         })}
       </LayoutGroup>
       <span id={`${id}-hint`} hidden>
-        Press Space to pick up. The arrow keys move it, left and right to other columns. Space drops
-        it, Escape cancels.
+        {onCardClick && "Press Enter to open. "}Press Space to pick up. The arrow keys move it, left
+        and right to other columns. Space drops it, Escape cancels.
       </span>
       <span role="status" aria-live="assertive" className="sr-only">
         {message}
