@@ -2023,6 +2023,20 @@
       ]
     },
     {
+      "name": "icon-app-window-mac",
+      "type": "registry:ui",
+      "title": "App Window Mac icon",
+      "description": "Lucide app-window-mac, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/app-window-mac.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/app-window-mac.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-apple",
       "type": "registry:ui",
       "title": "Apple icon",
@@ -2443,6 +2457,20 @@
       ]
     },
     {
+      "name": "icon-binary",
+      "type": "registry:ui",
+      "title": "Binary icon",
+      "description": "Lucide binary, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/binary.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/binary.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-blocks",
       "type": "registry:ui",
       "title": "Blocks icon",
@@ -2453,6 +2481,20 @@
           "path": "packages/ui/src/components/ui/icons/blocks.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/blocks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-bold",
+      "type": "registry:ui",
+      "title": "Bold icon",
+      "description": "Lucide bold, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/bold.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/bold.tsx"
         }
       ]
     },
@@ -2905,6 +2947,34 @@
       ]
     },
     {
+      "name": "icon-chart-bar-decreasing",
+      "type": "registry:ui",
+      "title": "Chart Bar Decreasing icon",
+      "description": "Lucide chart-bar-decreasing, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/chart-bar-decreasing.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/chart-bar-decreasing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-chart-bar-stacked",
+      "type": "registry:ui",
+      "title": "Chart Bar Stacked icon",
+      "description": "Lucide chart-bar-stacked, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/chart-bar-stacked.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/chart-bar-stacked.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-chart-column",
       "type": "registry:ui",
       "title": "Chart Column icon",
@@ -3073,6 +3143,20 @@
       ]
     },
     {
+      "name": "icon-chevrons-down-up",
+      "type": "registry:ui",
+      "title": "Chevrons Down Up icon",
+      "description": "Lucide chevrons-down-up, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/chevrons-down-up.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/chevrons-down-up.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-chevrons-left",
       "type": "registry:ui",
       "title": "Chevrons Left icon",
@@ -3223,6 +3307,20 @@
           "path": "packages/ui/src/components/ui/icons/circle-ellipsis.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/circle-ellipsis.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-circle-gauge",
+      "type": "registry:ui",
+      "title": "Circle Gauge icon",
+      "description": "Lucide circle-gauge, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/circle-gauge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/circle-gauge.tsx"
         }
       ]
     },
@@ -3535,6 +3633,20 @@
       ]
     },
     {
+      "name": "icon-columns-3",
+      "type": "registry:ui",
+      "title": "Columns 3 icon",
+      "description": "Lucide columns-3, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/columns-3.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/columns-3.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-columns-3-cog",
       "type": "registry:ui",
       "title": "Columns 3 Cog icon",
@@ -3545,6 +3657,20 @@
           "path": "packages/ui/src/components/ui/icons/columns-3-cog.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/columns-3-cog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-command",
+      "type": "registry:ui",
+      "title": "Command icon",
+      "description": "Lucide command, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/command.tsx"
         }
       ]
     },
@@ -3647,6 +3773,20 @@
       ]
     },
     {
+      "name": "icon-crop",
+      "type": "registry:ui",
+      "title": "Crop icon",
+      "description": "Lucide crop, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/crop.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/crop.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-crosshair",
       "type": "registry:ui",
       "title": "Crosshair icon",
@@ -3699,6 +3839,20 @@
           "path": "packages/ui/src/components/ui/icons/delete.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/delete.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-disc-3",
+      "type": "registry:ui",
+      "title": "Disc 3 icon",
+      "description": "Lucide disc-3, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/disc-3.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/disc-3.tsx"
         }
       ]
     },
@@ -3769,6 +3923,20 @@
           "path": "packages/ui/src/components/ui/icons/droplet.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/droplet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-drum",
+      "type": "registry:ui",
+      "title": "Drum icon",
+      "description": "Lucide drum, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/drum.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/drum.tsx"
         }
       ]
     },
@@ -4165,6 +4333,20 @@
       ]
     },
     {
+      "name": "icon-folder-kanban",
+      "type": "registry:ui",
+      "title": "Folder Kanban icon",
+      "description": "Lucide folder-kanban, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/folder-kanban.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/folder-kanban.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-folder-open",
       "type": "registry:ui",
       "title": "Folder Open icon",
@@ -4217,6 +4399,20 @@
           "path": "packages/ui/src/components/ui/icons/funnel.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/funnel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-gallery-horizontal",
+      "type": "registry:ui",
+      "title": "Gallery Horizontal icon",
+      "description": "Lucide gallery-horizontal, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/gallery-horizontal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/gallery-horizontal.tsx"
         }
       ]
     },
@@ -4291,6 +4487,20 @@
       ]
     },
     {
+      "name": "icon-git-commit-vertical",
+      "type": "registry:ui",
+      "title": "Git Commit Vertical icon",
+      "description": "Lucide git-commit-vertical, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/git-commit-vertical.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/git-commit-vertical.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-globe",
       "type": "registry:ui",
       "title": "Globe icon",
@@ -4343,6 +4553,20 @@
           "path": "packages/ui/src/components/ui/icons/grid-2x2.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/grid-2x2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-grid-3x3",
+      "type": "registry:ui",
+      "title": "Grid 3x3 icon",
+      "description": "Lucide grid-3x3, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/grid-3x3.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/grid-3x3.tsx"
         }
       ]
     },
@@ -4725,6 +4949,20 @@
       ]
     },
     {
+      "name": "icon-keyboard",
+      "type": "registry:ui",
+      "title": "Keyboard icon",
+      "description": "Lucide keyboard, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/keyboard.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/keyboard.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-land-plot",
       "type": "registry:ui",
       "title": "Land Plot icon",
@@ -5001,6 +5239,20 @@
           "path": "packages/ui/src/components/ui/icons/list-todo.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/list-todo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-list-tree",
+      "type": "registry:ui",
+      "title": "List Tree icon",
+      "description": "Lucide list-tree, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/list-tree.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/list-tree.tsx"
         }
       ]
     },
@@ -5509,6 +5761,20 @@
       ]
     },
     {
+      "name": "icon-move-horizontal",
+      "type": "registry:ui",
+      "title": "Move Horizontal icon",
+      "description": "Lucide move-horizontal, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/move-horizontal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/move-horizontal.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-move-left",
       "type": "registry:ui",
       "title": "Move Left icon",
@@ -5649,6 +5915,20 @@
       ]
     },
     {
+      "name": "icon-octagon-alert",
+      "type": "registry:ui",
+      "title": "Octagon Alert icon",
+      "description": "Lucide octagon-alert, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/octagon-alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/octagon-alert.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-package",
       "type": "registry:ui",
       "title": "Package icon",
@@ -5687,6 +5967,20 @@
           "path": "packages/ui/src/components/ui/icons/palette.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-panel-bottom",
+      "type": "registry:ui",
+      "title": "Panel Bottom icon",
+      "description": "Lucide panel-bottom, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/panel-bottom.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/panel-bottom.tsx"
         }
       ]
     },
@@ -5771,6 +6065,20 @@
           "path": "packages/ui/src/components/ui/icons/panel-right-open.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/panel-right-open.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-panel-top",
+      "type": "registry:ui",
+      "title": "Panel Top icon",
+      "description": "Lucide panel-top, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/panel-top.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/panel-top.tsx"
         }
       ]
     },
@@ -5971,6 +6279,20 @@
       ]
     },
     {
+      "name": "icon-pilcrow",
+      "type": "registry:ui",
+      "title": "Pilcrow icon",
+      "description": "Lucide pilcrow, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/pilcrow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/pilcrow.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-pin",
       "type": "registry:ui",
       "title": "Pin icon",
@@ -5981,6 +6303,20 @@
           "path": "packages/ui/src/components/ui/icons/pin.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/pin.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-pipette",
+      "type": "registry:ui",
+      "title": "Pipette icon",
+      "description": "Lucide pipette, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/pipette.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/pipette.tsx"
         }
       ]
     },
@@ -6139,6 +6475,20 @@
       ]
     },
     {
+      "name": "icon-ratio",
+      "type": "registry:ui",
+      "title": "Ratio icon",
+      "description": "Lucide ratio, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/ratio.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/ratio.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-receipt",
       "type": "registry:ui",
       "title": "Receipt icon",
@@ -6163,6 +6513,34 @@
           "path": "packages/ui/src/components/ui/icons/receipt-text.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/receipt-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-rectangle-ellipsis",
+      "type": "registry:ui",
+      "title": "Rectangle Ellipsis icon",
+      "description": "Lucide rectangle-ellipsis, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/rectangle-ellipsis.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/rectangle-ellipsis.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-rectangle-horizontal",
+      "type": "registry:ui",
+      "title": "Rectangle Horizontal icon",
+      "description": "Lucide rectangle-horizontal, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/rectangle-horizontal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/rectangle-horizontal.tsx"
         }
       ]
     },
@@ -6275,6 +6653,20 @@
           "path": "packages/ui/src/components/ui/icons/route.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/route.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-rows-3",
+      "type": "registry:ui",
+      "title": "Rows 3 icon",
+      "description": "Lucide rows-3, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/rows-3.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/rows-3.tsx"
         }
       ]
     },
@@ -6433,6 +6825,20 @@
       ]
     },
     {
+      "name": "icon-separator-horizontal",
+      "type": "registry:ui",
+      "title": "Separator Horizontal icon",
+      "description": "Lucide separator-horizontal, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/separator-horizontal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/separator-horizontal.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-server",
       "type": "registry:ui",
       "title": "Server icon",
@@ -6513,6 +6919,20 @@
           "path": "packages/ui/src/components/ui/icons/share-2.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/share-2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-sheet",
+      "type": "registry:ui",
+      "title": "Sheet icon",
+      "description": "Lucide sheet, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/sheet.tsx"
         }
       ]
     },
@@ -6615,6 +7035,20 @@
       ]
     },
     {
+      "name": "icon-signature",
+      "type": "registry:ui",
+      "title": "Signature icon",
+      "description": "Lucide signature, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/signature.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/signature.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-siren",
       "type": "registry:ui",
       "title": "Siren icon",
@@ -6643,6 +7077,20 @@
       ]
     },
     {
+      "name": "icon-sliders-vertical",
+      "type": "registry:ui",
+      "title": "Sliders Vertical icon",
+      "description": "Lucide sliders-vertical, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/sliders-vertical.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/sliders-vertical.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-smartphone",
       "type": "registry:ui",
       "title": "Smartphone icon",
@@ -6653,6 +7101,34 @@
           "path": "packages/ui/src/components/ui/icons/smartphone.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/smartphone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-smile",
+      "type": "registry:ui",
+      "title": "Smile icon",
+      "description": "Lucide smile, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/smile.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/smile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-smile-plus",
+      "type": "registry:ui",
+      "title": "Smile Plus icon",
+      "description": "Lucide smile-plus, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/smile-plus.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/smile-plus.tsx"
         }
       ]
     },
@@ -6741,6 +7217,62 @@
       ]
     },
     {
+      "name": "icon-square-code",
+      "type": "registry:ui",
+      "title": "Square Code icon",
+      "description": "Lucide square-code, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/square-code.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/square-code.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-square-kanban",
+      "type": "registry:ui",
+      "title": "Square Kanban icon",
+      "description": "Lucide square-kanban, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/square-kanban.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/square-kanban.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-square-menu",
+      "type": "registry:ui",
+      "title": "Square Menu icon",
+      "description": "Lucide square-menu, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/square-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/square-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-square-mouse-pointer",
+      "type": "registry:ui",
+      "title": "Square Mouse Pointer icon",
+      "description": "Lucide square-mouse-pointer, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/square-mouse-pointer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/square-mouse-pointer.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-square-pen",
       "type": "registry:ui",
       "title": "Square Pen icon",
@@ -6765,6 +7297,34 @@
           "path": "packages/ui/src/components/ui/icons/square-plus.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/square-plus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-square-split-horizontal",
+      "type": "registry:ui",
+      "title": "Square Split Horizontal icon",
+      "description": "Lucide square-split-horizontal, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/square-split-horizontal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/square-split-horizontal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-square-stack",
+      "type": "registry:ui",
+      "title": "Square Stack icon",
+      "description": "Lucide square-stack, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/square-stack.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/square-stack.tsx"
         }
       ]
     },
@@ -6881,6 +7441,20 @@
       ]
     },
     {
+      "name": "icon-table-2",
+      "type": "registry:ui",
+      "title": "Table 2 icon",
+      "description": "Lucide table-2, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/table-2.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/table-2.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-table-of-contents",
       "type": "registry:ui",
       "title": "Table Of Contents icon",
@@ -6965,6 +7539,48 @@
       ]
     },
     {
+      "name": "icon-text-cursor-input",
+      "type": "registry:ui",
+      "title": "Text Cursor Input icon",
+      "description": "Lucide text-cursor-input, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/text-cursor-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/text-cursor-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-text-initial",
+      "type": "registry:ui",
+      "title": "Text Initial icon",
+      "description": "Lucide text-initial, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/text-initial.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/text-initial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-text-search",
+      "type": "registry:ui",
+      "title": "Text Search icon",
+      "description": "Lucide text-search, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/text-search.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/text-search.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-thumbs-up",
       "type": "registry:ui",
       "title": "Thumbs Up icon",
@@ -7003,6 +7619,20 @@
           "path": "packages/ui/src/components/ui/icons/timer.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/timer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-toggle-right",
+      "type": "registry:ui",
+      "title": "Toggle Right icon",
+      "description": "Lucide toggle-right, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/toggle-right.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/toggle-right.tsx"
         }
       ]
     },
@@ -7059,6 +7689,20 @@
           "path": "packages/ui/src/components/ui/icons/trending-up.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/trending-up.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-triangle-alert",
+      "type": "registry:ui",
+      "title": "Triangle Alert icon",
+      "description": "Lucide triangle-alert, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/triangle-alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/triangle-alert.tsx"
         }
       ]
     },
@@ -7493,6 +8137,20 @@
           "path": "packages/ui/src/components/ui/icons/waypoints.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/waypoints.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-whole-word",
+      "type": "registry:ui",
+      "title": "Whole Word icon",
+      "description": "Lucide whole-word, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/whole-word.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/whole-word.tsx"
         }
       ]
     },

@@ -4,6 +4,7 @@ import { AArrowDown as AArrowDownIcon } from "@eira/ui/components/icons/a-arrow-
 import { Activity as ActivityIcon } from "@eira/ui/components/icons/activity";
 import { AlarmClock as AlarmClockIcon } from "@eira/ui/components/icons/alarm-clock";
 import { AppWindow as AppWindowIcon } from "@eira/ui/components/icons/app-window";
+import { AppWindowMac as AppWindowMacIcon } from "@eira/ui/components/icons/app-window-mac";
 import { Apple as AppleIcon } from "@eira/ui/components/icons/apple";
 import { Archive as ArchiveIcon } from "@eira/ui/components/icons/archive";
 import { ArrowBigLeft as ArrowBigLeftIcon } from "@eira/ui/components/icons/arrow-big-left";
@@ -34,7 +35,9 @@ import { BanknoteArrowUp as BanknoteArrowUpIcon } from "@eira/ui/components/icon
 import { Bell as BellIcon } from "@eira/ui/components/icons/bell";
 import { BellDot as BellDotIcon } from "@eira/ui/components/icons/bell-dot";
 import { BellRing as BellRingIcon } from "@eira/ui/components/icons/bell-ring";
+import { Binary as BinaryIcon } from "@eira/ui/components/icons/binary";
 import { Blocks as BlocksIcon } from "@eira/ui/components/icons/blocks";
+import { Bold as BoldIcon } from "@eira/ui/components/icons/bold";
 import { Bolt as BoltIcon } from "@eira/ui/components/icons/bolt";
 import { Book as BookIcon } from "@eira/ui/components/icons/book";
 import { BookCheck as BookCheckIcon } from "@eira/ui/components/icons/book-check";
@@ -67,6 +70,8 @@ import { CalendarSync as CalendarSyncIcon } from "@eira/ui/components/icons/cale
 import { Camera as CameraIcon } from "@eira/ui/components/icons/camera";
 import { Car as CarIcon } from "@eira/ui/components/icons/car";
 import { CarFront as CarFrontIcon } from "@eira/ui/components/icons/car-front";
+import { ChartBarDecreasing as ChartBarDecreasingIcon } from "@eira/ui/components/icons/chart-bar-decreasing";
+import { ChartBarStacked as ChartBarStackedIcon } from "@eira/ui/components/icons/chart-bar-stacked";
 import { ChartColumn as ChartColumnIcon } from "@eira/ui/components/icons/chart-column";
 import { ChartLine as ChartLineIcon } from "@eira/ui/components/icons/chart-line";
 import { ChartNoAxesColumn as ChartNoAxesColumnIcon } from "@eira/ui/components/icons/chart-no-axes-column";
@@ -79,6 +84,7 @@ import { ChevronDown as ChevronDownIcon } from "@eira/ui/components/icons/chevro
 import { ChevronLeft as ChevronLeftIcon } from "@eira/ui/components/icons/chevron-left";
 import { ChevronRight as ChevronRightIcon } from "@eira/ui/components/icons/chevron-right";
 import { ChevronUp as ChevronUpIcon } from "@eira/ui/components/icons/chevron-up";
+import { ChevronsDownUp as ChevronsDownUpIcon } from "@eira/ui/components/icons/chevrons-down-up";
 import { ChevronsLeft as ChevronsLeftIcon } from "@eira/ui/components/icons/chevrons-left";
 import { ChevronsRight as ChevronsRightIcon } from "@eira/ui/components/icons/chevrons-right";
 import { ChevronsUpDown as ChevronsUpDownIcon } from "@eira/ui/components/icons/chevrons-up-down";
@@ -90,6 +96,7 @@ import { CircleDashed as CircleDashedIcon } from "@eira/ui/components/icons/circ
 import { CircleDollarSign as CircleDollarSignIcon } from "@eira/ui/components/icons/circle-dollar-sign";
 import { CircleDot as CircleDotIcon } from "@eira/ui/components/icons/circle-dot";
 import { CircleEllipsis as CircleEllipsisIcon } from "@eira/ui/components/icons/circle-ellipsis";
+import { CircleGauge as CircleGaugeIcon } from "@eira/ui/components/icons/circle-gauge";
 import { CircleMinus as CircleMinusIcon } from "@eira/ui/components/icons/circle-minus";
 import { CirclePlay as CirclePlayIcon } from "@eira/ui/components/icons/circle-play";
 import { CirclePlus as CirclePlusIcon } from "@eira/ui/components/icons/circle-plus";
@@ -112,7 +119,9 @@ import { CodeXml as CodeXmlIcon } from "@eira/ui/components/icons/code-xml";
 import { Coffee as CoffeeIcon } from "@eira/ui/components/icons/coffee";
 import { Cog as CogIcon } from "@eira/ui/components/icons/cog";
 import { Coins as CoinsIcon } from "@eira/ui/components/icons/coins";
+import { Columns3 as Columns3Icon } from "@eira/ui/components/icons/columns-3";
 import { Columns3Cog as Columns3CogIcon } from "@eira/ui/components/icons/columns-3-cog";
+import { Command as CommandIcon } from "@eira/ui/components/icons/command";
 import { Compass as CompassIcon } from "@eira/ui/components/icons/compass";
 import { Component as ComponentIcon } from "@eira/ui/components/icons/component";
 import { Contact as ContactIcon } from "@eira/ui/components/icons/contact";
@@ -120,15 +129,18 @@ import { Copy as CopyIcon } from "@eira/ui/components/icons/copy";
 import { CornerDownRight as CornerDownRightIcon } from "@eira/ui/components/icons/corner-down-right";
 import { Cpu as CpuIcon } from "@eira/ui/components/icons/cpu";
 import { CreditCard as CreditCardIcon } from "@eira/ui/components/icons/credit-card";
+import { Crop as CropIcon } from "@eira/ui/components/icons/crop";
 import { Crosshair as CrosshairIcon } from "@eira/ui/components/icons/crosshair";
 import { Crown as CrownIcon } from "@eira/ui/components/icons/crown";
 import { Database as DatabaseIcon } from "@eira/ui/components/icons/database";
 import { Delete as DeleteIcon } from "@eira/ui/components/icons/delete";
+import { Disc3 as Disc3Icon } from "@eira/ui/components/icons/disc-3";
 import { DollarSign as DollarSignIcon } from "@eira/ui/components/icons/dollar-sign";
 import { DoorOpen as DoorOpenIcon } from "@eira/ui/components/icons/door-open";
 import { Dot as DotIcon } from "@eira/ui/components/icons/dot";
 import { Download as DownloadIcon } from "@eira/ui/components/icons/download";
 import { Droplet as DropletIcon } from "@eira/ui/components/icons/droplet";
+import { Drum as DrumIcon } from "@eira/ui/components/icons/drum";
 import { Dumbbell as DumbbellIcon } from "@eira/ui/components/icons/dumbbell";
 import { Earth as EarthIcon } from "@eira/ui/components/icons/earth";
 import { Ellipsis as EllipsisIcon } from "@eira/ui/components/icons/ellipsis";
@@ -157,19 +169,23 @@ import { Flag as FlagIcon } from "@eira/ui/components/icons/flag";
 import { Flame as FlameIcon } from "@eira/ui/components/icons/flame";
 import { FlaskConical as FlaskConicalIcon } from "@eira/ui/components/icons/flask-conical";
 import { Folder as FolderIcon } from "@eira/ui/components/icons/folder";
+import { FolderKanban as FolderKanbanIcon } from "@eira/ui/components/icons/folder-kanban";
 import { FolderOpen as FolderOpenIcon } from "@eira/ui/components/icons/folder-open";
 import { Footprints as FootprintsIcon } from "@eira/ui/components/icons/footprints";
 import { Form as FormIcon } from "@eira/ui/components/icons/form";
 import { Funnel as FunnelIcon } from "@eira/ui/components/icons/funnel";
+import { GalleryHorizontal as GalleryHorizontalIcon } from "@eira/ui/components/icons/gallery-horizontal";
 import { Gamepad2 as Gamepad2Icon } from "@eira/ui/components/icons/gamepad-2";
 import { Gauge as GaugeIcon } from "@eira/ui/components/icons/gauge";
 import { Gem as GemIcon } from "@eira/ui/components/icons/gem";
 import { Gift as GiftIcon } from "@eira/ui/components/icons/gift";
 import { GitBranch as GitBranchIcon } from "@eira/ui/components/icons/git-branch";
+import { GitCommitVertical as GitCommitVerticalIcon } from "@eira/ui/components/icons/git-commit-vertical";
 import { Globe as GlobeIcon } from "@eira/ui/components/icons/globe";
 import { Goal as GoalIcon } from "@eira/ui/components/icons/goal";
 import { GraduationCap as GraduationCapIcon } from "@eira/ui/components/icons/graduation-cap";
 import { Grid2x2 as Grid2x2Icon } from "@eira/ui/components/icons/grid-2x2";
+import { Grid3x3 as Grid3x3Icon } from "@eira/ui/components/icons/grid-3x3";
 import { Grip as GripIcon } from "@eira/ui/components/icons/grip";
 import { GripVertical as GripVerticalIcon } from "@eira/ui/components/icons/grip-vertical";
 import { Hammer as HammerIcon } from "@eira/ui/components/icons/hammer";
@@ -197,6 +213,7 @@ import { InfinityIcon } from "@eira/ui/components/icons/infinity";
 import { Info as InfoIcon } from "@eira/ui/components/icons/info";
 import { Key as KeyIcon } from "@eira/ui/components/icons/key";
 import { KeyRound as KeyRoundIcon } from "@eira/ui/components/icons/key-round";
+import { Keyboard as KeyboardIcon } from "@eira/ui/components/icons/keyboard";
 import { LandPlot as LandPlotIcon } from "@eira/ui/components/icons/land-plot";
 import { Landmark as LandmarkIcon } from "@eira/ui/components/icons/landmark";
 import { Languages as LanguagesIcon } from "@eira/ui/components/icons/languages";
@@ -217,6 +234,7 @@ import { ListChecks as ListChecksIcon } from "@eira/ui/components/icons/list-che
 import { ListFilter as ListFilterIcon } from "@eira/ui/components/icons/list-filter";
 import { ListOrdered as ListOrderedIcon } from "@eira/ui/components/icons/list-ordered";
 import { ListTodo as ListTodoIcon } from "@eira/ui/components/icons/list-todo";
+import { ListTree as ListTreeIcon } from "@eira/ui/components/icons/list-tree";
 import { Loader as LoaderIcon } from "@eira/ui/components/icons/loader";
 import { LoaderCircle as LoaderCircleIcon } from "@eira/ui/components/icons/loader-circle";
 import { Locate as LocateIcon } from "@eira/ui/components/icons/locate";
@@ -253,6 +271,7 @@ import { MonitorSmartphone as MonitorSmartphoneIcon } from "@eira/ui/components/
 import { Moon as MoonIcon } from "@eira/ui/components/icons/moon";
 import { MousePointer2 as MousePointer2Icon } from "@eira/ui/components/icons/mouse-pointer-2";
 import { MousePointerClick as MousePointerClickIcon } from "@eira/ui/components/icons/mouse-pointer-click";
+import { MoveHorizontal as MoveHorizontalIcon } from "@eira/ui/components/icons/move-horizontal";
 import { MoveLeft as MoveLeftIcon } from "@eira/ui/components/icons/move-left";
 import { MoveRight as MoveRightIcon } from "@eira/ui/components/icons/move-right";
 import { MoveUp as MoveUpIcon } from "@eira/ui/components/icons/move-up";
@@ -263,15 +282,18 @@ import { Newspaper as NewspaperIcon } from "@eira/ui/components/icons/newspaper"
 import { NotebookPen as NotebookPenIcon } from "@eira/ui/components/icons/notebook-pen";
 import { NotebookText as NotebookTextIcon } from "@eira/ui/components/icons/notebook-text";
 import { NotepadText as NotepadTextIcon } from "@eira/ui/components/icons/notepad-text";
+import { OctagonAlert as OctagonAlertIcon } from "@eira/ui/components/icons/octagon-alert";
 import { Package as PackageIcon } from "@eira/ui/components/icons/package";
 import { PackageOpen as PackageOpenIcon } from "@eira/ui/components/icons/package-open";
 import { Palette as PaletteIcon } from "@eira/ui/components/icons/palette";
+import { PanelBottom as PanelBottomIcon } from "@eira/ui/components/icons/panel-bottom";
 import { PanelLeft as PanelLeftIcon } from "@eira/ui/components/icons/panel-left";
 import { PanelLeftClose as PanelLeftCloseIcon } from "@eira/ui/components/icons/panel-left-close";
 import { PanelLeftOpen as PanelLeftOpenIcon } from "@eira/ui/components/icons/panel-left-open";
 import { PanelRight as PanelRightIcon } from "@eira/ui/components/icons/panel-right";
 import { PanelRightClose as PanelRightCloseIcon } from "@eira/ui/components/icons/panel-right-close";
 import { PanelRightOpen as PanelRightOpenIcon } from "@eira/ui/components/icons/panel-right-open";
+import { PanelTop as PanelTopIcon } from "@eira/ui/components/icons/panel-top";
 import { PanelsTopLeft as PanelsTopLeftIcon } from "@eira/ui/components/icons/panels-top-left";
 import { Paperclip as PaperclipIcon } from "@eira/ui/components/icons/paperclip";
 import { PartyPopper as PartyPopperIcon } from "@eira/ui/components/icons/party-popper";
@@ -286,7 +308,9 @@ import { Percent as PercentIcon } from "@eira/ui/components/icons/percent";
 import { Phone as PhoneIcon } from "@eira/ui/components/icons/phone";
 import { PhoneCall as PhoneCallIcon } from "@eira/ui/components/icons/phone-call";
 import { PiggyBank as PiggyBankIcon } from "@eira/ui/components/icons/piggy-bank";
+import { Pilcrow as PilcrowIcon } from "@eira/ui/components/icons/pilcrow";
 import { Pin as PinIcon } from "@eira/ui/components/icons/pin";
+import { Pipette as PipetteIcon } from "@eira/ui/components/icons/pipette";
 import { Plane as PlaneIcon } from "@eira/ui/components/icons/plane";
 import { Play as PlayIcon } from "@eira/ui/components/icons/play";
 import { Plus as PlusIcon } from "@eira/ui/components/icons/plus";
@@ -298,8 +322,11 @@ import { Puzzle as PuzzleIcon } from "@eira/ui/components/icons/puzzle";
 import { QrCode as QrCodeIcon } from "@eira/ui/components/icons/qr-code";
 import { Quote as QuoteIcon } from "@eira/ui/components/icons/quote";
 import { Radio as RadioIcon } from "@eira/ui/components/icons/radio";
+import { Ratio as RatioIcon } from "@eira/ui/components/icons/ratio";
 import { Receipt as ReceiptIcon } from "@eira/ui/components/icons/receipt";
 import { ReceiptText as ReceiptTextIcon } from "@eira/ui/components/icons/receipt-text";
+import { RectangleEllipsis as RectangleEllipsisIcon } from "@eira/ui/components/icons/rectangle-ellipsis";
+import { RectangleHorizontal as RectangleHorizontalIcon } from "@eira/ui/components/icons/rectangle-horizontal";
 import { RefreshCcw as RefreshCcwIcon } from "@eira/ui/components/icons/refresh-ccw";
 import { RefreshCw as RefreshCwIcon } from "@eira/ui/components/icons/refresh-cw";
 import { Repeat as RepeatIcon } from "@eira/ui/components/icons/repeat";
@@ -308,6 +335,7 @@ import { RotateCcw as RotateCcwIcon } from "@eira/ui/components/icons/rotate-ccw
 import { RotateCcwClock as RotateCcwClockIcon } from "@eira/ui/components/icons/rotate-ccw-clock";
 import { RotateCw as RotateCwIcon } from "@eira/ui/components/icons/rotate-cw";
 import { Route as RouteIcon } from "@eira/ui/components/icons/route";
+import { Rows3 as Rows3Icon } from "@eira/ui/components/icons/rows-3";
 import { Save as SaveIcon } from "@eira/ui/components/icons/save";
 import { Scale as ScaleIcon } from "@eira/ui/components/icons/scale";
 import { Scan as ScanIcon } from "@eira/ui/components/icons/scan";
@@ -319,12 +347,14 @@ import { Search as SearchIcon } from "@eira/ui/components/icons/search";
 import { SearchCheck as SearchCheckIcon } from "@eira/ui/components/icons/search-check";
 import { Send as SendIcon } from "@eira/ui/components/icons/send";
 import { SendHorizontal as SendHorizontalIcon } from "@eira/ui/components/icons/send-horizontal";
+import { SeparatorHorizontal as SeparatorHorizontalIcon } from "@eira/ui/components/icons/separator-horizontal";
 import { Server as ServerIcon } from "@eira/ui/components/icons/server";
 import { Settings as SettingsIcon } from "@eira/ui/components/icons/settings";
 import { Settings2 as Settings2Icon } from "@eira/ui/components/icons/settings-2";
 import { Shapes as ShapesIcon } from "@eira/ui/components/icons/shapes";
 import { Share as ShareIcon } from "@eira/ui/components/icons/share";
 import { Share2 as Share2Icon } from "@eira/ui/components/icons/share-2";
+import { Sheet as SheetIcon } from "@eira/ui/components/icons/sheet";
 import { Shield as ShieldIcon } from "@eira/ui/components/icons/shield";
 import { ShieldCheck as ShieldCheckIcon } from "@eira/ui/components/icons/shield-check";
 import { ShieldUser as ShieldUserIcon } from "@eira/ui/components/icons/shield-user";
@@ -332,17 +362,27 @@ import { Shirt as ShirtIcon } from "@eira/ui/components/icons/shirt";
 import { ShoppingBag as ShoppingBagIcon } from "@eira/ui/components/icons/shopping-bag";
 import { ShoppingBasket as ShoppingBasketIcon } from "@eira/ui/components/icons/shopping-basket";
 import { ShoppingCart as ShoppingCartIcon } from "@eira/ui/components/icons/shopping-cart";
+import { Signature as SignatureIcon } from "@eira/ui/components/icons/signature";
 import { Siren as SirenIcon } from "@eira/ui/components/icons/siren";
 import { SlidersHorizontal as SlidersHorizontalIcon } from "@eira/ui/components/icons/sliders-horizontal";
+import { SlidersVertical as SlidersVerticalIcon } from "@eira/ui/components/icons/sliders-vertical";
 import { Smartphone as SmartphoneIcon } from "@eira/ui/components/icons/smartphone";
+import { Smile as SmileIcon } from "@eira/ui/components/icons/smile";
+import { SmilePlus as SmilePlusIcon } from "@eira/ui/components/icons/smile-plus";
 import { Sparkle as SparkleIcon } from "@eira/ui/components/icons/sparkle";
 import { Sparkles as SparklesIcon } from "@eira/ui/components/icons/sparkles";
 import { Sprout as SproutIcon } from "@eira/ui/components/icons/sprout";
 import { Square as SquareIcon } from "@eira/ui/components/icons/square";
 import { SquareCheck as SquareCheckIcon } from "@eira/ui/components/icons/square-check";
 import { SquareCheckBig as SquareCheckBigIcon } from "@eira/ui/components/icons/square-check-big";
+import { SquareCode as SquareCodeIcon } from "@eira/ui/components/icons/square-code";
+import { SquareKanban as SquareKanbanIcon } from "@eira/ui/components/icons/square-kanban";
+import { SquareMenu as SquareMenuIcon } from "@eira/ui/components/icons/square-menu";
+import { SquareMousePointer as SquareMousePointerIcon } from "@eira/ui/components/icons/square-mouse-pointer";
 import { SquarePen as SquarePenIcon } from "@eira/ui/components/icons/square-pen";
 import { SquarePlus as SquarePlusIcon } from "@eira/ui/components/icons/square-plus";
+import { SquareSplitHorizontal as SquareSplitHorizontalIcon } from "@eira/ui/components/icons/square-split-horizontal";
+import { SquareStack as SquareStackIcon } from "@eira/ui/components/icons/square-stack";
 import { Star as StarIcon } from "@eira/ui/components/icons/star";
 import { Stethoscope as StethoscopeIcon } from "@eira/ui/components/icons/stethoscope";
 import { StickyNote as StickyNoteIcon } from "@eira/ui/components/icons/sticky-note";
@@ -351,19 +391,25 @@ import { Sun as SunIcon } from "@eira/ui/components/icons/sun";
 import { SunMoon as SunMoonIcon } from "@eira/ui/components/icons/sun-moon";
 import { Swords as SwordsIcon } from "@eira/ui/components/icons/swords";
 import { Table as TableIcon } from "@eira/ui/components/icons/table";
+import { Table2 as Table2Icon } from "@eira/ui/components/icons/table-2";
 import { TableOfContents as TableOfContentsIcon } from "@eira/ui/components/icons/table-of-contents";
 import { Tag as TagIcon } from "@eira/ui/components/icons/tag";
 import { Tags as TagsIcon } from "@eira/ui/components/icons/tags";
 import { Target as TargetIcon } from "@eira/ui/components/icons/target";
 import { TextAlignJustify as TextAlignJustifyIcon } from "@eira/ui/components/icons/text-align-justify";
 import { TextAlignStart as TextAlignStartIcon } from "@eira/ui/components/icons/text-align-start";
+import { TextCursorInput as TextCursorInputIcon } from "@eira/ui/components/icons/text-cursor-input";
+import { TextInitial as TextInitialIcon } from "@eira/ui/components/icons/text-initial";
+import { TextSearch as TextSearchIcon } from "@eira/ui/components/icons/text-search";
 import { ThumbsUp as ThumbsUpIcon } from "@eira/ui/components/icons/thumbs-up";
 import { Ticket as TicketIcon } from "@eira/ui/components/icons/ticket";
 import { Timer as TimerIcon } from "@eira/ui/components/icons/timer";
+import { ToggleRight as ToggleRightIcon } from "@eira/ui/components/icons/toggle-right";
 import { Trash as TrashIcon } from "@eira/ui/components/icons/trash";
 import { Trash2 as Trash2Icon } from "@eira/ui/components/icons/trash-2";
 import { TrendingDown as TrendingDownIcon } from "@eira/ui/components/icons/trending-down";
 import { TrendingUp as TrendingUpIcon } from "@eira/ui/components/icons/trending-up";
+import { TriangleAlert as TriangleAlertIcon } from "@eira/ui/components/icons/triangle-alert";
 import { Trophy as TrophyIcon } from "@eira/ui/components/icons/trophy";
 import { Truck as TruckIcon } from "@eira/ui/components/icons/truck";
 import { Type as TypeIcon } from "@eira/ui/components/icons/type";
@@ -395,6 +441,7 @@ import { WalletCards as WalletCardsIcon } from "@eira/ui/components/icons/wallet
 import { WandSparkles as WandSparklesIcon } from "@eira/ui/components/icons/wand-sparkles";
 import { Warehouse as WarehouseIcon } from "@eira/ui/components/icons/warehouse";
 import { Waypoints as WaypointsIcon } from "@eira/ui/components/icons/waypoints";
+import { WholeWord as WholeWordIcon } from "@eira/ui/components/icons/whole-word";
 import { Wifi as WifiIcon } from "@eira/ui/components/icons/wifi";
 import { Workflow as WorkflowIcon } from "@eira/ui/components/icons/workflow";
 import { Wrench as WrenchIcon } from "@eira/ui/components/icons/wrench";
@@ -4476,6 +4523,477 @@ export const iconIndex: IconIndexEntry[] = [
     animations: {
       default: "The lid lifts.",
       shake: "The bin shakes.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "app-window-mac",
+    Icon: AppWindowMacIcon,
+    categories: ["layout", "design"],
+    tags: ["window", "browser", "mac", "app"],
+    animations: {
+      default: "Its buttons hop, left to right.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "binary",
+    Icon: BinaryIcon,
+    categories: ["text", "development"],
+    tags: ["code", "digits", "numbers", "data"],
+    animations: {
+      default: "Its digits trade places and come back.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "bold",
+    Icon: BoldIcon,
+    categories: ["text"],
+    tags: ["strong", "format", "type"],
+    animations: {
+      default: "Writes the letter in one stroke.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "chart-bar-decreasing",
+    Icon: ChartBarDecreasingIcon,
+    categories: ["charts"],
+    tags: ["ranking", "statistics", "analytics"],
+    animations: {
+      default: "Its bars grow in turn, longest first.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "chart-bar-stacked",
+    Icon: ChartBarStackedIcon,
+    categories: ["charts"],
+    tags: ["segments", "statistics", "breakdown"],
+    animations: {
+      default: "Its bars slide out, one after the other.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "chevrons-down-up",
+    Icon: ChevronsDownUpIcon,
+    categories: ["arrows"],
+    tags: ["collapse", "fold", "close"],
+    animations: {
+      default: "The chevrons close in on each other.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "circle-gauge",
+    Icon: CircleGaugeIcon,
+    categories: ["charts", "transportation"],
+    tags: ["speed", "dashboard", "meter"],
+    animations: {
+      default: "The needle swings and settles.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "columns-3",
+    Icon: Columns3Icon,
+    categories: ["layout", "design"],
+    tags: ["columns", "grid", "resize"],
+    animations: {
+      default: "The middle column widens.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "command",
+    Icon: CommandIcon,
+    categories: ["development", "text"],
+    tags: ["cmd", "key", "shortcut"],
+    animations: {
+      default: "Draws its loop in one stroke.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "crop",
+    Icon: CropIcon,
+    categories: ["photography", "design"],
+    tags: ["trim", "frame", "cut"],
+    animations: {
+      default: "The two corners pull apart and close again.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "disc-3",
+    Icon: Disc3Icon,
+    categories: ["multimedia"],
+    tags: ["record", "vinyl", "dj", "music"],
+    animations: {
+      default: "Spins round once.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "drum",
+    Icon: DrumIcon,
+    categories: ["multimedia"],
+    tags: ["percussion", "beat", "music"],
+    animations: {
+      default: "The sticks beat the drum.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "folder-kanban",
+    Icon: FolderKanbanIcon,
+    categories: ["files", "development"],
+    tags: ["board", "project", "tasks"],
+    animations: {
+      default: "Its columns fill from the top, one after another.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "gallery-horizontal",
+    Icon: GalleryHorizontalIcon,
+    categories: ["layout", "design", "photography"],
+    tags: ["carousel", "slides", "images"],
+    animations: {
+      default: "The outer slides close in on the middle one.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "git-commit-vertical",
+    Icon: GitCommitVerticalIcon,
+    categories: ["development"],
+    tags: ["timeline", "history", "version"],
+    animations: {
+      default: "The line runs down through the dot.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "grid-3x3",
+    Icon: Grid3x3Icon,
+    categories: ["layout", "design"],
+    tags: ["cells", "table", "matrix"],
+    animations: {
+      default: "Draws its lines in turn.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "keyboard",
+    Icon: KeyboardIcon,
+    categories: ["text", "devices", "development"],
+    tags: ["keys", "typing", "input"],
+    animations: {
+      default: "Types across its keys, then the space bar.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "text-initial",
+    Icon: TextInitialIcon,
+    categories: ["text"],
+    tags: ["drop", "cap", "paragraph", "letter"],
+    animations: {
+      default: "Its lines write themselves beside the letter.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "list-tree",
+    Icon: ListTreeIcon,
+    categories: ["files", "text", "layout"],
+    tags: ["hierarchy", "nested", "outline"],
+    animations: {
+      default: "Its branches grow down to each item.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "move-horizontal",
+    Icon: MoveHorizontalIcon,
+    categories: ["arrows", "cursors"],
+    tags: ["left", "right", "resize", "scroll"],
+    animations: {
+      default: "Its arrows stretch to both sides.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "octagon-alert",
+    Icon: OctagonAlertIcon,
+    categories: ["notifications", "shapes"],
+    tags: ["stop", "warning", "danger", "error"],
+    animations: {
+      default: "The exclamation mark hops.",
+      wiggle: "Shakes in warning.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "panel-bottom",
+    Icon: PanelBottomIcon,
+    categories: ["layout", "design"],
+    tags: ["drawer", "dock", "footer"],
+    animations: {
+      default: "The panel slides up.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "panel-top",
+    Icon: PanelTopIcon,
+    categories: ["layout", "design"],
+    tags: ["header", "navigation", "bar"],
+    animations: {
+      default: "The bar slides down.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "pilcrow",
+    Icon: PilcrowIcon,
+    categories: ["text"],
+    tags: ["paragraph", "mark", "format"],
+    animations: { default: "Writes the mark.", draw: "Draws its strokes, one part after another." },
+  },
+  {
+    name: "pipette",
+    Icon: PipetteIcon,
+    categories: ["design", "science"],
+    tags: ["eyedropper", "colour", "color", "picker"],
+    animations: {
+      default: "Lifts from the page and dips back in.",
+      squeeze: "Squeezes a drop.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "ratio",
+    Icon: RatioIcon,
+    categories: ["layout", "design", "photography"],
+    tags: ["aspect", "shape", "size"],
+    animations: {
+      default: "Its two shapes trade places.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "rectangle-ellipsis",
+    Icon: RectangleEllipsisIcon,
+    categories: ["layout", "security"],
+    tags: ["password", "code", "otp", "input"],
+    animations: {
+      default: "Its dots fill in, left to right.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "rectangle-horizontal",
+    Icon: RectangleHorizontalIcon,
+    categories: ["shapes", "layout", "design"],
+    tags: ["box", "input", "wide"],
+    animations: {
+      default: "Draws its outline.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "rows-3",
+    Icon: Rows3Icon,
+    categories: ["layout", "design"],
+    tags: ["list", "rows", "stack"],
+    animations: {
+      default: "The middle row opens up.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "separator-horizontal",
+    Icon: SeparatorHorizontalIcon,
+    categories: ["text", "layout"],
+    tags: ["divider", "split", "line"],
+    animations: {
+      default: "The arrows move away from the line.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "sheet",
+    Icon: SheetIcon,
+    categories: ["files", "text"],
+    tags: ["spreadsheet", "table", "cells"],
+    animations: {
+      default: "Rules its rows, then its columns.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "signature",
+    Icon: SignatureIcon,
+    categories: ["text", "tools"],
+    tags: ["sign", "autograph", "contract"],
+    animations: {
+      default: "Signs on the line.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "sliders-vertical",
+    Icon: SlidersVerticalIcon,
+    categories: ["account", "multimedia"],
+    tags: ["fader", "mixer", "equaliser", "settings"],
+    animations: {
+      default: "The faders slide up and down.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "smile",
+    Icon: SmileIcon,
+    categories: ["emoji", "account"],
+    tags: ["happy", "face", "emoticon"],
+    animations: {
+      default: "Blinks and smiles.",
+      wiggle: "Rocks with laughter.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "smile-plus",
+    Icon: SmilePlusIcon,
+    categories: ["emoji", "social"],
+    tags: ["react", "reaction", "add", "emoji"],
+    animations: {
+      default: "Blinks as the plus turns.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "square-code",
+    Icon: SquareCodeIcon,
+    categories: ["development"],
+    tags: ["code", "block", "snippet", "brackets"],
+    animations: {
+      default: "Its brackets move apart.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "square-kanban",
+    Icon: SquareKanbanIcon,
+    categories: ["development", "charts"],
+    tags: ["board", "columns", "tasks"],
+    animations: {
+      default: "Its columns fill from the top, one after another.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "square-menu",
+    Icon: SquareMenuIcon,
+    categories: ["layout"],
+    tags: ["menu", "list", "options", "dropdown"],
+    animations: {
+      default: "Its lines appear one after another.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "square-mouse-pointer",
+    Icon: SquareMousePointerIcon,
+    categories: ["cursors", "design"],
+    tags: ["context", "click", "select", "inspect"],
+    animations: {
+      default: "The pointer clicks.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "square-split-horizontal",
+    Icon: SquareSplitHorizontalIcon,
+    categories: ["layout"],
+    tags: ["divide", "group", "half"],
+    animations: {
+      default: "The halves move apart.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "square-stack",
+    Icon: SquareStackIcon,
+    categories: ["layout", "design", "files"],
+    tags: ["layers", "dialog", "copies"],
+    animations: {
+      default: "The squares gather into a stack.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "table-2",
+    Icon: Table2Icon,
+    categories: ["text", "files"],
+    tags: ["grid", "cells", "rows"],
+    animations: {
+      default: "Rules its header, then its column.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "text-cursor-input",
+    Icon: TextCursorInputIcon,
+    categories: ["text", "layout"],
+    tags: ["field", "form", "type"],
+    animations: {
+      default: "The cursor blinks.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "text-search",
+    Icon: TextSearchIcon,
+    categories: ["text"],
+    tags: ["find", "lookup", "list", "filter"],
+    animations: {
+      default: "The magnifier looks over the lines.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "toggle-right",
+    Icon: ToggleRightIcon,
+    categories: ["layout", "account"],
+    tags: ["switch", "on", "setting"],
+    animations: {
+      default: "Switches off and back on.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "triangle-alert",
+    Icon: TriangleAlertIcon,
+    categories: ["notifications", "shapes"],
+    tags: ["warning", "caution", "danger"],
+    animations: {
+      default: "The exclamation mark hops.",
+      wiggle: "Shakes in warning.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "whole-word",
+    Icon: WholeWordIcon,
+    categories: ["text"],
+    tags: ["word", "match", "letters", "search"],
+    animations: {
+      default: "The letters hop, then are underlined.",
       draw: "Draws its strokes, one part after another.",
     },
   },

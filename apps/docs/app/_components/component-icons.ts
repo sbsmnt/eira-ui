@@ -1,0 +1,214 @@
+import type { AnimatedIcon } from "@eira/ui/components/animated-icon";
+import { AppWindow } from "@eira/ui/components/icons/app-window";
+import { AppWindowMac } from "@eira/ui/components/icons/app-window-mac";
+import { ArrowUpDown } from "@eira/ui/components/icons/arrow-up-down";
+import { AtSign } from "@eira/ui/components/icons/at-sign";
+import { Bell } from "@eira/ui/components/icons/bell";
+import { BellRing } from "@eira/ui/components/icons/bell-ring";
+import { Binary } from "@eira/ui/components/icons/binary";
+import { Bold } from "@eira/ui/components/icons/bold";
+import { BookOpenText } from "@eira/ui/components/icons/book-open-text";
+import { BotMessageSquare } from "@eira/ui/components/icons/bot-message-square";
+import { Calendar } from "@eira/ui/components/icons/calendar";
+import { CalendarClock } from "@eira/ui/components/icons/calendar-clock";
+import { CalendarDays } from "@eira/ui/components/icons/calendar-days";
+import { ChartBarDecreasing } from "@eira/ui/components/icons/chart-bar-decreasing";
+import { ChartBarStacked } from "@eira/ui/components/icons/chart-bar-stacked";
+import { ChartColumn } from "@eira/ui/components/icons/chart-column";
+import { ChevronsDownUp } from "@eira/ui/components/icons/chevrons-down-up";
+import { ChevronsRight } from "@eira/ui/components/icons/chevrons-right";
+import { ChevronsUpDown } from "@eira/ui/components/icons/chevrons-up-down";
+import { CircleDot } from "@eira/ui/components/icons/circle-dot";
+import { CircleGauge } from "@eira/ui/components/icons/circle-gauge";
+import { CircleUser } from "@eira/ui/components/icons/circle-user";
+import { ClipboardCheck } from "@eira/ui/components/icons/clipboard-check";
+import { Clock } from "@eira/ui/components/icons/clock";
+import { Columns3 } from "@eira/ui/components/icons/columns-3";
+import { Command } from "@eira/ui/components/icons/command";
+import { Copy } from "@eira/ui/components/icons/copy";
+import { CreditCard } from "@eira/ui/components/icons/credit-card";
+import { Crop } from "@eira/ui/components/icons/crop";
+import { Disc3 } from "@eira/ui/components/icons/disc-3";
+import { Drum } from "@eira/ui/components/icons/drum";
+import { Expand } from "@eira/ui/components/icons/expand";
+import { FolderKanban } from "@eira/ui/components/icons/folder-kanban";
+import { Footprints } from "@eira/ui/components/icons/footprints";
+import { Funnel } from "@eira/ui/components/icons/funnel";
+import { GalleryHorizontal } from "@eira/ui/components/icons/gallery-horizontal";
+import { Gauge } from "@eira/ui/components/icons/gauge";
+import { Gift } from "@eira/ui/components/icons/gift";
+import { GitCommitVertical } from "@eira/ui/components/icons/git-commit-vertical";
+import { Grid3x3 } from "@eira/ui/components/icons/grid-3x3";
+import { Hash } from "@eira/ui/components/icons/hash";
+import { IdCard } from "@eira/ui/components/icons/id-card";
+import { Images } from "@eira/ui/components/icons/images";
+import { Inbox } from "@eira/ui/components/icons/inbox";
+import { KeyRound } from "@eira/ui/components/icons/key-round";
+import { Keyboard } from "@eira/ui/components/icons/keyboard";
+import { LayoutDashboard } from "@eira/ui/components/icons/layout-dashboard";
+import { ListChecks } from "@eira/ui/components/icons/list-checks";
+import { ListFilter } from "@eira/ui/components/icons/list-filter";
+import { ListOrdered } from "@eira/ui/components/icons/list-ordered";
+import { ListTree } from "@eira/ui/components/icons/list-tree";
+import { Loader } from "@eira/ui/components/icons/loader";
+import { LoaderCircle } from "@eira/ui/components/icons/loader-circle";
+import { MessageSquare } from "@eira/ui/components/icons/message-square";
+import { MessageSquareText } from "@eira/ui/components/icons/message-square-text";
+import { MessagesSquare } from "@eira/ui/components/icons/messages-square";
+import { MousePointerClick } from "@eira/ui/components/icons/mouse-pointer-click";
+import { MoveHorizontal } from "@eira/ui/components/icons/move-horizontal";
+import { OctagonAlert } from "@eira/ui/components/icons/octagon-alert";
+import { PanelBottom } from "@eira/ui/components/icons/panel-bottom";
+import { PanelLeft } from "@eira/ui/components/icons/panel-left";
+import { PanelRight } from "@eira/ui/components/icons/panel-right";
+import { PanelTop } from "@eira/ui/components/icons/panel-top";
+import { PartyPopper } from "@eira/ui/components/icons/party-popper";
+import { PencilLine } from "@eira/ui/components/icons/pencil-line";
+import { Pilcrow } from "@eira/ui/components/icons/pilcrow";
+import { Pipette } from "@eira/ui/components/icons/pipette";
+import { Ratio } from "@eira/ui/components/icons/ratio";
+import { RectangleEllipsis } from "@eira/ui/components/icons/rectangle-ellipsis";
+import { RectangleHorizontal } from "@eira/ui/components/icons/rectangle-horizontal";
+import { Rows3 } from "@eira/ui/components/icons/rows-3";
+import { ScrollText } from "@eira/ui/components/icons/scroll-text";
+import { SendHorizontal } from "@eira/ui/components/icons/send-horizontal";
+import { SeparatorHorizontal } from "@eira/ui/components/icons/separator-horizontal";
+import { Sheet } from "@eira/ui/components/icons/sheet";
+import { Signature } from "@eira/ui/components/icons/signature";
+import { SlidersHorizontal } from "@eira/ui/components/icons/sliders-horizontal";
+import { SlidersVertical } from "@eira/ui/components/icons/sliders-vertical";
+import { Smile } from "@eira/ui/components/icons/smile";
+import { SmilePlus } from "@eira/ui/components/icons/smile-plus";
+import { SquareCheck } from "@eira/ui/components/icons/square-check";
+import { SquareCode } from "@eira/ui/components/icons/square-code";
+import { SquareKanban } from "@eira/ui/components/icons/square-kanban";
+import { SquareMenu } from "@eira/ui/components/icons/square-menu";
+import { SquareMousePointer } from "@eira/ui/components/icons/square-mouse-pointer";
+import { SquareSplitHorizontal } from "@eira/ui/components/icons/square-split-horizontal";
+import { SquareStack } from "@eira/ui/components/icons/square-stack";
+import { Star } from "@eira/ui/components/icons/star";
+import { Table2 } from "@eira/ui/components/icons/table-2";
+import { Tag } from "@eira/ui/components/icons/tag";
+import { Tags } from "@eira/ui/components/icons/tags";
+import { TextCursorInput } from "@eira/ui/components/icons/text-cursor-input";
+import { TextInitial } from "@eira/ui/components/icons/text-initial";
+import { TextSearch } from "@eira/ui/components/icons/text-search";
+import { Timer } from "@eira/ui/components/icons/timer";
+import { ToggleRight } from "@eira/ui/components/icons/toggle-right";
+import { TrendingUp } from "@eira/ui/components/icons/trending-up";
+import { TriangleAlert } from "@eira/ui/components/icons/triangle-alert";
+import { Type } from "@eira/ui/components/icons/type";
+import { Upload } from "@eira/ui/components/icons/upload";
+import { WholeWord } from "@eira/ui/components/icons/whole-word";
+import { Workflow } from "@eira/ui/components/icons/workflow";
+
+/**
+ * Each component's icon on the home page: the animated version of its icon in docs-nav.ts.
+ * Imported one by one, so the page loads only these and not the whole set.
+ */
+export const componentIcons: Record<string, AnimatedIcon> = {
+  accordion: ChevronsDownUp,
+  alert: TriangleAlert,
+  "alert-dialog": OctagonAlert,
+  "aspect-ratio": Ratio,
+  avatar: CircleUser,
+  badge: Tag,
+  "bar-list": ChartBarDecreasing,
+  breadcrumb: ChevronsRight,
+  bubble: MessagesSquare,
+  button: MousePointerClick,
+  "button-group": SquareSplitHorizontal,
+  calendar: Calendar,
+  card: CreditCard,
+  carousel: GalleryHorizontal,
+  chart: ChartColumn,
+  "chat-thread": BotMessageSquare,
+  checkbox: SquareCheck,
+  "code-block": SquareCode,
+  collapsible: ChevronsUpDown,
+  "color-picker": Pipette,
+  combobox: TextSearch,
+  command: Command,
+  compare: SquareSplitHorizontal,
+  confetti: PartyPopper,
+  "context-menu": SquareMousePointer,
+  "copy-button": Copy,
+  "data-table": Sheet,
+  "date-picker": CalendarDays,
+  dialog: SquareStack,
+  dock: AppWindowMac,
+  drawer: PanelBottom,
+  "dropdown-menu": SquareMenu,
+  "emoji-picker": Smile,
+  empty: Inbox,
+  "event-calendar": CalendarClock,
+  fader: SlidersVertical,
+  "file-upload": Upload,
+  "filter-bar": ListFilter,
+  form: ClipboardCheck,
+  funnel: Funnel,
+  gauge: CircleGauge,
+  heatmap: Grid3x3,
+  "hold-button": Timer,
+  "hover-card": IdCard,
+  "inline-edit": PencilLine,
+  "image-cropper": Crop,
+  input: TextCursorInput,
+  "input-group": RectangleHorizontal,
+  item: Rows3,
+  kanban: SquareKanban,
+  kbd: Keyboard,
+  knob: Disc3,
+  label: Type,
+  lightbox: Images,
+  list: ListChecks,
+  marquee: MoveHorizontal,
+  "mention-input": AtSign,
+  menubar: AppWindow,
+  "morphing-dialog": Expand,
+  "navigation-menu": PanelTop,
+  "notification-center": Bell,
+  "number-input": Hash,
+  "number-ticker": Binary,
+  "otp-input": RectangleEllipsis,
+  pagination: BookOpenText,
+  "password-strength": KeyRound,
+  popover: MessageSquare,
+  progress: Gauge,
+  "prompt-input": SendHorizontal,
+  "radio-group": CircleDot,
+  rating: Star,
+  reactions: SmilePlus,
+  recap: Gift,
+  resizable: Columns3,
+  "rich-text-editor": Pilcrow,
+  "scroll-area": ScrollText,
+  "segmented-bar": ChartBarStacked,
+  select: ChevronsUpDown,
+  separator: SeparatorHorizontal,
+  sheet: PanelRight,
+  sidebar: PanelLeft,
+  "signature-pad": Signature,
+  skeleton: LoaderCircle,
+  slider: SlidersHorizontal,
+  "sortable-list": ArrowUpDown,
+  spinner: Loader,
+  stat: TrendingUp,
+  "step-sequencer": Drum,
+  stepper: ListOrdered,
+  switch: ToggleRight,
+  table: Table2,
+  tabs: FolderKanban,
+  "tag-input": Tags,
+  "text-effect": WholeWord,
+  textarea: TextInitial,
+  "time-picker": Clock,
+  timeline: GitCommitVertical,
+  toast: BellRing,
+  toggle: Bold,
+  tooltip: MessageSquareText,
+  tour: Footprints,
+  trace: Workflow,
+  "tree-view": ListTree,
+  treemap: LayoutDashboard,
+};

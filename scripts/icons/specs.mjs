@@ -1,5 +1,6 @@
 /**
- * Eira's animated icons: Lucide's 400 most popular (by lucide.dev's ranking), in that order.
+ * Eira's animated icons: Lucide's 400 most popular (by lucide.dev's ranking), in that order,
+ * then the rest of those the docs use for components.
  *
  * Each entry: [Lucide categories, search tags (_ for spaces), animations]. Animations map a name
  * to steps in the syntax described in generate.mjs; "default" comes first and "draw" is added to
@@ -2906,4 +2907,268 @@ export const icons = {
     },
   ],
   "trash-2": ["files mail", "delete remove bin discard", null],
+  // Not among the most popular, but used for the components in Eira's docs.
+  "app-window-mac": [
+    "layout design",
+    "window browser mac app",
+    { default: "1-3:bounce y=-1.5 stagger=0.08 | Its buttons hop, left to right." },
+  ],
+  binary: [
+    "text development",
+    "code digits numbers data",
+    { default: "0,2,4:nudge y=-1.5; 1,3,5:nudge y=1.5 | Its digits trade places and come back." },
+  ],
+  bold: ["text", "strong format type", { default: "*:trace | Writes the letter in one stroke." }],
+  "chart-bar-decreasing": [
+    "charts",
+    "ranking statistics analytics",
+    { default: "3,1,2:trace stagger=0.12 | Its bars grow in turn, longest first." },
+  ],
+  "chart-bar-stacked": [
+    "charts",
+    "segments statistics breakdown",
+    {
+      default:
+        "4,1:nudge x=1.5; 3,0:nudge x=1.5 delay=0.1 | Its bars slide out, one after the other.",
+    },
+  ],
+  "chevrons-down-up": [
+    "arrows",
+    "collapse fold close",
+    { default: "0:nudge y=-1.2; 1:nudge y=1.2 | The chevrons close in on each other." },
+  ],
+  "circle-gauge": [
+    "charts transportation",
+    "speed dashboard meter",
+    { default: "2:swing angle=20 @12,12 | The needle swings and settles." },
+  ],
+  "columns-3": [
+    "layout design",
+    "columns grid resize",
+    { default: "1:nudge x=-1.5; 2:nudge x=1.5 | The middle column widens." },
+  ],
+  command: [
+    "development text",
+    "cmd key shortcut",
+    { default: "*:trace duration=0.9 | Draws its loop in one stroke." },
+  ],
+  crop: [
+    "photography design",
+    "trim frame cut",
+    {
+      default:
+        "0:nudge x=1.5 y=-1.5; 1:nudge x=-1.5 y=1.5 | The two corners pull apart and close again.",
+    },
+  ],
+  "disc-3": ["multimedia", "record vinyl dj music", { default: "*:spin | Spins round once." }],
+  drum: [
+    "multimedia",
+    "percussion beat music",
+    { default: "0:wiggle angle=10 @tl; 1:wiggle angle=-10 @tr | The sticks beat the drum." },
+  ],
+  "folder-kanban": [
+    "files development",
+    "board project tasks",
+    { default: "1-3:rise stagger=0.1 @t | Its columns fill from the top, one after another." },
+  ],
+  "gallery-horizontal": [
+    "layout design photography",
+    "carousel slides images",
+    {
+      default:
+        "1:pop scale=0.88; 0:nudge x=1.5; 2:nudge x=-1.5 | The outer slides close in on the middle one.",
+    },
+  ],
+  "git-commit-vertical": [
+    "development",
+    "timeline history version",
+    {
+      default:
+        "0:trace; 1:pop scale=1.25 delay=0.25; 2:trace delay=0.35 | The line runs down through the dot.",
+    },
+  ],
+  "grid-3x3": [
+    "layout design",
+    "cells table matrix",
+    { default: "3,4,1,2:trace stagger=0.1 | Draws its lines in turn." },
+  ],
+  keyboard: [
+    "text devices development",
+    "keys typing input",
+    {
+      default:
+        "5,0,2,4,7,1,3:nudge y=1 stagger=0.06 duration=0.25; 6:nudge y=1 delay=0.42 duration=0.25 | Types across its keys, then the space bar.",
+    },
+  ],
+  "text-initial": [
+    "text",
+    "drop cap paragraph letter",
+    { default: "0,1,2:trace stagger=0.12 | Its lines write themselves beside the letter." },
+  ],
+  "list-tree": [
+    "files text layout",
+    "hierarchy nested outline",
+    {
+      default:
+        "0:nudge x=1.5; 3,4:trace stagger=0.12; 1,2:nudge x=1.5 delay=0.12 stagger=0.1 | Its branches grow down to each item.",
+    },
+  ],
+  "move-horizontal": [
+    "arrows cursors",
+    "left right resize scroll",
+    { default: "0:nudge x=1.5; 2:nudge x=-1.5 | Its arrows stretch to both sides." },
+  ],
+  "octagon-alert": [
+    "notifications shapes",
+    "stop warning danger error",
+    {
+      default: "0,1:bounce y=-2 | The exclamation mark hops.",
+      wiggle: "*:wiggle angle=8 | Shakes in warning.",
+    },
+  ],
+  "panel-bottom": [
+    "layout design",
+    "drawer dock footer",
+    { default: "1:nudge y=-3 | The panel slides up." },
+  ],
+  "panel-top": [
+    "layout design",
+    "header navigation bar",
+    { default: "1:nudge y=3 | The bar slides down." },
+  ],
+  pilcrow: [
+    "text",
+    "paragraph mark format",
+    { default: "2:trace; 0,1:trace delay=0.25 stagger=0.1 | Writes the mark." },
+  ],
+  pipette: [
+    "design science",
+    "eyedropper colour color picker",
+    {
+      default: "0,1,2:nudge x=1.5 y=-1.5 | Lifts from the page and dips back in.",
+      squeeze: "0,1:squash amount=0.1 @2,22 | Squeezes a drop.",
+    },
+  ],
+  ratio: [
+    "layout design photography",
+    "aspect shape size",
+    { default: "0:nudge rotate=90; 1:nudge rotate=-90 | Its two shapes trade places." },
+  ],
+  "rectangle-ellipsis": [
+    "layout security",
+    "password code otp input",
+    { default: "3,1,2:pop scale=1.6 stagger=0.1 | Its dots fill in, left to right." },
+  ],
+  "rectangle-horizontal": [
+    "shapes layout design",
+    "box input wide",
+    { default: "*:trace | Draws its outline." },
+  ],
+  "rows-3": [
+    "layout design",
+    "list rows stack",
+    { default: "1:nudge y=-1.5; 2:nudge y=1.5 | The middle row opens up." },
+  ],
+  "separator-horizontal": [
+    "text layout",
+    "divider split line",
+    { default: "0:nudge y=1.5; 2:nudge y=-1.5 | The arrows move away from the line." },
+  ],
+  sheet: [
+    "files text",
+    "spreadsheet table cells",
+    { default: "1,2,3,4:trace stagger=0.1 | Rules its rows, then its columns." },
+  ],
+  signature: [
+    "text tools",
+    "sign autograph contract",
+    { default: "0:trace duration=0.9 | Signs on the line." },
+  ],
+  "sliders-vertical": [
+    "account multimedia",
+    "fader mixer equaliser settings",
+    {
+      default:
+        "0:nudge y=3; 3:nudge y=-3 delay=0.06; 6:nudge y=2 delay=0.12 | The faders slide up and down.",
+    },
+  ],
+  smile: [
+    "emoji account",
+    "happy face emoticon",
+    {
+      default: "0,2:blink; 1:trace delay=0.1 | Blinks and smiles.",
+      wiggle: "*:wiggle angle=12 | Rocks with laughter.",
+    },
+  ],
+  "smile-plus": [
+    "emoji social",
+    "react reaction add emoji",
+    { default: "2,4:shift rotate=90; 1,5:blink | Blinks as the plus turns." },
+  ],
+  "square-code": [
+    "development",
+    "code block snippet brackets",
+    { default: "0:nudge x=-1.2; 1:nudge x=1.2 | Its brackets move apart." },
+  ],
+  "square-kanban": [
+    "development charts",
+    "board columns tasks",
+    { default: "1-3:rise stagger=0.1 @t | Its columns fill from the top, one after another." },
+  ],
+  "square-menu": [
+    "layout",
+    "menu list options dropdown",
+    { default: "1-3:trace stagger=0.1 | Its lines appear one after another." },
+  ],
+  "square-mouse-pointer": [
+    "cursors design",
+    "context click select inspect",
+    { default: "0:nudge x=-1.5 y=-1.5 duration=0.4 | The pointer clicks." },
+  ],
+  "square-split-horizontal": [
+    "layout",
+    "divide group half",
+    { default: "1:nudge x=1.5; 2:nudge x=-1.5 | The halves move apart." },
+  ],
+  "square-stack": [
+    "layout design files",
+    "layers dialog copies",
+    { default: "0:nudge x=1.5 y=1.5; 2:nudge x=-1.5 y=-1.5 | The squares gather into a stack." },
+  ],
+  "table-2": [
+    "text files",
+    "grid cells rows",
+    { default: "0,1:trace stagger=0.15 | Rules its header, then its column." },
+  ],
+  "text-cursor-input": [
+    "text layout",
+    "field form type",
+    { default: "0,3,4:flash | The cursor blinks." },
+  ],
+  "text-search": [
+    "text",
+    "find lookup list filter",
+    { default: "3,4:nudge x=-1.5 y=-1.5 | The magnifier looks over the lines." },
+  ],
+  "toggle-right": [
+    "layout account",
+    "switch on setting",
+    { default: "0:nudge x=-6 | Switches off and back on." },
+  ],
+  "triangle-alert": [
+    "notifications shapes",
+    "warning caution danger",
+    {
+      default: "1,2:bounce y=-2 | The exclamation mark hops.",
+      wiggle: "*:wiggle angle=8 | Shakes in warning.",
+    },
+  ],
+  "whole-word": [
+    "text",
+    "word match letters search",
+    {
+      default:
+        "0,1:bounce y=-1.5; 2,3:bounce y=-1.5 delay=0.12; 4:trace delay=0.2 | The letters hop, then are underlined.",
+    },
+  ],
 };

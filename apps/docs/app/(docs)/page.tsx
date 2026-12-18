@@ -1,7 +1,7 @@
 import { Badge } from "@eira/ui/components/badge";
 import Link from "next/link";
+import { componentIcons } from "~/app/_components/component-icons";
 import { componentPages } from "~/app/_components/component-pages";
-import { components } from "~/app/_components/docs-nav";
 import { Hero } from "~/app/_components/hero";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { LegacyAnchors } from "~/app/_components/legacy-anchors";
@@ -21,8 +21,6 @@ function Code({ children }: { children: string }) {
 const uiItems = registry.items.filter((item) => item.type === "registry:ui");
 const iconCount = uiItems.filter((item) => item.name.startsWith("icon-")).length;
 const componentCount = uiItems.length - iconCount - 1;
-
-const iconFor = new Map(components.map((item) => [item.id, item.icon]));
 
 function Section({
   id,
@@ -81,22 +79,21 @@ export default function Home() {
       <Section
         id="components"
         title="Components"
-        description={`All ${componentPages.length} pages, A–Z. Each has live examples, the code behind them, and how to install and use it.`}
+        description={`All ${componentCount} components, A–Z, with live examples, the code behind them, and how to install and use each one. Input and Field share a page.`}
       >
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {componentPages.map((page) => {
-            const Icon = iconFor.get(page.slug);
+            const Icon = componentIcons[page.slug];
+            if (!Icon) throw new Error(`component-icons.ts has no icon for ${page.slug}`);
             return (
               <li key={page.slug}>
                 <Link
                   href={`/components/${page.slug}`}
                   className="group flex h-full gap-3 rounded-xl border bg-surface p-4 shadow-xs outline-none transition-[border-color,box-shadow] duration-(--duration-fast) hover:border-ring/50 hover:shadow-sm focus-visible:ring-3 focus-visible:ring-ring/40"
                 >
-                  {Icon && (
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground transition-colors duration-(--duration-fast) group-hover:text-foreground">
-                      <Icon aria-hidden="true" className="size-4.5" />
-                    </span>
-                  )}
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground transition-colors duration-(--duration-fast) group-hover:text-foreground">
+                    <Icon className="size-4.5" />
+                  </span>
                   <span className="grid content-start gap-1">
                     <span className="flex items-center gap-2">
                       <span className="font-medium">{page.title}</span>
