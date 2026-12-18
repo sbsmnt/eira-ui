@@ -2638,6 +2638,66 @@
       ]
     },
     {
+      "name": "sign-in-form",
+      "type": "registry:ui",
+      "title": "Sign-in Form",
+      "description": "A form to sign in or up with a password, an emailed code, a passkey or another account.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/field",
+        "@eira/input",
+        "@eira/otp-input",
+        "@eira/password-strength"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sign-in-form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sign-in-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:ui",
+      "title": "Cookie Consent",
+      "description": "Asks which cookies someone agrees to, remembers the answer and holds back what needs them.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/switch"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/cookie-consent.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cookie-consent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-limits",
+      "type": "registry:ui",
+      "title": "Plan Limits",
+      "description": "Meters for what a plan allows, a notice when one runs low and a glimpse of locked features.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/plan-limits.tsx",
+          "type": "registry:ui",
+          "target": "@ui/plan-limits.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -4449,6 +4509,20 @@
           "path": "packages/ui/src/components/ui/icons/contact.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/contact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-cookie",
+      "type": "registry:ui",
+      "title": "Cookie icon",
+      "description": "Lucide cookie, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/cookie.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/cookie.tsx"
         }
       ]
     },

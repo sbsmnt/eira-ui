@@ -24,6 +24,7 @@ import { ChartBarDecreasing } from "@eira/ui/components/icons/chart-bar-decreasi
 import { ChartBarStacked } from "@eira/ui/components/icons/chart-bar-stacked";
 import { ChartColumn } from "@eira/ui/components/icons/chart-column";
 import { ChartGantt } from "@eira/ui/components/icons/chart-gantt";
+import { ChartNoAxesColumn } from "@eira/ui/components/icons/chart-no-axes-column";
 import { ChartSpline } from "@eira/ui/components/icons/chart-spline";
 import { ChevronsDownUp } from "@eira/ui/components/icons/chevrons-down-up";
 import { ChevronsRight } from "@eira/ui/components/icons/chevrons-right";
@@ -38,6 +39,7 @@ import { Clock } from "@eira/ui/components/icons/clock";
 import { Coins } from "@eira/ui/components/icons/coins";
 import { Columns3 } from "@eira/ui/components/icons/columns-3";
 import { Command } from "@eira/ui/components/icons/command";
+import { Cookie } from "@eira/ui/components/icons/cookie";
 import { Copy } from "@eira/ui/components/icons/copy";
 import { CreditCard } from "@eira/ui/components/icons/credit-card";
 import { Crop } from "@eira/ui/components/icons/crop";
@@ -69,6 +71,7 @@ import { ListTodo } from "@eira/ui/components/icons/list-todo";
 import { ListTree } from "@eira/ui/components/icons/list-tree";
 import { Loader } from "@eira/ui/components/icons/loader";
 import { LoaderCircle } from "@eira/ui/components/icons/loader-circle";
+import { LogIn } from "@eira/ui/components/icons/log-in";
 import { Logs } from "@eira/ui/components/icons/logs";
 import { Magnet } from "@eira/ui/components/icons/magnet";
 import { MapPin } from "@eira/ui/components/icons/map-pin";
@@ -176,6 +179,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   compare: SquareSplitHorizontal,
   confetti: PartyPopper,
   "context-menu": SquareMousePointer,
+  "cookie-consent": Cookie,
   "copy-button": Copy,
   "currency-input": Banknote,
   "data-table": Sheet,
@@ -232,6 +236,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   pagination: BookOpenText,
   "password-strength": KeyRound,
   "phone-input": Phone,
+  "plan-limits": ChartNoAxesColumn,
   popover: MessageSquare,
   presence: UsersRound,
   "pricing-table": BadgeDollarSign,
@@ -254,6 +259,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "share-dialog": Share2,
   sheet: PanelRight,
   sidebar: PanelLeft,
+  "sign-in-form": LogIn,
   "signature-pad": Signature,
   skeleton: LoaderCircle,
   slider: SlidersHorizontal,

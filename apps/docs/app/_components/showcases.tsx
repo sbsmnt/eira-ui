@@ -33,6 +33,7 @@ import { CommentThreadShowcase } from "~/app/_components/comment-thread-showcase
 import { CompareShowcase } from "~/app/_components/compare-showcase";
 import { ConfettiShowcase } from "~/app/_components/confetti-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
+import { CookieConsentShowcase } from "~/app/_components/cookie-consent-showcase";
 import { CopyButtonShowcase } from "~/app/_components/copy-button-showcase";
 import { CurrencyInputShowcase } from "~/app/_components/currency-input-showcase";
 import { DataTableShowcase } from "~/app/_components/data-table-showcase";
@@ -89,6 +90,7 @@ import { PageHeaderShowcase } from "~/app/_components/page-header-showcase";
 import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PasswordStrengthShowcase } from "~/app/_components/password-strength-showcase";
 import { PhoneInputShowcase } from "~/app/_components/phone-input-showcase";
+import { PlanLimitsShowcase } from "~/app/_components/plan-limits-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { PresenceShowcase } from "~/app/_components/presence-showcase";
 import { PricingTableShowcase } from "~/app/_components/pricing-table-showcase";
@@ -111,6 +113,7 @@ import { SettingsLayoutShowcase } from "~/app/_components/settings-layout-showca
 import { ShareDialogShowcase } from "~/app/_components/share-dialog-showcase";
 import { SheetShowcase } from "~/app/_components/sheet-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
+import { SignInFormShowcase } from "~/app/_components/sign-in-form-showcase";
 import { SignaturePadShowcase } from "~/app/_components/signature-pad-showcase";
 import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
 import { SliderShowcase } from "~/app/_components/slider-showcase";
@@ -201,6 +204,9 @@ const showcases: Record<string, ComponentType> = {
   presence: PresenceShowcase,
   "pricing-table": PricingTableShowcase,
   "qr-code": QRCodeShowcase,
+  "cookie-consent": CookieConsentShowcase,
+  "plan-limits": PlanLimitsShowcase,
+  "sign-in-form": SignInFormShowcase,
   "query-builder": QueryBuilderShowcase,
   reactions: ReactionsShowcase,
   recap: RecapShowcase,

@@ -127,6 +127,7 @@ import { Command as CommandIcon } from "@eira/ui/components/icons/command";
 import { Compass as CompassIcon } from "@eira/ui/components/icons/compass";
 import { Component as ComponentIcon } from "@eira/ui/components/icons/component";
 import { Contact as ContactIcon } from "@eira/ui/components/icons/contact";
+import { Cookie as CookieIcon } from "@eira/ui/components/icons/cookie";
 import { Copy as CopyIcon } from "@eira/ui/components/icons/copy";
 import { CornerDownRight as CornerDownRightIcon } from "@eira/ui/components/icons/corner-down-right";
 import { Cpu as CpuIcon } from "@eira/ui/components/icons/cpu";
@@ -5049,6 +5050,17 @@ export const iconIndex: IconIndexEntry[] = [
     tags: ["attract", "pull", "snap", "stick"],
     animations: {
       default: "It quivers, as if something were pulling on it.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "cookie",
+    Icon: CookieIcon,
+    categories: ["food-beverage"],
+    tags: ["biscuit", "consent", "privacy", "food"],
+    animations: {
+      default: "Rocks like a biscuit on a plate.",
+      chips: "The chips pop one after another.",
       draw: "Draws its strokes, one part after another.",
     },
   },

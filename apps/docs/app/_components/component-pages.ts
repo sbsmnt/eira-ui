@@ -229,6 +229,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "context-menu-showcase.tsx",
   },
   {
+    slug: "cookie-consent",
+    title: "Cookie consent",
+    description:
+      "Asks which cookies someone agrees to, remembers it, and holds back what needs them.",
+    showcase: "cookie-consent-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "copy-button",
     title: "Copy button",
     description:
@@ -537,7 +545,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Boxes joined by lines on a canvas, for automations, pipelines and anything that flows from step to step.",
     showcase: "node-editor-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "notification-center",
@@ -599,6 +606,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "phone-input-showcase.tsx",
   },
   {
+    slug: "plan-limits",
+    title: "Plan limits",
+    description: "What a plan allows and how much is left, with a word when something runs low.",
+    showcase: "plan-limits-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "popover",
     title: "Popover",
     description:
@@ -645,7 +659,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Rules and groups of rules that add up to a question, for segments, reports and advanced searches.",
     showcase: "query-builder-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "radio-group",
@@ -748,6 +761,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "sidebar-showcase.tsx",
   },
   {
+    slug: "sign-in-form",
+    title: "Sign-in form",
+    description:
+      "Signing in and signing up, with a password, a code by email, a passkey or another account.",
+    showcase: "sign-in-form-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "signature-pad",
     title: "Signature pad",
     description: "Sign by drawing or by typing a name, for forms and agreements.",
@@ -803,7 +824,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A sheet of cells with formulas, copy and paste, undo and fill, for budgets, quotes and lists.",
     showcase: "spreadsheet-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "stat",

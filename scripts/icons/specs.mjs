@@ -3199,4 +3199,12 @@ export const icons = {
     "attract pull snap stick",
     { default: "*:wiggle angle=10 | It quivers, as if something were pulling on it." },
   ],
+  cookie: [
+    "food-beverage",
+    "biscuit consent privacy food",
+    {
+      default: "*:wiggle angle=10 | Rocks like a biscuit on a plate.",
+      chips: "1-5:pop scale=1.6 stagger=0.06 | The chips pop one after another.",
+    },
+  ],
 };
