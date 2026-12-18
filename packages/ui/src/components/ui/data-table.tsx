@@ -32,6 +32,7 @@ import {
   TableRow,
   useTableSort,
 } from "@/components/ui/table";
+import { useVirtualRows } from "@/components/ui/virtual-list";
 import { duration, spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -58,6 +59,10 @@ import { cn } from "@/lib/utils";
  * that stop matching fade out, and paging slides the rows in from the side you're heading.
  * Ticking rows raises a bar with the count and your actions. Pass `filter` for filters of
  * your own, such as a status picker in `toolbar`.
+ *
+ * For thousands of rows, give it a `maxHeight` in place of pages: the rows scroll under a
+ * fixed header, and only the ones in view are drawn. Columns then share the width evenly, so
+ * they don't jump about while scrolling; give one a width with its `className`, like "w-28".
  */
 
 type Align = "left" | "center" | "right";
@@ -98,6 +103,11 @@ type DataTableProps<T> = Omit<React.ComponentProps<"div">, "children"> & {
   toolbar?: React.ReactNode;
   /** Rows per page. 0 shows every row on one page. Defaults to 10. */
   pageSize?: number;
+  /**
+   * Scroll every row in a box this tall instead of splitting them into pages, drawing only
+   * the rows in view. A number is in pixels.
+   */
+  maxHeight?: number | string;
   /** Add a checkbox column. */
   selectable?: boolean;
   /** Actions for the ticked rows, shown in a bar that rises while any are ticked. */
@@ -127,7 +137,8 @@ function DataTable<T>({
   searchPlaceholder = "Search…",
   filter,
   toolbar,
-  pageSize = 10,
+  pageSize: pageSizeProp = 10,
+  maxHeight,
   selectable = false,
   selectionActions,
   onSelectionChange,
@@ -138,6 +149,9 @@ function DataTable<T>({
   ...props
 }: DataTableProps<T>) {
   const reduced = useReducedMotionConfig();
+  const virtual = maxHeight !== undefined;
+  const pageSize = virtual ? 0 : pageSizeProp;
+  const box = React.useRef<HTMLDivElement>(null);
   const [query, setQuery] = React.useState("");
   const [hidden, setHidden] = React.useState(
     () => new Set(columns.filter((column) => column.defaultHidden).map((column) => column.id)),
@@ -172,7 +186,7 @@ function DataTable<T>({
     });
   }, [data, filter, query, columns, hidden, cellValue]);
 
-  const { rows: sorted, sortProps } = useTableSort<T, string>(filtered, null, cellValue);
+  const { rows: sorted, sort, sortProps } = useTableSort<T, string>(filtered, null, cellValue);
 
   const pageCount = pageSize > 0 ? Math.max(1, Math.ceil(sorted.length / pageSize)) : 1;
   const currentPage = Math.min(page, pageCount);
@@ -185,6 +199,13 @@ function DataTable<T>({
     setPage(1);
     setDirection(0);
   }, [query, filter]);
+
+  // So does a scrolling table, and when it's sorted too.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll back when the order changes
+  React.useEffect(() => {
+    const scroller = virtual && box.current?.querySelector("[data-slot=table-wrapper]");
+    if (scroller) scroller.scrollTop = 0;
+  }, [query, filter, sort]);
 
   const goTo = (next: number) => {
     const target = Math.min(Math.max(next, 1), pageCount);
@@ -241,6 +262,31 @@ function DataTable<T>({
   const columnCount = visibleColumns.length + (selectable ? 1 : 0);
   const count = (n: number) => `${n} ${n === 1 ? noun[0] : noun[1]}`;
 
+  const renderCells = (row: T) => {
+    const id = getRowId(row);
+    return (
+      <>
+        {selectable && (
+          <TableCell className="pl-3">
+            <Checkbox
+              aria-label={`Select ${String(cellValue(row, visibleColumns[0]?.id ?? "") ?? id)}`}
+              checked={selected.has(id)}
+              onCheckedChange={(on) => toggleRow(id, on === true)}
+            />
+          </TableCell>
+        )}
+        {visibleColumns.map((column) => (
+          <TableCell
+            key={column.id}
+            className={cn(column.align && alignClass[column.align], column.className)}
+          >
+            {column.cell ? column.cell(row) : String(cellValue(row, column.id) ?? "")}
+          </TableCell>
+        ))}
+      </>
+    );
+  };
+
   return (
     <div data-slot="data-table" className={cn("relative grid gap-3", className)} {...props}>
       {(search || toolbar || hideable.length > 0) && (
@@ -294,12 +340,31 @@ function DataTable<T>({
         </div>
       )}
 
-      <div className="overflow-hidden rounded-lg border">
-        <Table aria-label={label}>
-          <TableHeader>
+      <div
+        ref={box}
+        className="overflow-hidden rounded-lg border"
+        style={virtual ? ({ "--table-max-height": cssSize(maxHeight) } as object) : undefined}
+      >
+        <Table
+          aria-label={label}
+          // The header row counts too.
+          aria-rowcount={virtual ? sorted.length + 1 : undefined}
+          animateRows={!virtual}
+          wrapperClassName={cn(
+            virtual && "max-h-(--table-max-height) overflow-y-auto overscroll-contain",
+          )}
+          className={cn(virtual && "table-fixed [&_td]:overflow-hidden [&_td]:text-ellipsis")}
+          style={virtual ? { minWidth: `${visibleColumns.length * 7}rem` } : undefined}
+        >
+          <TableHeader
+            className={cn(
+              virtual &&
+                "sticky top-0 z-10 bg-surface shadow-[inset_0_-1px_0_var(--color-border)] [&_tr]:border-0",
+            )}
+          >
             <TableRow>
               {selectable && (
-                <TableHead className="pl-3">
+                <TableHead className={cn("pl-3", virtual && "w-10!")}>
                   <Checkbox
                     aria-label={`Select all ${count(matchingIds.length)}`}
                     checked={allChecked}
@@ -321,37 +386,30 @@ function DataTable<T>({
             </TableRow>
           </TableHeader>
           <TableBody>
+            {virtual && (
+              <VirtualRows
+                rows={sorted}
+                getRowId={getRowId}
+                isSelected={(id) => selected.has(id)}
+                columnCount={columnCount}
+              >
+                {renderCells}
+              </VirtualRows>
+            )}
             <AnimatePresence initial={false} mode="popLayout" custom={direction}>
-              {pageRows.map((row) => {
+              {(virtual ? [] : pageRows).map((row) => {
                 const id = getRowId(row);
-                const isSelected = selected.has(id);
                 return (
                   <TableRow
                     key={`${currentPage}-${id}`}
-                    selected={isSelected}
+                    selected={selected.has(id)}
                     custom={direction}
                     initial={reduced ? false : "enter"}
                     animate="center"
                     exit="exit"
                     variants={reduced ? undefined : rowVariants}
                   >
-                    {selectable && (
-                      <TableCell className="pl-3">
-                        <Checkbox
-                          aria-label={`Select ${String(cellValue(row, visibleColumns[0]?.id ?? "") ?? id)}`}
-                          checked={isSelected}
-                          onCheckedChange={(on) => toggleRow(id, on === true)}
-                        />
-                      </TableCell>
-                    )}
-                    {visibleColumns.map((column) => (
-                      <TableCell
-                        key={column.id}
-                        className={cn(column.align && alignClass[column.align], column.className)}
-                      >
-                        {column.cell ? column.cell(row) : String(cellValue(row, column.id) ?? "")}
-                      </TableCell>
-                    ))}
+                    {renderCells(row)}
                   </TableRow>
                 );
               })}
@@ -455,6 +513,68 @@ function DataTable<T>({
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+const cssSize = (size: number | string) => (typeof size === "number" ? `${size}px` : size);
+
+/**
+ * The rows in view out of a long table, with blank rows standing in for the rest. Its own
+ * component, so scrolling redraws only these rows and not the whole table.
+ */
+function VirtualRows<T>({
+  rows: data,
+  getRowId,
+  isSelected,
+  columnCount,
+  children,
+}: {
+  rows: T[];
+  getRowId: (row: T) => RowId;
+  isSelected: (id: RowId) => boolean;
+  columnCount: number;
+  children: (row: T) => React.ReactNode;
+}) {
+  const top = React.useRef<HTMLTableRowElement>(null);
+  const { rows, before, after, measure } = useVirtualRows({
+    count: data.length,
+    getScrollElement: () => top.current?.closest<HTMLElement>("[data-slot=table-wrapper]") ?? null,
+    estimateSize: 45,
+    overscan: 8,
+    getItemKey: (index) => {
+      const row = data[index];
+      return row === undefined ? index : getRowId(row);
+    },
+    // The header.
+    scrollMargin: 40,
+  });
+  return (
+    <>
+      {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a blank row, which nothing can focus */}
+      <tr ref={top} aria-hidden="true" style={{ height: before }}>
+        <td colSpan={columnCount} className="p-0" />
+      </tr>
+      {rows.map(({ index, key }) => {
+        const row = data[index];
+        if (row === undefined) return null;
+        const selected = isSelected(getRowId(row));
+        return (
+          <TableRow
+            key={key}
+            ref={measure}
+            data-index={index}
+            aria-rowindex={index + 2}
+            selected={selected}
+          >
+            {children(row)}
+          </TableRow>
+        );
+      })}
+      {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a blank row, which nothing can focus */}
+      <tr aria-hidden="true" style={{ height: after }}>
+        <td colSpan={columnCount} className="p-0" />
+      </tr>
+    </>
   );
 }
 

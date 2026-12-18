@@ -38,6 +38,13 @@ function describe(name: string): Pick<Library, "purpose" | "url"> {
     return { purpose: "Variant class names", url: "https://cva.style" };
   if (name === "recharts") return { purpose: "Chart rendering", url: "https://recharts.org" };
   if (name === "shiki") return { purpose: "Syntax highlighting", url: "https://shiki.style" };
+  if (name === "@tanstack/react-virtual")
+    return { purpose: "Drawing only the rows in view", url: "https://tanstack.com/virtual" };
+  if (name === "libphonenumber-js")
+    return {
+      purpose: "Phone number formats and rules",
+      url: "https://gitlab.com/catamphetamine/libphonenumber-js",
+    };
   if (name === "react-resizable-panels")
     return {
       purpose: "Resizable panel layout",

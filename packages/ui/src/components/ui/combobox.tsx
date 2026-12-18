@@ -4,6 +4,7 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import * as React from "react";
 import { useFieldControlProps, useShakeOnInvalid } from "@/components/ui/field";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
+import { useVirtualRows } from "@/components/ui/virtual-list";
 import { spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,8 @@ import { cn } from "@/lib/utils";
  *     <FieldLabel>Framework</FieldLabel>
  *     <Combobox options={frameworks} value={value} onValueChange={setValue} />
  *   </Field>
+ *
+ * Long lists stay fast: past a hundred matches, only the options in view are drawn.
  */
 
 type ComboboxOption = {
@@ -58,8 +61,75 @@ const normalise = (text: string) =>
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase();
 
+// Each option's searchable text, worked out once: with thousands, it's the slow part of a search.
+const searchText = new WeakMap<ComboboxOption, string>();
+function textOf(option: ComboboxOption) {
+  let text = searchText.get(option);
+  if (text === undefined) {
+    text = normalise(`${option.label} ${option.description ?? ""}`);
+    searchText.set(option, text);
+  }
+  return text;
+}
+
 const defaultFilter = (option: ComboboxOption, query: string) =>
-  normalise(`${option.label} ${option.description ?? ""}`).includes(normalise(query.trim()));
+  textOf(option).includes(normalise(query.trim()));
+
+/** More matches than this, and only the options in view are drawn. */
+const VIRTUAL_FROM = 100;
+
+/** What a virtual row needs on its element, on top of an option's own props. */
+type RowProps = {
+  ref: React.Ref<HTMLDivElement>;
+  "data-index": number;
+  "aria-posinset": number;
+  "aria-setsize": number;
+};
+
+/** The options in view out of a long list, with blank space standing in for the rest. */
+function VirtualOptions({
+  options,
+  active,
+  renderOption,
+}: {
+  options: ComboboxOption[];
+  active: string | null;
+  renderOption: (option: ComboboxOption, rowProps: RowProps) => React.ReactNode;
+}) {
+  const root = React.useRef<HTMLDivElement>(null);
+  const { rows, before, after, measure, virtualizer } = useVirtualRows({
+    count: options.length,
+    getScrollElement: () =>
+      root.current?.closest<HTMLElement>("[data-slot=popover-content]") ?? null,
+    estimateSize: (index) => (options[index]?.description ? 50 : 32),
+    getItemKey: (index) => options[index]?.value ?? index,
+    // The list's own padding.
+    scrollMargin: 4,
+  });
+
+  // The active option may not be drawn yet, so scroll by its position rather than its element.
+  const activeIndex = active === null ? -1 : options.findIndex((option) => option.value === active);
+  React.useEffect(() => {
+    if (activeIndex >= 0) virtualizer.scrollToIndex(activeIndex, { align: "auto" });
+  }, [activeIndex, virtualizer]);
+
+  return (
+    <div ref={root} role="presentation" style={{ paddingTop: before, paddingBottom: after }}>
+      {rows.map((row) => {
+        const option = options[row.index];
+        return (
+          option &&
+          renderOption(option, {
+            ref: measure,
+            "data-index": row.index,
+            "aria-posinset": row.index + 1,
+            "aria-setsize": options.length,
+          })
+        );
+      })}
+    </div>
+  );
+}
 
 const sizes = {
   sm: "h-8 pl-2.5 pr-14 text-sm",
@@ -100,7 +170,10 @@ function Combobox({
   const anchorRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
-  const matches = query ? options.filter((option) => filter(option, query)) : options;
+  const matches = React.useMemo(
+    () => (query ? options.filter((option) => filter(option, query)) : options),
+    [options, query, filter],
+  );
   const enabled = matches.filter((option) => !option.disabled);
   const optionId = (optionValue: string) => `${listId}-${optionValue}`;
 
@@ -139,6 +212,70 @@ function Combobox({
     if (!open || !active) return;
     document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
   }, [open, active, listId]);
+
+  const renderOption = (option: ComboboxOption, rowProps?: RowProps) => {
+    const isActive = option.value === active;
+    const isSelected = option.value === value;
+    return (
+      // biome-ignore lint/a11y/useKeyWithClickEvents: the input handles the keyboard for the whole list
+      <div
+        key={option.value}
+        {...rowProps}
+        id={optionId(option.value)}
+        role="option"
+        // Focus stays in the input, which points here with aria-activedescendant.
+        tabIndex={-1}
+        aria-selected={isSelected}
+        aria-disabled={option.disabled || undefined}
+        data-active={isActive || undefined}
+        onMouseDown={(event) => event.preventDefault()}
+        onMouseMove={() => {
+          if (!option.disabled && !isActive) setActive(option.value);
+        }}
+        onClick={() => {
+          if (!option.disabled) choose(option.value);
+        }}
+        className={cn(
+          "relative flex cursor-pointer items-start gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm select-none",
+          "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+        )}
+      >
+        {isActive && (
+          <motion.span
+            layoutId="combobox-highlight"
+            aria-hidden="true"
+            transition={spring.snappy}
+            className="absolute inset-0 rounded-md bg-accent"
+          />
+        )}
+        <span className="relative grid gap-0.5">
+          <span>{option.label}</span>
+          {option.description && (
+            <span className="text-xs text-muted-foreground">{option.description}</span>
+          )}
+        </span>
+        {isSelected && (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="absolute top-2 right-2 size-4 text-primary"
+          >
+            <motion.path
+              d="M3.5 8.5 6.5 11.5 12.5 4.5"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.24, ease: "easeOut" }}
+            />
+          </svg>
+        )}
+      </div>
+    );
+  };
 
   return (
     <Popover
@@ -303,68 +440,11 @@ function Combobox({
       >
         <div role="listbox" id={listId} onMouseLeave={() => setActive(null)}>
           <LayoutGroup id={layoutId}>
-            {matches.map((option) => {
-              const isActive = option.value === active;
-              const isSelected = option.value === value;
-              return (
-                // biome-ignore lint/a11y/useKeyWithClickEvents: the input handles the keyboard for the whole list
-                <div
-                  key={option.value}
-                  id={optionId(option.value)}
-                  role="option"
-                  // Focus stays in the input, which points here with aria-activedescendant.
-                  tabIndex={-1}
-                  aria-selected={isSelected}
-                  aria-disabled={option.disabled || undefined}
-                  data-active={isActive || undefined}
-                  onMouseDown={(event) => event.preventDefault()}
-                  onMouseMove={() => {
-                    if (!option.disabled && !isActive) setActive(option.value);
-                  }}
-                  onClick={() => {
-                    if (!option.disabled) choose(option.value);
-                  }}
-                  className={cn(
-                    "relative flex cursor-pointer items-start gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm select-none",
-                    "aria-disabled:pointer-events-none aria-disabled:opacity-50",
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="combobox-highlight"
-                      aria-hidden="true"
-                      transition={spring.snappy}
-                      className="absolute inset-0 rounded-md bg-accent"
-                    />
-                  )}
-                  <span className="relative grid gap-0.5">
-                    <span>{option.label}</span>
-                    {option.description && (
-                      <span className="text-xs text-muted-foreground">{option.description}</span>
-                    )}
-                  </span>
-                  {isSelected && (
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="absolute top-2 right-2 size-4 text-primary"
-                    >
-                      <motion.path
-                        d="M3.5 8.5 6.5 11.5 12.5 4.5"
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 0.24, ease: "easeOut" }}
-                      />
-                    </svg>
-                  )}
-                </div>
-              );
-            })}
+            {matches.length > VIRTUAL_FROM ? (
+              <VirtualOptions options={matches} active={active} renderOption={renderOption} />
+            ) : (
+              matches.map((option) => renderOption(option))
+            )}
           </LayoutGroup>
           {matches.length === 0 && (
             <p className="px-2 py-6 text-center text-sm text-muted-foreground">{emptyText}</p>

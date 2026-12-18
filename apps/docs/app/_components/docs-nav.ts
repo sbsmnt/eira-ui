@@ -2,6 +2,7 @@ import {
   AppWindow,
   AppWindowMac,
   ArrowUpDown,
+  Asterisk,
   AtSign,
   Bell,
   BellRing,
@@ -55,6 +56,7 @@ import {
   ListTree,
   Loader,
   LoaderCircle,
+  Logs,
   type LucideIcon,
   MessageSquare,
   MessageSquareText,
@@ -68,6 +70,7 @@ import {
   PanelTop,
   PartyPopper,
   PencilLine,
+  Phone,
   Pilcrow,
   Pipette,
   Ratio as RatioIcon,
@@ -180,6 +183,7 @@ export const components: SectionLink[] = [
   { id: "lightbox", label: "Lightbox", icon: Images },
   { id: "list", label: "List", icon: ListChecks },
   { id: "marquee", label: "Marquee", icon: MoveHorizontal },
+  { id: "masked-input", label: "Masked input", icon: Asterisk },
   { id: "mention-input", label: "Mention input", icon: AtSign },
   { id: "menubar", label: "Menubar", icon: AppWindow },
   { id: "morphing-dialog", label: "Morphing dialog", icon: Expand },
@@ -190,6 +194,7 @@ export const components: SectionLink[] = [
   { id: "otp-input", label: "OTP input", icon: RectangleEllipsis },
   { id: "pagination", label: "Pagination", icon: BookOpenText },
   { id: "password-strength", label: "Password strength", icon: KeyRound },
+  { id: "phone-input", label: "Phone input", icon: Phone },
   { id: "popover", label: "Popover", icon: MessageSquare },
   { id: "progress", label: "Progress", icon: Gauge },
   { id: "prompt-input", label: "Prompt input", icon: SendHorizontal },
@@ -228,6 +233,7 @@ export const components: SectionLink[] = [
   { id: "trace", label: "Trace", icon: Workflow },
   { id: "tree-view", label: "Tree view", icon: ListTree },
   { id: "treemap", label: "Treemap", icon: LayoutDashboard },
+  { id: "virtual-list", label: "Virtual list", icon: Logs },
 ];
 
 export const navGroups: { label: string; items: SectionLink[] }[] = [

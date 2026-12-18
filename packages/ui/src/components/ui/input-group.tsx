@@ -81,6 +81,8 @@ function InputGroupAddon({
         onMouseDown?.(event);
         // Clicking beside the text focuses the field, as a click inside a plain input would.
         if (event.defaultPrevented) return;
+        // A popover opened from the addon isn't beside the text, though React sends its clicks here.
+        if (!event.currentTarget.contains(event.target as Node)) return;
         if ((event.target as HTMLElement).closest("button, a, input, textarea, select")) return;
         event.preventDefault();
         event.currentTarget.parentElement
@@ -133,10 +135,10 @@ function InputGroupButton({
 const controlClass =
   "flex-1 min-w-0 rounded-none border-0 bg-transparent shadow-none outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed";
 
-function InputGroupInput({ className, ...props }: React.ComponentProps<"input">) {
+function InputGroupInput({ className, ref, ...props }: React.ComponentProps<"input">) {
   const controlProps = useFieldControlProps(props);
   const invalid = controlProps["aria-invalid"] === true || controlProps["aria-invalid"] === "true";
-  const shake = useShakeGroup(invalid);
+  const shake = useShakeGroup(invalid, ref);
   return (
     <input
       ref={shake}
@@ -147,10 +149,10 @@ function InputGroupInput({ className, ...props }: React.ComponentProps<"input">)
   );
 }
 
-function InputGroupTextarea({ className, ...props }: React.ComponentProps<"textarea">) {
+function InputGroupTextarea({ className, ref, ...props }: React.ComponentProps<"textarea">) {
   const controlProps = useFieldControlProps(props);
   const invalid = controlProps["aria-invalid"] === true || controlProps["aria-invalid"] === "true";
-  const shake = useShakeGroup(invalid);
+  const shake = useShakeGroup(invalid, ref);
   return (
     <textarea
       ref={shake}
@@ -162,7 +164,7 @@ function InputGroupTextarea({ className, ...props }: React.ComponentProps<"texta
 }
 
 /** Shakes the whole group, not just the control inside it, when the field turns invalid. */
-function useShakeGroup<E extends HTMLElement>(invalid: boolean) {
+function useShakeGroup<E extends HTMLElement>(invalid: boolean, ref?: React.Ref<E>) {
   const scope = useShakeOnInvalid<HTMLElement>(invalid);
   return React.useCallback(
     (node: E | null) => {
@@ -171,8 +173,10 @@ function useShakeGroup<E extends HTMLElement>(invalid: boolean) {
         (scope as { current: HTMLElement }).current =
           node.closest<HTMLElement>("[data-slot=input-group]") ?? node;
       }
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
     },
-    [scope],
+    [scope, ref],
   );
 }
 

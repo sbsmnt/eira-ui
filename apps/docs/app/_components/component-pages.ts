@@ -388,6 +388,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "marquee-showcase.tsx",
   },
   {
+    slug: "masked-input",
+    title: "Masked input",
+    description:
+      "A text field that puts the punctuation in for you: dates, card numbers, reference codes.",
+    showcase: "masked-input-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "mention-input",
     title: "Mention input",
     description:
@@ -452,6 +460,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "password-strength-showcase.tsx",
   },
   {
+    slug: "phone-input",
+    title: "Phone input",
+    description:
+      "A phone number field with a country picker, formatted the way each country writes its numbers.",
+    showcase: "phone-input-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "popover",
     title: "Popover",
     description:
@@ -498,7 +514,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A year in review told as a story: bold slides that play themselves, with moving patterns, big numbers, rankings and a summary card.",
     showcase: "recap-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "resizable",
@@ -699,6 +714,14 @@ export const componentPages: ComponentPage[] = [
     description:
       "Nested tiles sized by value, such as revenue by category, that zoom into a category when chosen.",
     showcase: "treemap-showcase.tsx",
+  },
+  {
+    slug: "virtual-list",
+    title: "Virtual list",
+    description:
+      "A list that scrolls smoothly through tens of thousands of rows, by drawing only the ones in view.",
+    showcase: "virtual-list-showcase.tsx",
+    isNew: true,
   },
 ];
 

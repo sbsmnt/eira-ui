@@ -104,6 +104,38 @@ const columns: DataTableColumn<Invoice>[] = [
 
 type Filter = "all" | Status;
 
+type Reading = { id: number; sensor: string; place: string; celsius: number; humidity: number };
+
+const places = ["Greenhouse", "Cellar", "Workshop", "Library", "Loading bay", "Roof"];
+
+const readings: Reading[] = Array.from({ length: 10_000 }, (_, i) => ({
+  id: i + 1,
+  sensor: `S-${String(((i * 37) % 240) + 1).padStart(3, "0")}`,
+  place: places[(i * 7) % places.length] ?? "Roof",
+  celsius: Math.round(120 + ((i * 7919) % 160)) / 10,
+  humidity: 35 + ((i * 104_729) % 50),
+}));
+
+const readingColumns: DataTableColumn<Reading>[] = [
+  { id: "id", header: "Reading", sortable: true, className: "w-28 tabular-nums" },
+  { id: "sensor", header: "Sensor", sortable: true },
+  { id: "place", header: "Place", sortable: true },
+  {
+    id: "celsius",
+    header: "Temperature",
+    align: "right",
+    sortable: true,
+    cell: (row) => `${row.celsius.toFixed(1)} °C`,
+  },
+  {
+    id: "humidity",
+    header: "Humidity",
+    align: "right",
+    sortable: true,
+    cell: (row) => `${row.humidity}%`,
+  },
+];
+
 export function DataTableShowcase() {
   const [invoices, setInvoices] = useState(initial);
   const [status, setStatus] = useState<Filter>("all");
@@ -176,6 +208,22 @@ export function DataTableShowcase() {
             Restore deleted invoices
           </Button>
         )}
+      </Demo>
+      <Demo
+        title="Ten thousand rows"
+        description="Set maxHeight and every row scrolls under a fixed header instead of being split into pages. Only the rows in view are drawn, and search, sorting and selection still cover them all."
+        className="block"
+      >
+        <DataTable
+          data={readings}
+          columns={readingColumns}
+          getRowId={(row) => row.id}
+          label="Sensor readings"
+          noun={["reading", "readings"]}
+          searchPlaceholder="Search readings…"
+          maxHeight={420}
+          selectable
+        />
       </Demo>
     </div>
   );

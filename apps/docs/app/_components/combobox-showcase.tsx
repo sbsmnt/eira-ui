@@ -30,6 +30,14 @@ const languages: ComboboxOption[] = [
   "Elixir",
 ].map((name) => ({ value: name.toLowerCase(), label: name }));
 
+// 12,000 made-up parts, to show that a long list stays quick.
+const materials = ["Steel", "Brass", "Oak", "Nylon", "Copper", "Ceramic"];
+const shapes = ["bolt", "washer", "bracket", "hinge", "spacer", "bearing", "clip", "sleeve"];
+const parts: ComboboxOption[] = Array.from({ length: 12_000 }, (_, i) => ({
+  value: `part-${i + 1}`,
+  label: `${materials[i % materials.length]} ${shapes[Math.floor(i / 6) % shapes.length]} ${i + 1}`,
+}));
+
 function CityDemo() {
   const [city, setCity] = useState<string | null>("lisbon");
   const chosen = cities.find((option) => option.value === city);
@@ -59,6 +67,17 @@ export function ComboboxShowcase() {
         description="Matches labels and descriptions, ignoring case and accents. Arrow keys move the sliding highlight, Enter picks, Escape puts back the last choice."
       >
         <CityDemo />
+      </Demo>
+      <Demo
+        title="Thousands of options"
+        description="12,000 parts to pick from. Past a hundred matches, only the options in view are drawn, so it opens and searches as quickly as a short list. Press End to jump to the last one."
+      >
+        <Combobox
+          aria-label="Part"
+          options={parts}
+          placeholder="Search 12,000 parts"
+          wrapperClassName="max-w-sm"
+        />
       </Demo>
       <Demo
         title="Sizes"

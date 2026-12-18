@@ -57,6 +57,7 @@ import { LabelShowcase } from "~/app/_components/label-showcase";
 import { LightboxShowcase } from "~/app/_components/lightbox-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
+import { MaskedInputShowcase } from "~/app/_components/masked-input-showcase";
 import { MentionInputShowcase } from "~/app/_components/mention-input-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
 import { MorphingDialogShowcase } from "~/app/_components/morphing-dialog-showcase";
@@ -67,6 +68,7 @@ import { NumberTickerShowcase } from "~/app/_components/number-ticker-showcase";
 import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
 import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PasswordStrengthShowcase } from "~/app/_components/password-strength-showcase";
+import { PhoneInputShowcase } from "~/app/_components/phone-input-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
@@ -105,6 +107,7 @@ import { TourShowcase } from "~/app/_components/tour-showcase";
 import { TraceShowcase } from "~/app/_components/trace-showcase";
 import { TreeViewShowcase } from "~/app/_components/tree-view-showcase";
 import { TreemapShowcase } from "~/app/_components/treemap-showcase";
+import { VirtualListShowcase } from "~/app/_components/virtual-list-showcase";
 
 /** Each component page's showcase, by slug. */
 const showcases: Record<string, ComponentType> = {
@@ -166,6 +169,7 @@ const showcases: Record<string, ComponentType> = {
   lightbox: LightboxShowcase,
   list: ListShowcase,
   marquee: MarqueeShowcase,
+  "masked-input": MaskedInputShowcase,
   "mention-input": MentionInputShowcase,
   menubar: MenubarShowcase,
   "morphing-dialog": MorphingDialogShowcase,
@@ -176,6 +180,7 @@ const showcases: Record<string, ComponentType> = {
   "otp-input": OTPInputShowcase,
   pagination: PaginationShowcase,
   "password-strength": PasswordStrengthShowcase,
+  "phone-input": PhoneInputShowcase,
   popover: PopoverShowcase,
   progress: ProgressShowcase,
   "prompt-input": PromptInputShowcase,
@@ -212,6 +217,7 @@ const showcases: Record<string, ComponentType> = {
   trace: TraceShowcase,
   "tree-view": TreeViewShowcase,
   treemap: TreemapShowcase,
+  "virtual-list": VirtualListShowcase,
 };
 
 /** Renders a component page's demos. A client component, so the server page passes a slug. */

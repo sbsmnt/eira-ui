@@ -450,14 +450,15 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Searchable select: type to filter, arrow keys to move, Enter to pick. Built on Popover and joins a Field automatically.",
+      "description": "Searchable select: type to filter, arrow keys to move, Enter to pick. Stays fast with thousands of options. Built on Popover and joins a Field automatically.",
       "dependencies": ["motion"],
       "registryDependencies": [
         "utils",
         "@eira/theme",
         "@eira/field",
         "@eira/popover",
-        "@eira/motion"
+        "@eira/motion",
+        "@eira/virtual-list"
       ],
       "files": [
         {
@@ -1216,7 +1217,7 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Records with search, sorting, filters, row selection with an action bar, column visibility and pages. Rows glide when sorted and slide in when paged.",
+      "description": "Records with search, sorting, filters, row selection with an action bar, column visibility, and pages or fast scrolling through thousands of rows. Rows glide when sorted and slide in when paged.",
       "dependencies": ["motion"],
       "registryDependencies": [
         "utils",
@@ -1227,7 +1228,8 @@
         "@eira/input",
         "@eira/button",
         "@eira/dropdown-menu",
-        "@eira/pagination"
+        "@eira/pagination",
+        "@eira/virtual-list"
       ],
       "files": [
         {
@@ -1926,6 +1928,58 @@
           "path": "packages/ui/src/components/ui/recap.tsx",
           "type": "registry:ui",
           "target": "@ui/recap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "masked-input",
+      "type": "registry:ui",
+      "title": "Masked Input",
+      "description": "Text field that puts in the spaces, slashes and brackets as you type, for dates, card numbers and codes. Keeps the cursor in place and shows what's left to type.",
+      "registryDependencies": ["utils", "@eira/theme", "@eira/input"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/masked-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/masked-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "Phone number field with a searchable country picker. Formats each country's numbers as you type and gives you E.164 to store.",
+      "dependencies": ["libphonenumber-js", "motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/command",
+        "@eira/field",
+        "@eira/input-group",
+        "@eira/popover"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/phone-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/phone-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:ui",
+      "title": "Virtual List",
+      "description": "Scrolling list that stays fast with tens of thousands of rows by drawing only the ones in view. Rows can be any height, and more can load as the end comes near.",
+      "dependencies": ["@tanstack/react-virtual", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/virtual-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/virtual-list.tsx"
         }
       ]
     },

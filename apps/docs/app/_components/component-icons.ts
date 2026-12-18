@@ -2,6 +2,7 @@ import type { AnimatedIcon } from "@eira/ui/components/animated-icon";
 import { AppWindow } from "@eira/ui/components/icons/app-window";
 import { AppWindowMac } from "@eira/ui/components/icons/app-window-mac";
 import { ArrowUpDown } from "@eira/ui/components/icons/arrow-up-down";
+import { Asterisk } from "@eira/ui/components/icons/asterisk";
 import { AtSign } from "@eira/ui/components/icons/at-sign";
 import { Bell } from "@eira/ui/components/icons/bell";
 import { BellRing } from "@eira/ui/components/icons/bell-ring";
@@ -52,6 +53,7 @@ import { ListOrdered } from "@eira/ui/components/icons/list-ordered";
 import { ListTree } from "@eira/ui/components/icons/list-tree";
 import { Loader } from "@eira/ui/components/icons/loader";
 import { LoaderCircle } from "@eira/ui/components/icons/loader-circle";
+import { Logs } from "@eira/ui/components/icons/logs";
 import { MessageSquare } from "@eira/ui/components/icons/message-square";
 import { MessageSquareText } from "@eira/ui/components/icons/message-square-text";
 import { MessagesSquare } from "@eira/ui/components/icons/messages-square";
@@ -64,6 +66,7 @@ import { PanelRight } from "@eira/ui/components/icons/panel-right";
 import { PanelTop } from "@eira/ui/components/icons/panel-top";
 import { PartyPopper } from "@eira/ui/components/icons/party-popper";
 import { PencilLine } from "@eira/ui/components/icons/pencil-line";
+import { Phone } from "@eira/ui/components/icons/phone";
 import { Pilcrow } from "@eira/ui/components/icons/pilcrow";
 import { Pipette } from "@eira/ui/components/icons/pipette";
 import { Ratio } from "@eira/ui/components/icons/ratio";
@@ -163,6 +166,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   lightbox: Images,
   list: ListChecks,
   marquee: MoveHorizontal,
+  "masked-input": Asterisk,
   "mention-input": AtSign,
   menubar: AppWindow,
   "morphing-dialog": Expand,
@@ -173,6 +177,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "otp-input": RectangleEllipsis,
   pagination: BookOpenText,
   "password-strength": KeyRound,
+  "phone-input": Phone,
   popover: MessageSquare,
   progress: Gauge,
   "prompt-input": SendHorizontal,
@@ -211,4 +216,5 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   trace: Workflow,
   "tree-view": ListTree,
   treemap: LayoutDashboard,
+  "virtual-list": Logs,
 };
