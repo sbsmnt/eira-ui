@@ -48,7 +48,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "News across the top of the page, with several messages, a countdown and a close button that remembers.",
     showcase: "announcement-banner-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "artifact-panel",
@@ -302,7 +301,6 @@ export const componentPages: ComponentPage[] = [
     title: "Feedback widget",
     description: "One quick question with thumbs, faces or a score, then room to say why.",
     showcase: "feedback-widget-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "file-upload",
@@ -527,13 +525,20 @@ export const componentPages: ComponentPage[] = [
     description:
       "The first steps in a new account, opening one after another, with confetti at the end.",
     showcase: "onboarding-checklist-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "otp-input",
     title: "OTP input",
     description: "One-time codes and PINs, one character per box, with paste and SMS autofill.",
     showcase: "otp-input-showcase.tsx",
+  },
+  {
+    slug: "page-header",
+    title: "Page header",
+    description:
+      "The title, description and actions of a page, with a slim bar that takes over as you scroll.",
+    showcase: "page-header-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "pagination",
@@ -650,6 +655,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "separator-showcase.tsx",
   },
   {
+    slug: "settings-layout",
+    title: "Settings layout",
+    description:
+      "Sections listed at the side, rows of controls, and a bar that slides up when there is something to save.",
+    showcase: "settings-layout-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "sheet",
     title: "Sheet",
     description: "A side panel for settings, details or navigation.",
@@ -699,6 +712,13 @@ export const componentPages: ComponentPage[] = [
     title: "Sparkline",
     description: "A tiny chart without axes, for showing a trend in a card or a table cell.",
     showcase: "sparkline-showcase.tsx",
+  },
+  {
+    slug: "speed-dial",
+    title: "Speed dial",
+    description: "A round button in the corner that opens into a few more, in a line or an arc.",
+    showcase: "speed-dial-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "spinner",

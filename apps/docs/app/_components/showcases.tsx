@@ -79,6 +79,7 @@ import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
 import { NumberTickerShowcase } from "~/app/_components/number-ticker-showcase";
 import { OnboardingChecklistShowcase } from "~/app/_components/onboarding-checklist-showcase";
 import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
+import { PageHeaderShowcase } from "~/app/_components/page-header-showcase";
 import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PasswordStrengthShowcase } from "~/app/_components/password-strength-showcase";
 import { PhoneInputShowcase } from "~/app/_components/phone-input-showcase";
@@ -96,6 +97,7 @@ import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
 import { SegmentedBarShowcase } from "~/app/_components/segmented-bar-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SeparatorShowcase } from "~/app/_components/separator-showcase";
+import { SettingsLayoutShowcase } from "~/app/_components/settings-layout-showcase";
 import { SheetShowcase } from "~/app/_components/sheet-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
 import { SignaturePadShowcase } from "~/app/_components/signature-pad-showcase";
@@ -104,6 +106,7 @@ import { SliderShowcase } from "~/app/_components/slider-showcase";
 import { SortableListShowcase } from "~/app/_components/sortable-list-showcase";
 import { SourceCardsShowcase } from "~/app/_components/source-cards-showcase";
 import { SparklineShowcase } from "~/app/_components/sparkline-showcase";
+import { SpeedDialShowcase } from "~/app/_components/speed-dial-showcase";
 import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
 import { StatShowcase } from "~/app/_components/stat-showcase";
 import { StepSequencerShowcase } from "~/app/_components/step-sequencer-showcase";
@@ -176,6 +179,7 @@ const showcases: Record<string, ComponentType> = {
   "emoji-picker": EmojiPickerShowcase,
   "image-cropper": ImageCropperShowcase,
   "onboarding-checklist": OnboardingChecklistShowcase,
+  "page-header": PageHeaderShowcase,
   "qr-code": QRCodeShowcase,
   reactions: ReactionsShowcase,
   recap: RecapShowcase,
@@ -225,6 +229,7 @@ const showcases: Record<string, ComponentType> = {
   "segmented-bar": SegmentedBarShowcase,
   select: SelectShowcase,
   separator: SeparatorShowcase,
+  "settings-layout": SettingsLayoutShowcase,
   sheet: SheetShowcase,
   sidebar: SidebarShowcase,
   "signature-pad": SignaturePadShowcase,
@@ -233,6 +238,7 @@ const showcases: Record<string, ComponentType> = {
   "sortable-list": SortableListShowcase,
   "source-cards": SourceCardsShowcase,
   sparkline: SparklineShowcase,
+  "speed-dial": SpeedDialShowcase,
   spinner: SpinnerShowcase,
   stat: StatShowcase,
   "step-sequencer": StepSequencerShowcase,

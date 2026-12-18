@@ -27,6 +27,7 @@ import { ChevronsRight } from "@eira/ui/components/icons/chevrons-right";
 import { ChevronsUpDown } from "@eira/ui/components/icons/chevrons-up-down";
 import { CircleDot } from "@eira/ui/components/icons/circle-dot";
 import { CircleGauge } from "@eira/ui/components/icons/circle-gauge";
+import { CirclePlus } from "@eira/ui/components/icons/circle-plus";
 import { CircleUser } from "@eira/ui/components/icons/circle-user";
 import { Clapperboard } from "@eira/ui/components/icons/clapperboard";
 import { ClipboardCheck } from "@eira/ui/components/icons/clipboard-check";
@@ -78,6 +79,7 @@ import { PanelLeft } from "@eira/ui/components/icons/panel-left";
 import { PanelRight } from "@eira/ui/components/icons/panel-right";
 import { PanelRightOpen } from "@eira/ui/components/icons/panel-right-open";
 import { PanelTop } from "@eira/ui/components/icons/panel-top";
+import { PanelsTopLeft } from "@eira/ui/components/icons/panels-top-left";
 import { PartyPopper } from "@eira/ui/components/icons/party-popper";
 import { PencilLine } from "@eira/ui/components/icons/pencil-line";
 import { Phone } from "@eira/ui/components/icons/phone";
@@ -93,6 +95,7 @@ import { Rows3 } from "@eira/ui/components/icons/rows-3";
 import { ScrollText } from "@eira/ui/components/icons/scroll-text";
 import { SendHorizontal } from "@eira/ui/components/icons/send-horizontal";
 import { SeparatorHorizontal } from "@eira/ui/components/icons/separator-horizontal";
+import { Settings } from "@eira/ui/components/icons/settings";
 import { Sheet } from "@eira/ui/components/icons/sheet";
 import { Signature } from "@eira/ui/components/icons/signature";
 import { SlidersHorizontal } from "@eira/ui/components/icons/sliders-horizontal";
@@ -207,6 +210,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "number-ticker": Binary,
   "onboarding-checklist": Rocket,
   "otp-input": RectangleEllipsis,
+  "page-header": PanelsTopLeft,
   pagination: BookOpenText,
   "password-strength": KeyRound,
   "phone-input": Phone,
@@ -224,6 +228,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "segmented-bar": ChartBarStacked,
   select: ChevronsUpDown,
   separator: SeparatorHorizontal,
+  "settings-layout": Settings,
   sheet: PanelRight,
   sidebar: PanelLeft,
   "signature-pad": Signature,
@@ -232,6 +237,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "sortable-list": ArrowUpDown,
   "source-cards": Quote,
   sparkline: ChartSpline,
+  "speed-dial": CirclePlus,
   spinner: Loader,
   stat: TrendingUp,
   "step-sequencer": Drum,

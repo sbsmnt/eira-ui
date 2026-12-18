@@ -304,4 +304,118 @@ export const componentParts: Record<string, PartGroup[]> = {
       ],
     },
   ],
+  "settings-layout": [
+    {
+      title: "Structure",
+      description:
+        "`SettingsLayout` goes around everything, with a `SettingsSection` for each entry in its list.",
+      parts: [
+        {
+          name: "SettingsLayout",
+          description: "The list of sections, next to the sections themselves.",
+          props: [
+            {
+              name: "sections",
+              type: "SettingsNavItem[]",
+              required: true,
+              description: "Each one's `id` and `label`, with an optional `icon` and `href`.",
+            },
+            {
+              name: "current",
+              type: "string",
+              description: "The open section's id. Leave it out to follow the scrolling.",
+            },
+            {
+              name: "onCurrentChange",
+              type: "(id: string) => void",
+              description: "Called when one is picked, instead of following its link.",
+            },
+            {
+              name: "label",
+              type: "string",
+              default: '"Settings"',
+              description: "Names the list for screen readers.",
+            },
+          ],
+        },
+        {
+          name: "SettingsSection",
+          description: "A title and a card of rows.",
+          props: [
+            {
+              name: "id",
+              type: "string",
+              required: true,
+              description: "The same as in `sections`.",
+            },
+            { name: "title", type: "string", required: true, description: "Its heading." },
+            { name: "description", type: "ReactNode", description: "A line below the title." },
+            {
+              name: "titleAs",
+              type: '"h2" | "h3" | "h4"',
+              default: '"h2"',
+              description: "The heading's level.",
+            },
+            {
+              name: "danger",
+              type: "boolean",
+              default: "false",
+              description: "Red, for what can't be undone.",
+            },
+          ],
+        },
+        {
+          name: "SettingsRow",
+          description: "One setting. It links the label and description to the control inside.",
+          props: [
+            { name: "label", type: "ReactNode", required: true, description: "What it's called." },
+            { name: "description", type: "ReactNode", description: "What it does." },
+            {
+              name: "stacked",
+              type: "boolean",
+              default: "false",
+              description: "Puts the control below the label, at full width.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Saving",
+      description: "Leave it out if each setting saves as soon as it changes.",
+      parts: [
+        {
+          name: "SettingsSaveBar",
+          description: "Slides up when there's something to save. Put it after the last section.",
+          props: [
+            {
+              name: "dirty",
+              type: "boolean",
+              required: true,
+              description: "Whether there's something to save.",
+            },
+            {
+              name: "onSave",
+              type: "() => unknown",
+              required: true,
+              description: "Return a promise, and the bar waits. If it fails, the bar says so.",
+            },
+            { name: "onReset", type: "() => void", description: "Adds a Reset button." },
+            {
+              name: "message",
+              type: "ReactNode",
+              default: '"You have unsaved changes"',
+              description: "What the bar says.",
+            },
+            {
+              name: "warnOnLeave",
+              type: "boolean",
+              default: "true",
+              description: "Asks before someone leaves the page with changes.",
+            },
+          ],
+        },
+      ],
+    },
+  ],
 };

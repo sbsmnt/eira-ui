@@ -2357,6 +2357,57 @@
       ]
     },
     {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page Header",
+      "description": "A page's title, description and actions, with a slim bar that takes over once the title has scrolled away.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/page-header.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-layout",
+      "type": "registry:ui",
+      "title": "Settings Layout",
+      "description": "A settings page with a list of sections that follows the scrolling, rows of controls and a bar to save changes.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/field"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/settings-layout.tsx",
+          "type": "registry:ui",
+          "target": "@ui/settings-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "speed-dial",
+      "type": "registry:ui",
+      "title": "Speed Dial",
+      "description": "A round button in the corner that opens into a few more, in a line or a quarter circle.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/tooltip"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/speed-dial.tsx",
+          "type": "registry:ui",
+          "target": "@ui/speed-dial.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
