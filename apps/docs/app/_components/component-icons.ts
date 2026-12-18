@@ -71,6 +71,7 @@ import { Logs } from "@eira/ui/components/icons/logs";
 import { Magnet } from "@eira/ui/components/icons/magnet";
 import { MapPin } from "@eira/ui/components/icons/map-pin";
 import { Megaphone } from "@eira/ui/components/icons/megaphone";
+import { MessageCircle } from "@eira/ui/components/icons/message-circle";
 import { MessageSquare } from "@eira/ui/components/icons/message-square";
 import { MessageSquareText } from "@eira/ui/components/icons/message-square-text";
 import { MessagesSquare } from "@eira/ui/components/icons/messages-square";
@@ -101,6 +102,7 @@ import { ScrollText } from "@eira/ui/components/icons/scroll-text";
 import { SendHorizontal } from "@eira/ui/components/icons/send-horizontal";
 import { SeparatorHorizontal } from "@eira/ui/components/icons/separator-horizontal";
 import { Settings } from "@eira/ui/components/icons/settings";
+import { Share2 } from "@eira/ui/components/icons/share-2";
 import { Sheet } from "@eira/ui/components/icons/sheet";
 import { ShoppingCart } from "@eira/ui/components/icons/shopping-cart";
 import { Signature } from "@eira/ui/components/icons/signature";
@@ -130,6 +132,7 @@ import { TrendingUp } from "@eira/ui/components/icons/trending-up";
 import { TriangleAlert } from "@eira/ui/components/icons/triangle-alert";
 import { Type } from "@eira/ui/components/icons/type";
 import { Upload } from "@eira/ui/components/icons/upload";
+import { UsersRound } from "@eira/ui/components/icons/users-round";
 import { WholeWord } from "@eira/ui/components/icons/whole-word";
 import { Workflow } from "@eira/ui/components/icons/workflow";
 
@@ -166,6 +169,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "color-picker": Pipette,
   combobox: TextSearch,
   command: Command,
+  "comment-thread": MessageCircle,
   compare: SquareSplitHorizontal,
   confetti: PartyPopper,
   "context-menu": SquareMousePointer,
@@ -225,6 +229,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "password-strength": KeyRound,
   "phone-input": Phone,
   popover: MessageSquare,
+  presence: UsersRound,
   "pricing-table": BadgeDollarSign,
   progress: Gauge,
   "prompt-input": SendHorizontal,
@@ -241,6 +246,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   select: ChevronsUpDown,
   separator: SeparatorHorizontal,
   "settings-layout": Settings,
+  "share-dialog": Share2,
   sheet: PanelRight,
   sidebar: PanelLeft,
   "signature-pad": Signature,

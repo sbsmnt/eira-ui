@@ -74,7 +74,6 @@ export const componentPages: ComponentPage[] = [
     title: "Aurora background",
     description: "Soft light that drifts slowly behind a hero or a section.",
     showcase: "aurora-background-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "avatar",
@@ -201,6 +200,14 @@ export const componentPages: ComponentPage[] = [
     description:
       "A searchable list of commands, inline or as a ⌘K palette. Good for jumping around an app and for actions that are hard to find.",
     showcase: "command-showcase.tsx",
+  },
+  {
+    slug: "comment-thread",
+    title: "Comment thread",
+    description:
+      "A conversation about one thing, with replies, mentions and reactions, that can be settled or pinned to a place.",
+    showcase: "comment-thread-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "compare",
@@ -361,7 +368,6 @@ export const componentPages: ComponentPage[] = [
     title: "Grid background",
     description: "A fine grid that lights up around the pointer, in lines, dots or crosses.",
     showcase: "grid-background-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "heatmap",
@@ -593,6 +599,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "popover-showcase.tsx",
   },
   {
+    slug: "presence",
+    title: "Presence",
+    description:
+      "Who else is here: their avatars, their pointers, what they're working on and who's typing.",
+    showcase: "presence-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "pricing-table",
     title: "Pricing table",
     description:
@@ -699,6 +713,13 @@ export const componentPages: ComponentPage[] = [
     description:
       "Sections listed at the side, rows of controls, and a bar that slides up when there is something to save.",
     showcase: "settings-layout-showcase.tsx",
+  },
+  {
+    slug: "share-dialog",
+    title: "Share dialog",
+    description: "Invite people by email, change what they can do and share a link.",
+    showcase: "share-dialog-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "sheet",

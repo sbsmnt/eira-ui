@@ -129,6 +129,10 @@ function initials(label: string) {
 const textBox =
   "col-start-1 row-start-1 w-full px-3 py-2 text-sm leading-6 whitespace-pre-wrap break-words";
 
+function showWhole(list: HTMLElement | null) {
+  list?.scrollIntoView?.({ block: "nearest" });
+}
+
 function MentionInput({
   value,
   onValueChange,
@@ -325,6 +329,8 @@ function MentionInput({
         {open && (
           <motion.div
             key={`${query?.trigger}${query?.start}`}
+            // Brings the list into view when the field is at the end of something that scrolls.
+            ref={showWhole}
             id={listId}
             role="listbox"
             aria-label={query?.trigger === "#" ? "Tags" : "Suggestions"}

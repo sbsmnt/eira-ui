@@ -29,6 +29,7 @@ import { CollapsibleShowcase } from "~/app/_components/collapsible-showcase";
 import { ColorPickerShowcase } from "~/app/_components/color-picker-showcase";
 import { ComboboxShowcase } from "~/app/_components/combobox-showcase";
 import { CommandShowcase } from "~/app/_components/command-showcase";
+import { CommentThreadShowcase } from "~/app/_components/comment-thread-showcase";
 import { CompareShowcase } from "~/app/_components/compare-showcase";
 import { ConfettiShowcase } from "~/app/_components/confetti-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
@@ -88,6 +89,7 @@ import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PasswordStrengthShowcase } from "~/app/_components/password-strength-showcase";
 import { PhoneInputShowcase } from "~/app/_components/phone-input-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
+import { PresenceShowcase } from "~/app/_components/presence-showcase";
 import { PricingTableShowcase } from "~/app/_components/pricing-table-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
@@ -104,6 +106,7 @@ import { SegmentedBarShowcase } from "~/app/_components/segmented-bar-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SeparatorShowcase } from "~/app/_components/separator-showcase";
 import { SettingsLayoutShowcase } from "~/app/_components/settings-layout-showcase";
+import { ShareDialogShowcase } from "~/app/_components/share-dialog-showcase";
 import { SheetShowcase } from "~/app/_components/sheet-showcase";
 import { SidebarShowcase } from "~/app/_components/sidebar-showcase";
 import { SignaturePadShowcase } from "~/app/_components/signature-pad-showcase";
@@ -167,6 +170,7 @@ const showcases: Record<string, ComponentType> = {
   "color-picker": ColorPickerShowcase,
   combobox: ComboboxShowcase,
   command: CommandShowcase,
+  "comment-thread": CommentThreadShowcase,
   compare: CompareShowcase,
   confetti: ConfettiShowcase,
   "context-menu": ContextMenuShowcase,
@@ -190,6 +194,7 @@ const showcases: Record<string, ComponentType> = {
   "magnetic-button": MagneticButtonShowcase,
   "onboarding-checklist": OnboardingChecklistShowcase,
   "page-header": PageHeaderShowcase,
+  presence: PresenceShowcase,
   "pricing-table": PricingTableShowcase,
   "qr-code": QRCodeShowcase,
   reactions: ReactionsShowcase,
@@ -242,6 +247,7 @@ const showcases: Record<string, ComponentType> = {
   select: SelectShowcase,
   separator: SeparatorShowcase,
   "settings-layout": SettingsLayoutShowcase,
+  "share-dialog": ShareDialogShowcase,
   sheet: SheetShowcase,
   sidebar: SidebarShowcase,
   "signature-pad": SignaturePadShowcase,

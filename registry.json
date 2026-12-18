@@ -2512,6 +2512,79 @@
       ]
     },
     {
+      "name": "presence",
+      "type": "registry:ui",
+      "title": "Presence",
+      "description": "Who else is here: avatars to follow, gliding pointers, frames around what people are working on and who's typing.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/avatar",
+        "@eira/popover",
+        "@eira/tooltip"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/presence.tsx",
+          "type": "registry:ui",
+          "target": "@ui/presence.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:ui",
+      "title": "Comment Thread",
+      "description": "A conversation with replies, mentions, reactions, editing and resolving, plus a composer and pins to place threads on a page.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/avatar",
+        "@eira/button",
+        "@eira/dropdown-menu",
+        "@eira/mention-input",
+        "@eira/popover",
+        "@eira/reactions"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/comment-thread.tsx",
+          "type": "registry:ui",
+          "target": "@ui/comment-thread.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-dialog",
+      "type": "registry:ui",
+      "title": "Share Dialog",
+      "description": "Invite people by email, change what they can do and share a link, in a dialog or as a panel on a page.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/avatar",
+        "@eira/button",
+        "@eira/copy-button",
+        "@eira/dialog",
+        "@eira/dropdown-menu",
+        "@eira/field",
+        "@eira/tag-input"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/share-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/share-dialog.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
