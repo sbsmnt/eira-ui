@@ -297,6 +297,21 @@
       ]
     },
     {
+      "name": "media",
+      "type": "registry:lib",
+      "title": "Media hooks",
+      "description": "State and controls for audio and video elements, a seek bar's behaviour, and play and volume icons.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/lib/media.tsx",
+          "type": "registry:lib",
+          "target": "@lib/media.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -2222,6 +2237,65 @@
           "path": "packages/ui/src/components/ui/artifact-panel.tsx",
           "type": "registry:ui",
           "target": "@ui/artifact-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR Code",
+      "description": "QR codes made in the browser without a library, in three styles, with a logo, colours and saving as SVG or PNG.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/qr-code.tsx",
+          "type": "registry:ui",
+          "target": "@ui/qr-code.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio Player",
+      "description": "Plays sound with its waveform as the seek bar, as a card for music and podcasts or one row for voice messages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/media",
+        "@eira/slider",
+        "@eira/spinner"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/audio-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/audio-player.tsx"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:ui",
+      "title": "Video Player",
+      "description": "Video with its own controls: chapters, captions, speed, previews on the bar, keyboard shortcuts and full screen.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/media",
+        "@eira/dropdown-menu",
+        "@eira/slider",
+        "@eira/spinner"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/video-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/video-player.tsx"
         }
       ]
     },

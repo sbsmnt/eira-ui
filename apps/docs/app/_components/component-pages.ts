@@ -48,13 +48,20 @@ export const componentPages: ComponentPage[] = [
     description:
       "A place beside the chat for the pages, documents and code an AI makes, with every version kept.",
     showcase: "artifact-panel-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "aspect-ratio",
     title: "Aspect ratio",
     description: "Keeps media at a fixed shape as the width changes.",
     showcase: "aspect-ratio-showcase.tsx",
+  },
+  {
+    slug: "audio-player",
+    title: "Audio player",
+    description:
+      "Plays music, podcasts and voice messages, with the waveform as the bar you seek with.",
+    showcase: "audio-player-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "avatar",
@@ -548,6 +555,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "prompt-input-showcase.tsx",
   },
   {
+    slug: "qr-code",
+    title: "QR code",
+    description: "A QR code for a link or any text, made in the browser, in three styles.",
+    showcase: "qr-code-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "radio-group",
     title: "Radio group",
     description: "For choosing exactly one of a few options that should all stay visible.",
@@ -658,7 +672,6 @@ export const componentPages: ComponentPage[] = [
     title: "Source cards",
     description: "Citations and cards that show where an AI's answer came from.",
     showcase: "source-cards-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "sparkline",
@@ -792,6 +805,13 @@ export const componentPages: ComponentPage[] = [
     description:
       "Nested tiles sized by value, such as revenue by category, that zoom into a category when chosen.",
     showcase: "treemap-showcase.tsx",
+  },
+  {
+    slug: "video-player",
+    title: "Video player",
+    description: "A video with chapters, captions, speed, previews and keyboard shortcuts.",
+    showcase: "video-player-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "virtual-list",

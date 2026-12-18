@@ -4,6 +4,7 @@ import { AppWindowMac } from "@eira/ui/components/icons/app-window-mac";
 import { ArrowUpDown } from "@eira/ui/components/icons/arrow-up-down";
 import { Asterisk } from "@eira/ui/components/icons/asterisk";
 import { AtSign } from "@eira/ui/components/icons/at-sign";
+import { AudioLines } from "@eira/ui/components/icons/audio-lines";
 import { Banknote } from "@eira/ui/components/icons/banknote";
 import { Bell } from "@eira/ui/components/icons/bell";
 import { BellRing } from "@eira/ui/components/icons/bell-ring";
@@ -27,6 +28,7 @@ import { ChevronsUpDown } from "@eira/ui/components/icons/chevrons-up-down";
 import { CircleDot } from "@eira/ui/components/icons/circle-dot";
 import { CircleGauge } from "@eira/ui/components/icons/circle-gauge";
 import { CircleUser } from "@eira/ui/components/icons/circle-user";
+import { Clapperboard } from "@eira/ui/components/icons/clapperboard";
 import { ClipboardCheck } from "@eira/ui/components/icons/clipboard-check";
 import { Clock } from "@eira/ui/components/icons/clock";
 import { Coins } from "@eira/ui/components/icons/coins";
@@ -80,6 +82,7 @@ import { PencilLine } from "@eira/ui/components/icons/pencil-line";
 import { Phone } from "@eira/ui/components/icons/phone";
 import { Pilcrow } from "@eira/ui/components/icons/pilcrow";
 import { Pipette } from "@eira/ui/components/icons/pipette";
+import { QrCode } from "@eira/ui/components/icons/qr-code";
 import { Quote } from "@eira/ui/components/icons/quote";
 import { Ratio } from "@eira/ui/components/icons/ratio";
 import { RectangleEllipsis } from "@eira/ui/components/icons/rectangle-ellipsis";
@@ -129,6 +132,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "alert-dialog": OctagonAlert,
   "artifact-panel": PanelRightOpen,
   "aspect-ratio": Ratio,
+  "audio-player": AudioLines,
   avatar: CircleUser,
   badge: Tag,
   "bar-list": ChartBarDecreasing,
@@ -203,6 +207,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   popover: MessageSquare,
   progress: Gauge,
   "prompt-input": SendHorizontal,
+  "qr-code": QrCode,
   "radio-group": CircleDot,
   rating: Star,
   reactions: SmilePlus,
@@ -241,6 +246,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   trace: Workflow,
   "tree-view": ListTree,
   treemap: LayoutDashboard,
+  "video-player": Clapperboard,
   "virtual-list": Logs,
   "voice-input": Mic,
 };

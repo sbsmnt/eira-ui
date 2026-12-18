@@ -1,5 +1,6 @@
 "use client";
 
+import { AudioPlayer } from "@eira/ui/components/audio-player";
 import {
   PromptInput,
   PromptInputSubmit,
@@ -55,10 +56,7 @@ function VoiceNote() {
           labels={{ start: "Record a voice note" }}
         />
       </div>
-      {url && (
-        // biome-ignore lint/a11y/useMediaCaption: it's what the visitor just said
-        <audio controls src={url} className="w-full" />
-      )}
+      {url && <AudioPlayer src={url} variant="compact" label="Your voice note" />}
     </div>
   );
 }

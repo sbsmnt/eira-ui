@@ -7,6 +7,7 @@ import { AlertDialogShowcase } from "~/app/_components/alert-dialog-showcase";
 import { AlertShowcase } from "~/app/_components/alert-showcase";
 import { ArtifactPanelShowcase } from "~/app/_components/artifact-panel-showcase";
 import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
+import { AudioPlayerShowcase } from "~/app/_components/audio-player-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
 import { BarListShowcase } from "~/app/_components/bar-list-showcase";
@@ -81,6 +82,7 @@ import { PhoneInputShowcase } from "~/app/_components/phone-input-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
+import { QRCodeShowcase } from "~/app/_components/qr-code-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
 import { RatingShowcase } from "~/app/_components/rating-showcase";
 import { ReactionsShowcase } from "~/app/_components/reactions-showcase";
@@ -119,6 +121,7 @@ import { TourShowcase } from "~/app/_components/tour-showcase";
 import { TraceShowcase } from "~/app/_components/trace-showcase";
 import { TreeViewShowcase } from "~/app/_components/tree-view-showcase";
 import { TreemapShowcase } from "~/app/_components/treemap-showcase";
+import { VideoPlayerShowcase } from "~/app/_components/video-player-showcase";
 import { VirtualListShowcase } from "~/app/_components/virtual-list-showcase";
 import { VoiceInputShowcase } from "~/app/_components/voice-input-showcase";
 
@@ -130,6 +133,7 @@ const showcases: Record<string, ComponentType> = {
   "alert-dialog": AlertDialogShowcase,
   "artifact-panel": ArtifactPanelShowcase,
   "aspect-ratio": AspectRatioShowcase,
+  "audio-player": AudioPlayerShowcase,
   avatar: AvatarShowcase,
   badge: BadgeShowcase,
   "bar-list": BarListShowcase,
@@ -166,6 +170,7 @@ const showcases: Record<string, ComponentType> = {
   "copy-button": CopyButtonShowcase,
   "emoji-picker": EmojiPickerShowcase,
   "image-cropper": ImageCropperShowcase,
+  "qr-code": QRCodeShowcase,
   reactions: ReactionsShowcase,
   recap: RecapShowcase,
   form: FormShowcase,
@@ -242,6 +247,7 @@ const showcases: Record<string, ComponentType> = {
   trace: TraceShowcase,
   "tree-view": TreeViewShowcase,
   treemap: TreemapShowcase,
+  "video-player": VideoPlayerShowcase,
   "virtual-list": VirtualListShowcase,
   "voice-input": VoiceInputShowcase,
 };
