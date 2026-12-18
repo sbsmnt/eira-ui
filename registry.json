@@ -1915,6 +1915,21 @@
       ]
     },
     {
+      "name": "recap",
+      "type": "registry:ui",
+      "title": "Recap",
+      "description": "A year in review told as a story: full-bleed slides that play themselves, with moving patterns, words that rise, numbers that count up, rankings, a chart and a summary card. Tap, swipe, hold to pause or use the keyboard.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/recap.tsx",
+          "type": "registry:ui",
+          "target": "@ui/recap.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

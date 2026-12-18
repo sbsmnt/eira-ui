@@ -120,7 +120,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "An AI conversation that follows the newest message, with Markdown answers streaming in word by word, citations and source cards, and copy, retry and edit.",
     showcase: "chat-thread-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "checkbox",
@@ -247,7 +246,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Month, week and day views of events you drag to a new time or day and stretch to a new length, with overlaps side by side.",
     showcase: "event-calendar-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "fader",
@@ -408,7 +406,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A card that grows into a dialog, its picture and title travelling into place, then plays back into the card when closed.",
     showcase: "morphing-dialog-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "navigation-menu",
@@ -494,6 +491,14 @@ export const componentPages: ComponentPage[] = [
     description:
       "Emoji reactions with rolling counts, like under a message: click to add yours with a pop, and hover to see who reacted.",
     showcase: "reactions-showcase.tsx",
+  },
+  {
+    slug: "recap",
+    title: "Recap",
+    description:
+      "A year in review told as a story: bold slides that play themselves, with moving patterns, big numbers, rankings and a summary card.",
+    showcase: "recap-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "resizable",

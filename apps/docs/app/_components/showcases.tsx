@@ -73,6 +73,7 @@ import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
 import { RatingShowcase } from "~/app/_components/rating-showcase";
 import { ReactionsShowcase } from "~/app/_components/reactions-showcase";
+import { RecapShowcase } from "~/app/_components/recap-showcase";
 import { ResizableShowcase } from "~/app/_components/resizable-showcase";
 import { RichTextEditorShowcase } from "~/app/_components/rich-text-editor-showcase";
 import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
@@ -146,6 +147,7 @@ const showcases: Record<string, ComponentType> = {
   "emoji-picker": EmojiPickerShowcase,
   "image-cropper": ImageCropperShowcase,
   reactions: ReactionsShowcase,
+  recap: RecapShowcase,
   form: FormShowcase,
   fader: FaderShowcase,
   funnel: FunnelShowcase,
