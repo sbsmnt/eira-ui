@@ -67,6 +67,7 @@ import { LabelShowcase } from "~/app/_components/label-showcase";
 import { LightboxShowcase } from "~/app/_components/lightbox-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { LogViewerShowcase } from "~/app/_components/log-viewer-showcase";
+import { MagneticButtonShowcase } from "~/app/_components/magnetic-button-showcase";
 import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
 import { MaskedInputShowcase } from "~/app/_components/masked-input-showcase";
 import { MentionInputShowcase } from "~/app/_components/mention-input-showcase";
@@ -96,6 +97,7 @@ import { RecapShowcase } from "~/app/_components/recap-showcase";
 import { ResizableShowcase } from "~/app/_components/resizable-showcase";
 import { RichTextEditorShowcase } from "~/app/_components/rich-text-editor-showcase";
 import { ScrollAreaShowcase } from "~/app/_components/scroll-area-showcase";
+import { ScrollRevealShowcase } from "~/app/_components/scroll-reveal-showcase";
 import { SegmentedBarShowcase } from "~/app/_components/segmented-bar-showcase";
 import { SelectShowcase } from "~/app/_components/select-showcase";
 import { SeparatorShowcase } from "~/app/_components/separator-showcase";
@@ -181,6 +183,7 @@ const showcases: Record<string, ComponentType> = {
   "copy-button": CopyButtonShowcase,
   "emoji-picker": EmojiPickerShowcase,
   "image-cropper": ImageCropperShowcase,
+  "magnetic-button": MagneticButtonShowcase,
   "onboarding-checklist": OnboardingChecklistShowcase,
   "page-header": PageHeaderShowcase,
   "pricing-table": PricingTableShowcase,
@@ -230,6 +233,7 @@ const showcases: Record<string, ComponentType> = {
   resizable: ResizableShowcase,
   "rich-text-editor": RichTextEditorShowcase,
   "scroll-area": ScrollAreaShowcase,
+  "scroll-reveal": ScrollRevealShowcase,
   "segmented-bar": SegmentedBarShowcase,
   select: SelectShowcase,
   separator: SeparatorShowcase,

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, type PanInfo } from "motion/react";
+import { AnimatePresence, motion, type PanInfo, useReducedMotionConfig } from "motion/react";
 import * as React from "react";
 import { flushSync } from "react-dom";
 import { duration, ease, spring } from "@/lib/motion";
@@ -19,6 +19,13 @@ import { cn } from "@/lib/utils";
  * Give every item a stable `key` (an id, not the index), so the list knows which one left.
  * With `onDismiss`, an item can be swiped sideways to remove it; keep a button for the same
  * action too, as swiping isn't available to everyone.
+ *
+ * For a feed that keeps moving, such as recent orders on a landing page, use <ListFeed>. It
+ * shows a few of its items, and every few seconds another arrives on top:
+ *
+ *   <ListFeed max={4} interval={2}>
+ *     {orders.map((order) => <ListItem key={order.id} effect="pop">…</ListItem>)}
+ *   </ListFeed>
  */
 
 type ListProps = React.ComponentProps<"ul"> & {
@@ -45,6 +52,8 @@ type ListItemProps = Omit<
   children?: React.ReactNode;
   /** Classes for the item's content box. `className` styles the outer `<li>`. */
   contentClassName?: string;
+  /** How it comes in: "grow" makes room for it, "pop" also springs it up in size. Default "grow". */
+  effect?: "grow" | "pop";
   /** Called when the item is swiped away. Enables swiping. */
   onDismiss?: () => void;
   /** Position in the list, for the staggered entrance with `animateOnMount`. */
@@ -56,12 +65,15 @@ const SWIPE_FRACTION = 0.4;
 function ListItem({
   className,
   contentClassName,
+  effect = "grow",
   onDismiss,
   index = 0,
   children,
   ...props
 }: ListItemProps) {
   const { stagger } = React.useContext(ListMountContext);
+  const pop = effect === "pop";
+  const delay = stagger ? Math.min(index, 10) * 0.04 : 0;
   const [swipedTo, setSwipedTo] = React.useState(0);
   const content = React.useRef<HTMLDivElement>(null);
 
@@ -86,7 +98,7 @@ function ListItem({
         transition: {
           height: spring.smooth,
           opacity: { duration: duration.base, ease: ease.smooth },
-          delay: stagger ? Math.min(index, 10) * 0.04 : 0,
+          delay,
         },
       }}
       exit={{
@@ -107,13 +119,16 @@ function ListItem({
         dragDirectionLock
         dragSnapToOrigin={!swipedTo}
         onDragEnd={onDismiss ? endSwipe : undefined}
+        initial={pop ? { scale: 0.7 } : undefined}
         animate={
           swipedTo
             ? {
                 x: `${swipedTo * 100}%`,
                 transition: { duration: duration.base, ease: ease.smooth },
               }
-            : undefined
+            : pop
+              ? { scale: 1, transition: { ...spring.snappy, delay } }
+              : undefined
         }
         style={onDismiss ? { touchAction: "pan-y" } : undefined}
         className={cn(onDismiss && "cursor-grab active:cursor-grabbing", contentClassName)}
@@ -124,4 +139,74 @@ function ListItem({
   );
 }
 
-export { List, ListItem, type ListItemProps, type ListProps };
+type ListFeedProps = Omit<ListProps, "animateOnMount"> & {
+  /** The feed's <ListItem>s, the newest first. Each needs a `key`. */
+  children: React.ReactNode;
+  /** How many show at once. Default 4. If they all fit, nothing moves. */
+  max?: number;
+  /** Seconds between arrivals. Default 2. */
+  interval?: number;
+  /** Holds it still, for a pause button. */
+  paused?: boolean;
+};
+
+/**
+ * A list that keeps moving: another item arrives on top as the oldest leaves, round and
+ * round. It waits while the pointer or the focus is in it, and while nobody can see it. With
+ * reduced motion it stays still.
+ */
+function ListFeed({
+  children,
+  max = 4,
+  interval = 2,
+  paused = false,
+  onPointerEnter,
+  onPointerLeave,
+  ...props
+}: ListFeedProps) {
+  const reduced = useReducedMotionConfig();
+  const list = React.useRef<HTMLUListElement>(null);
+  const hovered = React.useRef(false);
+  const [arrived, setArrived] = React.useState(0);
+  const items = React.Children.toArray(children).filter((item) => React.isValidElement(item));
+  const moving = !paused && !reduced && items.length > max;
+
+  React.useEffect(() => {
+    if (!moving) return;
+    const timer = setInterval(() => {
+      const element = list.current;
+      if (!element || hovered.current || element.contains(document.activeElement)) return;
+      const { top, bottom } = element.getBoundingClientRect();
+      // Animations stop in a hidden tab, so items would pile up there.
+      if (document.hidden || bottom < 0 || top > window.innerHeight) return;
+      setArrived((count) => count + 1);
+    }, interval * 1000);
+    return () => clearInterval(timer);
+  }, [moving, interval]);
+
+  return (
+    <List
+      ref={list}
+      data-feed=""
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event);
+        // A tap would otherwise leave it waiting until the next one elsewhere.
+        hovered.current = event.pointerType !== "touch";
+      }}
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event);
+        hovered.current = false;
+      }}
+      {...props}
+    >
+      {Array.from({ length: Math.min(max, items.length) }, (_, place) => {
+        // Counts down as items arrive, so each turn of an item has a key of its own.
+        const turn = items.length > max ? place - arrived : place;
+        const item = items[((turn % items.length) + items.length) % items.length];
+        return item && React.cloneElement(item, { key: turn });
+      })}
+    </List>
+  );
+}
+
+export { List, ListFeed, type ListFeedProps, ListItem, type ListItemProps, type ListProps };

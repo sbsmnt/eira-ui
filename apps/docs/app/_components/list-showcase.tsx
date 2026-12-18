@@ -3,9 +3,9 @@
 import { Button } from "@eira/ui/components/button";
 import { Checkbox } from "@eira/ui/components/checkbox";
 import { Input } from "@eira/ui/components/input";
-import { List, ListItem } from "@eira/ui/components/list";
+import { List, ListFeed, ListItem } from "@eira/ui/components/list";
 import { cn } from "@eira/ui/lib/utils";
-import { ArrowDownWideNarrow, Plus, Shuffle, X } from "lucide-react";
+import { ArrowDownWideNarrow, Pause, Play, Plus, Shuffle, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { Demo } from "~/app/_components/demo";
 
@@ -143,6 +143,52 @@ function ReorderDemo() {
   );
 }
 
+const orders = [
+  { id: "a", name: "Ines", what: "bought a stone mug", colour: "bg-chart-1" },
+  { id: "b", name: "Tom", what: "left five stars", colour: "bg-chart-2" },
+  { id: "c", name: "Mina", what: "joined from Oslo", colour: "bg-chart-3" },
+  { id: "d", name: "Joao", what: "ordered morning beans", colour: "bg-chart-4" },
+  { id: "e", name: "Aisha", what: "sent a gift card", colour: "bg-chart-5" },
+  { id: "f", name: "Leo", what: "came back for more", colour: "bg-chart-1" },
+];
+
+function FeedDemo() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <div className="grid w-full max-w-sm gap-3">
+      <ListFeed aria-label="Happening now" max={4} paused={paused} className="min-h-68">
+        {orders.map(({ id, name, what, colour }) => (
+          <ListItem key={id} effect="pop" contentClassName="pb-2.5">
+            <div className="flex items-center gap-3 rounded-xl border bg-surface p-3 text-sm">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "grid size-8 place-items-center rounded-full font-semibold text-white",
+                  colour,
+                )}
+              >
+                {name[0]}
+              </span>
+              <p>
+                <span className="font-medium">{name}</span>{" "}
+                <span className="text-muted-foreground">{what}</span>
+              </p>
+            </div>
+          </ListItem>
+        ))}
+      </ListFeed>
+      <Button
+        size="sm"
+        variant="outline"
+        className="justify-self-center"
+        onClick={() => setPaused(!paused)}
+      >
+        {paused ? <Play /> : <Pause />} {paused ? "Play" : "Pause"}
+      </Button>
+    </div>
+  );
+}
+
 export function ListShowcase() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
@@ -157,6 +203,13 @@ export function ListShowcase() {
         description="When the order changes, items glide to their new places. With animateOnMount, the first items arrive one after another."
       >
         <ReorderDemo />
+      </Demo>
+      <Demo
+        title="Live feed"
+        description="ListFeed keeps new items arriving on top. It waits while the pointer is over it."
+        className="flex justify-center"
+      >
+        <FeedDemo />
       </Demo>
     </div>
   );

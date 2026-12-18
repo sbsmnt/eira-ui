@@ -3194,4 +3194,9 @@ export const icons = {
     "console command shell log output",
     { default: "0:nudge x=1.5; 1:flash | The prompt leans in and its cursor blinks." },
   ],
+  magnet: [
+    "shapes",
+    "attract pull snap stick",
+    { default: "*:wiggle angle=10 | It quivers, as if something were pulling on it." },
+  ],
 };

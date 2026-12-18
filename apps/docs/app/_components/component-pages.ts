@@ -140,7 +140,6 @@ export const componentPages: ComponentPage[] = [
     title: "Cart drawer",
     description: "A shopping cart in a side panel, with quantities, undo and a total that rolls.",
     showcase: "cart-drawer-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "chart",
@@ -455,6 +454,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "log-viewer-showcase.tsx",
   },
   {
+    slug: "magnetic-button",
+    title: "Magnetic button",
+    description: "A button that leans towards the pointer as it comes near, and springs back.",
+    showcase: "magnetic-button-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "marquee",
     title: "Marquee",
     description:
@@ -579,7 +585,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Plans side by side, with a monthly and yearly switch and a table to compare them.",
     showcase: "pricing-table-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "progress",
@@ -648,6 +653,13 @@ export const componentPages: ComponentPage[] = [
     description:
       "A scrolling box with slim scrollbars that look the same everywhere, and soft fades at the edges.",
     showcase: "scroll-area-showcase.tsx",
+  },
+  {
+    slug: "scroll-reveal",
+    title: "Scroll reveal",
+    description: "Brings content in as you scroll to it, one after another if you like.",
+    showcase: "scroll-reveal-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "segmented-bar",

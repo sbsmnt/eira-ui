@@ -42,6 +42,7 @@ import { Crop } from "@eira/ui/components/icons/crop";
 import { Disc3 } from "@eira/ui/components/icons/disc-3";
 import { Drum } from "@eira/ui/components/icons/drum";
 import { Expand } from "@eira/ui/components/icons/expand";
+import { Eye } from "@eira/ui/components/icons/eye";
 import { FileDiff } from "@eira/ui/components/icons/file-diff";
 import { FolderKanban } from "@eira/ui/components/icons/folder-kanban";
 import { Footprints } from "@eira/ui/components/icons/footprints";
@@ -66,6 +67,7 @@ import { ListTree } from "@eira/ui/components/icons/list-tree";
 import { Loader } from "@eira/ui/components/icons/loader";
 import { LoaderCircle } from "@eira/ui/components/icons/loader-circle";
 import { Logs } from "@eira/ui/components/icons/logs";
+import { Magnet } from "@eira/ui/components/icons/magnet";
 import { MapPin } from "@eira/ui/components/icons/map-pin";
 import { Megaphone } from "@eira/ui/components/icons/megaphone";
 import { MessageSquare } from "@eira/ui/components/icons/message-square";
@@ -200,6 +202,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   lightbox: Images,
   list: ListChecks,
   "log-viewer": SquareTerminal,
+  "magnetic-button": Magnet,
   marquee: MoveHorizontal,
   "masked-input": Asterisk,
   "mention-input": AtSign,
@@ -229,6 +232,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   resizable: Columns3,
   "rich-text-editor": Pilcrow,
   "scroll-area": ScrollText,
+  "scroll-reveal": Eye,
   "segmented-bar": ChartBarStacked,
   select: ChevronsUpDown,
   separator: SeparatorHorizontal,

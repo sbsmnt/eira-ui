@@ -248,6 +248,7 @@ import { LockOpen as LockOpenIcon } from "@eira/ui/components/icons/lock-open";
 import { LogIn as LogInIcon } from "@eira/ui/components/icons/log-in";
 import { LogOut as LogOutIcon } from "@eira/ui/components/icons/log-out";
 import { Logs as LogsIcon } from "@eira/ui/components/icons/logs";
+import { Magnet as MagnetIcon } from "@eira/ui/components/icons/magnet";
 import { Mail as MailIcon } from "@eira/ui/components/icons/mail";
 import { MapIcon } from "@eira/ui/components/icons/map";
 import { MapPin as MapPinIcon } from "@eira/ui/components/icons/map-pin";
@@ -5038,6 +5039,16 @@ export const iconIndex: IconIndexEntry[] = [
     tags: ["console", "command", "shell", "log", "output"],
     animations: {
       default: "The prompt leans in and its cursor blinks.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "magnet",
+    Icon: MagnetIcon,
+    categories: ["shapes"],
+    tags: ["attract", "pull", "snap", "stick"],
+    animations: {
+      default: "It quivers, as if something were pulling on it.",
       draw: "Draws its strokes, one part after another.",
     },
   },

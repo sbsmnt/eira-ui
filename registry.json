@@ -622,7 +622,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "List whose items grow in, collapse out and glide when reordered, with optional swipe to remove.",
+      "description": "List whose items grow in, collapse out and glide when reordered, with swipe to remove and a live feed.",
       "dependencies": ["motion"],
       "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
       "files": [
@@ -2448,6 +2448,36 @@
           "path": "packages/ui/src/components/ui/cart-drawer.tsx",
           "type": "registry:ui",
           "target": "@ui/cart-drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-reveal",
+      "type": "registry:ui",
+      "title": "Scroll Reveal",
+      "description": "Brings content in as you scroll to it, with sixteen effects and groups that follow one another.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scroll-reveal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:ui",
+      "title": "Magnetic Button",
+      "description": "A button that leans towards the pointer and springs back, and a wrapper to do the same to anything.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/button"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/magnetic-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/magnetic-button.tsx"
         }
       ]
     },
@@ -5957,6 +5987,20 @@
           "path": "packages/ui/src/components/ui/icons/logs.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/logs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-magnet",
+      "type": "registry:ui",
+      "title": "Magnet icon",
+      "description": "Lucide magnet, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/magnet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/magnet.tsx"
         }
       ]
     },
