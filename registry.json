@@ -2181,6 +2181,51 @@
       ]
     },
     {
+      "name": "source-cards",
+      "type": "registry:ui",
+      "title": "Source Cards",
+      "description": "Citations that preview the passage behind a claim, linked to cards for an AI answer's sources in a row, grid, list or pill.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/hover-card",
+        "@eira/popover"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/source-cards.tsx",
+          "type": "registry:ui",
+          "target": "@ui/source-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "artifact-panel",
+      "type": "registry:ui",
+      "title": "Artifact Panel",
+      "description": "Resizable panel beside a chat for what the AI makes, with preview and code, versions, live writing and a sandboxed frame.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/code-block",
+        "@eira/copy-button",
+        "@eira/tabs",
+        "@eira/tooltip"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/artifact-panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/artifact-panel.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

@@ -832,6 +832,7 @@ type InlineOptions = {
   sources: ChatSource[];
   /** Wrap each word in a span that fades in when it first appears. */
   words: boolean;
+  renderCitation: NonNullable<ChatMarkdownProps["renderCitation"]>;
 };
 
 function renderWords(text: string, key: string, words: boolean): React.ReactNode {
@@ -896,8 +897,9 @@ function renderInline(text: string, key: string, options: InlineOptions): React.
       );
     } else if (citation !== undefined) {
       const number = Number(citation);
+      const source = options.sources[number - 1] as ChatSource;
       nodes.push(
-        <Citation key={id} number={number} source={options.sources[number - 1] as ChatSource} />,
+        <React.Fragment key={id}>{options.renderCitation({ number, source })}</React.Fragment>,
       );
     } else {
       nodes.push(whole);
@@ -962,7 +964,11 @@ type ChatMarkdownProps = Omit<React.ComponentProps<"div">, "children"> & {
   sources?: ChatSource[];
   /** Draws fenced code blocks, e.g. with CodeBlock. Defaults to a plain block with a copy button. */
   renderCode?: (props: { code: string; lang: string; streaming: boolean }) => React.ReactNode;
+  /** Draws [1] [2] markers, e.g. with SourceCitation. Defaults to a link with a small preview. */
+  renderCitation?: (props: { number: number; source: ChatSource }) => React.ReactNode;
 };
+
+const defaultCitation = (props: { number: number; source: ChatSource }) => <Citation {...props} />;
 
 /** Markdown written by a model, rendered as it streams in. */
 function ChatMarkdown({
@@ -970,13 +976,14 @@ function ChatMarkdown({
   streaming = false,
   sources = [],
   renderCode,
+  renderCitation = defaultCitation,
   className,
   ...props
 }: ChatMarkdownProps) {
   const reduced = useReducedMotionConfig();
   const source = streaming ? tidyTail(children) : children;
   const blocks = React.useMemo(() => parseBlocks(source), [source]);
-  const options: InlineOptions = { sources, words: streaming && !reduced };
+  const options: InlineOptions = { sources, words: streaming && !reduced, renderCitation };
   const renderBlock = renderCode ?? DefaultCode;
   const lastIndex = blocks.length - 1;
   const caret = streaming && <Caret />;

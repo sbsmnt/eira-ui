@@ -5,6 +5,7 @@ import { AccordionShowcase } from "~/app/_components/accordion-showcase";
 import { AddressAutocompleteShowcase } from "~/app/_components/address-autocomplete-showcase";
 import { AlertDialogShowcase } from "~/app/_components/alert-dialog-showcase";
 import { AlertShowcase } from "~/app/_components/alert-showcase";
+import { ArtifactPanelShowcase } from "~/app/_components/artifact-panel-showcase";
 import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
@@ -96,6 +97,7 @@ import { SignaturePadShowcase } from "~/app/_components/signature-pad-showcase";
 import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
 import { SliderShowcase } from "~/app/_components/slider-showcase";
 import { SortableListShowcase } from "~/app/_components/sortable-list-showcase";
+import { SourceCardsShowcase } from "~/app/_components/source-cards-showcase";
 import { SparklineShowcase } from "~/app/_components/sparkline-showcase";
 import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
 import { StatShowcase } from "~/app/_components/stat-showcase";
@@ -126,6 +128,7 @@ const showcases: Record<string, ComponentType> = {
   "address-autocomplete": AddressAutocompleteShowcase,
   alert: AlertShowcase,
   "alert-dialog": AlertDialogShowcase,
+  "artifact-panel": ArtifactPanelShowcase,
   "aspect-ratio": AspectRatioShowcase,
   avatar: AvatarShowcase,
   badge: BadgeShowcase,
@@ -217,6 +220,7 @@ const showcases: Record<string, ComponentType> = {
   skeleton: SkeletonShowcase,
   slider: SliderShowcase,
   "sortable-list": SortableListShowcase,
+  "source-cards": SourceCardsShowcase,
   sparkline: SparklineShowcase,
   spinner: SpinnerShowcase,
   stat: StatShowcase,

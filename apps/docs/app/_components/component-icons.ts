@@ -73,12 +73,14 @@ import { OctagonAlert } from "@eira/ui/components/icons/octagon-alert";
 import { PanelBottom } from "@eira/ui/components/icons/panel-bottom";
 import { PanelLeft } from "@eira/ui/components/icons/panel-left";
 import { PanelRight } from "@eira/ui/components/icons/panel-right";
+import { PanelRightOpen } from "@eira/ui/components/icons/panel-right-open";
 import { PanelTop } from "@eira/ui/components/icons/panel-top";
 import { PartyPopper } from "@eira/ui/components/icons/party-popper";
 import { PencilLine } from "@eira/ui/components/icons/pencil-line";
 import { Phone } from "@eira/ui/components/icons/phone";
 import { Pilcrow } from "@eira/ui/components/icons/pilcrow";
 import { Pipette } from "@eira/ui/components/icons/pipette";
+import { Quote } from "@eira/ui/components/icons/quote";
 import { Ratio } from "@eira/ui/components/icons/ratio";
 import { RectangleEllipsis } from "@eira/ui/components/icons/rectangle-ellipsis";
 import { RectangleHorizontal } from "@eira/ui/components/icons/rectangle-horizontal";
@@ -125,6 +127,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "address-autocomplete": MapPin,
   alert: TriangleAlert,
   "alert-dialog": OctagonAlert,
+  "artifact-panel": PanelRightOpen,
   "aspect-ratio": Ratio,
   avatar: CircleUser,
   badge: Tag,
@@ -216,6 +219,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   skeleton: LoaderCircle,
   slider: SlidersHorizontal,
   "sortable-list": ArrowUpDown,
+  "source-cards": Quote,
   sparkline: ChartSpline,
   spinner: Loader,
   stat: TrendingUp,

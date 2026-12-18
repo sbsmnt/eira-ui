@@ -43,6 +43,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "alert-dialog-showcase.tsx",
   },
   {
+    slug: "artifact-panel",
+    title: "Artifact panel",
+    description:
+      "A place beside the chat for the pages, documents and code an AI makes, with every version kept.",
+    showcase: "artifact-panel-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "aspect-ratio",
     title: "Aspect ratio",
     description: "Keeps media at a fixed shape as the width changes.",
@@ -453,7 +461,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A compact picker for the AI model that answers, with what each one costs and can do.",
     showcase: "model-selector-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "morphing-dialog",
@@ -647,6 +654,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "sortable-list-showcase.tsx",
   },
   {
+    slug: "source-cards",
+    title: "Source cards",
+    description: "Citations and cards that show where an AI's answer came from.",
+    showcase: "source-cards-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "sparkline",
     title: "Sparkline",
     description: "A tiny chart without axes, for showing a trend in a card or a table cell.",
@@ -744,7 +758,6 @@ export const componentPages: ComponentPage[] = [
     title: "Token usage",
     description: "How full an AI model's context window is, and what filled it.",
     showcase: "token-usage-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "tooltip",
@@ -793,7 +806,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A microphone button that opens into a live waveform and hands you the recording or its words.",
     showcase: "voice-input-showcase.tsx",
-    isNew: true,
   },
 ];
 
