@@ -837,7 +837,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Month grid for a day or a range with no date library: months slide, the selection slides between days, ranges fill as you point. Locale-aware.",
+      "description": "Month grid, one or several side by side, for a day or a range with no date library: months slide, the selection slides between days, ranges fill as you point. Locale-aware.",
       "dependencies": ["motion"],
       "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
       "files": [
@@ -852,7 +852,7 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
-      "description": "DatePicker and DateRangePicker: a field that opens a Calendar in a popover, with a clear button and form values as yyyy-mm-dd.",
+      "description": "DatePicker and DateRangePicker: a field that opens a Calendar in a popover, with a clear button, one-click preset ranges, two months side by side and form values as yyyy-mm-dd.",
       "dependencies": ["motion"],
       "registryDependencies": [
         "utils",
@@ -1454,13 +1454,12 @@
       "type": "registry:ui",
       "title": "Stat",
       "description": "A dashboard number with a label, a trend badge and a sparkline: the value rolls up and the line draws in when it scrolls into view, with skeletons while loading.",
-      "dependencies": ["motion"],
       "registryDependencies": [
         "utils",
         "@eira/theme",
-        "@eira/motion",
         "@eira/number-ticker",
-        "@eira/skeleton"
+        "@eira/skeleton",
+        "@eira/sparkline"
       ],
       "files": [
         {
@@ -1980,6 +1979,100 @@
           "path": "packages/ui/src/components/ui/virtual-list.tsx",
           "type": "registry:ui",
           "target": "@ui/virtual-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "currency-input",
+      "type": "registry:ui",
+      "title": "Currency Input",
+      "description": "Field for an amount of money: groups thousands as you type, puts the symbol where the language puts it, and gives the amount as a number and in whole cents.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/field",
+        "@eira/input-group"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/currency-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/currency-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi Select",
+      "description": "Searchable list to pick several options from, each shown as a chip. Has a limit, folds long selections into a count, and stays fast with thousands of options.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/combobox",
+        "@eira/field",
+        "@eira/popover"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/multi-select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/multi-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "address-autocomplete",
+      "type": "registry:ui",
+      "title": "Address Autocomplete",
+      "description": "Field that suggests addresses as you type from any service you plug in. Waits for pauses, cancels old requests, remembers answers and recovers from errors.",
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/combobox",
+        "@eira/field",
+        "@eira/input-group",
+        "@eira/popover",
+        "@eira/spinner"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/address-autocomplete.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-autocomplete.tsx"
+        }
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "JSON Viewer",
+      "description": "Data as a tree to fold, search and copy from, with paths to each value. Keyboard friendly, and fast with tens of thousands of rows.",
+      "registryDependencies": ["utils", "@eira/theme", "@eira/copy-button", "@eira/virtual-list"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/json-viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/json-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "Small line, area or bar chart without axes, for a card or a table cell. Draws itself in, moves to new data and can show each value.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sparkline.tsx"
         }
       ]
     },
@@ -2731,6 +2824,20 @@
           "path": "packages/ui/src/components/ui/icons/boxes.tsx",
           "type": "registry:ui",
           "target": "@ui/icons/boxes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-braces",
+      "type": "registry:ui",
+      "title": "Braces icon",
+      "description": "Lucide braces, animated.",
+      "registryDependencies": ["@eira/animated-icon"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icons/braces.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icons/braces.tsx"
         }
       ]
     },

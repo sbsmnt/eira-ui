@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
  * Months slide in from the side you're heading to, the selected day's circle slides to the
  * new day, and a range fills in as you point at its end. The arrow keys move by day and
  * week, Page Up and Page Down by month (with Shift, by year), Home and End to the week's ends.
+ * Pass `months={2}` to show two months side by side, which helps with ranges.
  *
  * Month and weekday names follow `locale` ("en-US" unless you pass one), and so does the
  * first day of the week, unless you set `weekStartsOn`.
@@ -38,6 +39,9 @@ const sameDay = (a?: Date | null, b?: Date | null) =>
   !!a && !!b && startOfDay(a).getTime() === startOfDay(b).getTime();
 const sameMonth = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
+/** Whole months from one date's month to another's. */
+const monthsBetween = (a: Date, b: Date) =>
+  (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth();
 const monthKey = (date: Date) => `${date.getFullYear()}-${date.getMonth()}`;
 const dayKey = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -75,6 +79,8 @@ type CalendarProps = Omit<React.ComponentProps<"div">, "onSelect" | "defaultValu
     month?: Date;
     defaultMonth?: Date;
     onMonthChange?: (month: Date) => void;
+    /** How many months to show, starting with `month`. Default 1. */
+    months?: number;
     /** Days before this can't be picked, and months before it can't be shown. */
     minDate?: Date;
     maxDate?: Date;
@@ -84,7 +90,10 @@ type CalendarProps = Omit<React.ComponentProps<"div">, "onSelect" | "defaultValu
     weekStartsOn?: number;
     /** A BCP 47 tag such as "pt-PT", for month and weekday names. */
     locale?: string;
-    /** Show the days of the months before and after, dimmed, to fill the weeks. */
+    /**
+     * Show the days of the months before and after, dimmed, to fill the weeks. On by default
+     * for a single month. With more, the same day would show twice.
+     */
     showOutsideDays?: boolean;
   };
 
@@ -97,12 +106,13 @@ function Calendar(props: CalendarProps) {
     month: monthProp,
     defaultMonth,
     onMonthChange,
+    months = 1,
     minDate,
     maxDate,
     disabled,
     weekStartsOn,
     locale = "en-US",
-    showOutsideDays = true,
+    showOutsideDays = months === 1,
     className,
     onKeyDown,
     ...rest
@@ -116,9 +126,15 @@ function Calendar(props: CalendarProps) {
   const single = range ? null : ((selected as Date | null | undefined) ?? null);
   const span = range ? ((selected as DateRange | undefined) ?? {}) : {};
 
-  const initialMonth = startOfMonth(
-    defaultMonth ?? monthProp ?? single ?? span.from ?? minDate ?? new Date(),
-  );
+  const [initialMonth] = React.useState(() => {
+    const wanted = startOfMonth(
+      defaultMonth ?? monthProp ?? single ?? span.from ?? minDate ?? new Date(),
+    );
+    if (!maxDate || months === 1) return wanted;
+    // Don't spend a place on months past maxDate.
+    const latest = addMonths(startOfMonth(maxDate), 1 - months);
+    return wanted > latest ? latest : wanted;
+  });
   const [uncontrolledMonth, setUncontrolledMonth] = React.useState(initialMonth);
   const month = monthProp ? startOfMonth(monthProp) : uncontrolledMonth;
   const [direction, setDirection] = React.useState(0);
@@ -126,7 +142,12 @@ function Calendar(props: CalendarProps) {
   // nudged inside minDate and maxDate.
   const [focusDate, setFocusDate] = React.useState<Date>(() => {
     const now = startOfDay(new Date());
-    let start = single ?? span.from ?? (sameMonth(now, initialMonth) ? now : initialMonth);
+    let start =
+      single ??
+      span.from ??
+      (monthsBetween(initialMonth, now) >= 0 && monthsBetween(initialMonth, now) < months
+        ? now
+        : initialMonth);
     if (minDate && start < startOfDay(minDate)) start = startOfDay(minDate);
     if (maxDate && start > startOfDay(maxDate)) start = startOfDay(maxDate);
     return start;
@@ -165,11 +186,22 @@ function Calendar(props: CalendarProps) {
     onMonthChange?.(target);
   }
 
+  const inView = (date: Date) => {
+    const offset = monthsBetween(month, date);
+    return offset >= 0 && offset < months;
+  };
+
+  /** Brings a day's month into view, moving no further than needed. */
+  function reveal(date: Date) {
+    if (inView(date)) return;
+    showMonth(date < month ? date : addMonths(startOfMonth(date), 1 - months));
+  }
+
   function moveFocus(next: Date) {
     if (min && next < min) next = min;
     if (max && next > max) next = max;
     setFocusDate(next);
-    showMonth(next);
+    reveal(next);
     shouldFocus.current = true;
   }
 
@@ -185,7 +217,7 @@ function Calendar(props: CalendarProps) {
   function choose(date: Date) {
     if (isDisabled(date)) return;
     setFocusDate(date);
-    if (!sameMonth(date, month)) showMonth(date);
+    reveal(date);
     if (!range) {
       if (selectedProp === undefined) setUncontrolledSelected(date);
       (onSelect as SingleProps["onSelect"])?.(date);
@@ -207,22 +239,27 @@ function Calendar(props: CalendarProps) {
   const bandTo =
     span.to ?? (previewEnd && span.from && previewEnd > span.from ? previewEnd : span.from);
 
-  const firstShown = addDays(month, -((month.getDay() - firstWeekday + 7) % 7));
-  const weeks = Array.from({ length: 6 }, (_, week) =>
-    Array.from({ length: 7 }, (_, day) => addDays(firstShown, week * 7 + day)),
-  );
-  const weekdays = weeks[0] ?? [];
-  const focusInMonth = sameMonth(focusDate, month) ? focusDate : month;
+  const shown = Array.from({ length: months }, (_, index) => {
+    const first = addMonths(month, index);
+    const firstDay = addDays(first, -((first.getDay() - firstWeekday + 7) % 7));
+    return {
+      first,
+      weeks: Array.from({ length: 6 }, (_, week) =>
+        Array.from({ length: 7 }, (_, day) => addDays(firstDay, week * 7 + day)),
+      ),
+    };
+  });
+  const focusInView = inView(focusDate) ? focusDate : month;
 
   const canGoBack = !min || startOfMonth(min) < month;
-  const canGoForward = !max || startOfMonth(max) > month;
+  const canGoForward = !max || startOfMonth(max) > addMonths(month, months - 1);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
     const target = event.target as HTMLElement;
     if (!target.dataset.day) return;
-    const from = focusInMonth;
+    const from = focusInView;
     const moves: Record<string, () => Date> = {
       ArrowLeft: () => addDays(from, -1),
       ArrowRight: () => addDays(from, 1),
@@ -251,13 +288,13 @@ function Calendar(props: CalendarProps) {
       onKeyDown={handleKeyDown}
       {...rest}
     >
-      <div className="flex items-center justify-between gap-2">
+      <div ref={grid} className="relative">
         <button
           type="button"
           aria-label="Previous month"
           disabled={!canGoBack}
           onClick={() => showMonth(addMonths(month, -1))}
-          className={navButton}
+          className={cn(navButton, "absolute top-0 left-0 z-10")}
         >
           <svg
             aria-hidden="true"
@@ -272,29 +309,12 @@ function Calendar(props: CalendarProps) {
             <path d="m10 4-4 4 4 4" />
           </svg>
         </button>
-        <div className="relative grid flex-1 place-items-center overflow-hidden">
-          <AnimatePresence initial={false} mode="popLayout" custom={direction}>
-            <motion.span
-              key={monthKey(month)}
-              id={captionId}
-              aria-live="polite"
-              custom={direction}
-              variants={slide(8)}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              className="text-sm font-medium"
-            >
-              {formats.caption.format(month)}
-            </motion.span>
-          </AnimatePresence>
-        </div>
         <button
           type="button"
           aria-label="Next month"
           disabled={!canGoForward}
           onClick={() => showMonth(addMonths(month, 1))}
-          className={navButton}
+          className={cn(navButton, "absolute top-0 right-0 z-10")}
         >
           <svg
             aria-hidden="true"
@@ -309,142 +329,177 @@ function Calendar(props: CalendarProps) {
             <path d="m6 4 4 4-4 4" />
           </svg>
         </button>
-      </div>
-
-      <div ref={grid} role="grid" aria-labelledby={captionId} className="grid gap-1">
-        <div role="row" className="grid grid-cols-7">
-          {weekdays.map((date) => (
-            <span
-              key={date.getDay()}
-              role="columnheader"
-              aria-label={formats.weekdayLong.format(date)}
-              className="flex h-8 items-center justify-center text-xs font-normal text-muted-foreground"
-            >
-              {formats.weekday.format(date).slice(0, 2)}
-            </span>
-          ))}
-        </div>
-        <div className="relative overflow-hidden">
-          <AnimatePresence initial={false} mode="popLayout" custom={direction}>
-            <motion.div
-              key={monthKey(month)}
-              custom={direction}
-              variants={slide(24)}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              role="rowgroup"
-              className="grid gap-1"
-              onMouseLeave={() => setHovered(null)}
-            >
-              <LayoutGroup id={`${captionId}-${monthKey(month)}`}>
-                {weeks.map((week) => (
-                  <div key={dayKey(week[0] as Date)} role="row" className="grid grid-cols-7">
-                    {week.map((date, column) => {
-                      const outside = !sameMonth(date, month);
-                      if (outside && !showOutsideDays) {
-                        return <div key={dayKey(date)} role="gridcell" className="size-9" />;
-                      }
-                      const off = isDisabled(date);
-                      const isToday = sameDay(date, today);
-                      const isStart = range && sameDay(date, bandFrom);
-                      const isEnd = range && sameDay(date, bandTo);
-                      const inBand =
-                        range && !!bandFrom && !!bandTo && date >= bandFrom && date <= bandTo;
-                      const isSelected = range
-                        ? (sameDay(date, span.from) || sameDay(date, span.to)) && !outside
-                        : sameDay(date, single) && !outside;
-                      const isPreviewEnd = range && sameDay(date, previewEnd) && !isSelected;
-                      const focusable = !outside && sameDay(date, focusInMonth);
-                      const singleDayBand = sameDay(bandFrom, bandTo);
-
-                      return (
-                        <div
-                          key={dayKey(date)}
-                          role="gridcell"
-                          aria-selected={isSelected || (inBand && !outside) || undefined}
-                          className="relative flex h-9 items-center justify-center"
-                        >
-                          {inBand && !outside && !singleDayBand && (
-                            <span
-                              aria-hidden="true"
-                              className={cn(
-                                "absolute inset-y-0 bg-accent transition-opacity duration-(--duration-fast) starting:opacity-0",
-                                isStart
-                                  ? "right-0 left-1/2"
-                                  : isEnd
-                                    ? "right-1/2 left-0"
-                                    : "inset-x-0",
-                                !isStart && column === 0 && "rounded-l-md",
-                                !isEnd && column === 6 && "rounded-r-md",
-                                !previewEnd || span.to ? "" : "bg-accent/60",
-                              )}
-                            />
-                          )}
-                          <button
-                            type="button"
-                            data-day={dayKey(date)}
-                            data-outside={outside || undefined}
-                            data-today={isToday || undefined}
-                            tabIndex={focusable ? 0 : -1}
-                            aria-label={formats.day.format(date)}
-                            aria-current={isToday ? "date" : undefined}
-                            aria-disabled={off || undefined}
-                            onClick={() => choose(date)}
-                            onMouseEnter={() => range && setHovered(date)}
-                            onFocus={() => {
-                              if (!outside) setFocusDate(date);
-                            }}
-                            className={cn(
-                              "relative inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-sm tabular-nums outline-none",
-                              "transition-colors duration-(--duration-fast) ease-(--ease-smooth)",
-                              "hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring",
-                              outside && "text-muted-foreground/50",
-                              isToday && !isSelected && "font-semibold text-primary",
-                              off && "pointer-events-none text-muted-foreground/40 line-through",
-                              isSelected &&
-                                "text-primary-foreground hover:bg-transparent hover:text-primary-foreground",
-                              isPreviewEnd && "ring-1 ring-ring ring-inset",
-                            )}
+        <div className="flex flex-col gap-6 sm:flex-row">
+          {shown.map(({ first, weeks }, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: each place stays put while months slide through it
+            <div key={index} className="grid gap-3">
+              <div className="relative mx-9 grid h-8 place-items-center overflow-hidden">
+                <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+                  <motion.span
+                    key={monthKey(first)}
+                    id={`${captionId}-${index}`}
+                    aria-live="polite"
+                    custom={direction}
+                    variants={slide(8)}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    className="text-sm font-medium"
+                  >
+                    {formats.caption.format(first)}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+              <div role="grid" aria-labelledby={`${captionId}-${index}`} className="grid gap-1">
+                <div role="row" className="grid grid-cols-7">
+                  {weeks[0]?.map((date) => (
+                    <span
+                      key={date.getDay()}
+                      role="columnheader"
+                      aria-label={formats.weekdayLong.format(date)}
+                      className="flex h-8 items-center justify-center text-xs font-normal text-muted-foreground"
+                    >
+                      {formats.weekday.format(date).slice(0, 2)}
+                    </span>
+                  ))}
+                </div>
+                <div className="relative overflow-hidden">
+                  <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+                    <motion.div
+                      key={monthKey(first)}
+                      custom={direction}
+                      variants={slide(24)}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      role="rowgroup"
+                      className="grid gap-1"
+                      onMouseLeave={() => setHovered(null)}
+                    >
+                      <LayoutGroup id={`${captionId}-${index}-${monthKey(first)}`}>
+                        {weeks.map((week) => (
+                          <div
+                            key={dayKey(week[0] as Date)}
+                            role="row"
+                            className="grid grid-cols-7"
                           >
-                            {isSelected &&
-                              (range ? (
-                                <motion.span
-                                  aria-hidden="true"
-                                  initial={{ scale: 0.6, opacity: 0 }}
-                                  animate={{ scale: 1, opacity: 1 }}
-                                  transition={spring.bouncy}
-                                  className="absolute inset-0 rounded-md bg-primary"
-                                />
-                              ) : (
-                                <motion.span
-                                  aria-hidden="true"
-                                  layoutId="calendar-selected"
-                                  transition={spring.snappy}
-                                  className="absolute inset-0 rounded-md bg-primary shadow-sm"
-                                />
-                              ))}
-                            <span className="relative">
-                              {formats.number.format(date.getDate())}
-                            </span>
-                            {isToday && (
-                              <span
-                                aria-hidden="true"
-                                className={cn(
-                                  "absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full",
-                                  isSelected ? "bg-primary-foreground" : "bg-primary",
-                                )}
-                              />
-                            )}
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                ))}
-              </LayoutGroup>
-            </motion.div>
-          </AnimatePresence>
+                            {week.map((date, column) => {
+                              const outside = !sameMonth(date, first);
+                              if (outside && !showOutsideDays) {
+                                return (
+                                  <div key={dayKey(date)} role="gridcell" className="size-9" />
+                                );
+                              }
+                              const off = isDisabled(date);
+                              const isToday = sameDay(date, today);
+                              const isStart = range && sameDay(date, bandFrom);
+                              const isEnd = range && sameDay(date, bandTo);
+                              const inBand =
+                                range &&
+                                !!bandFrom &&
+                                !!bandTo &&
+                                date >= bandFrom &&
+                                date <= bandTo;
+                              const isSelected = range
+                                ? (sameDay(date, span.from) || sameDay(date, span.to)) && !outside
+                                : sameDay(date, single) && !outside;
+                              const isPreviewEnd =
+                                range && sameDay(date, previewEnd) && !isSelected;
+                              const focusable = !outside && sameDay(date, focusInView);
+                              const singleDayBand = sameDay(bandFrom, bandTo);
+
+                              return (
+                                <div
+                                  key={dayKey(date)}
+                                  role="gridcell"
+                                  aria-selected={isSelected || (inBand && !outside) || undefined}
+                                  className="relative flex h-9 items-center justify-center"
+                                >
+                                  {inBand && !outside && !singleDayBand && (
+                                    <span
+                                      aria-hidden="true"
+                                      className={cn(
+                                        "absolute inset-y-0 bg-accent transition-opacity duration-(--duration-fast) starting:opacity-0",
+                                        isStart
+                                          ? "right-0 left-1/2"
+                                          : isEnd
+                                            ? "right-1/2 left-0"
+                                            : "inset-x-0",
+                                        !isStart && column === 0 && "rounded-l-md",
+                                        !isEnd && column === 6 && "rounded-r-md",
+                                        !previewEnd || span.to ? "" : "bg-accent/60",
+                                      )}
+                                    />
+                                  )}
+                                  <button
+                                    type="button"
+                                    data-day={dayKey(date)}
+                                    data-outside={outside || undefined}
+                                    data-today={isToday || undefined}
+                                    tabIndex={focusable ? 0 : -1}
+                                    aria-label={formats.day.format(date)}
+                                    aria-current={isToday ? "date" : undefined}
+                                    aria-disabled={off || undefined}
+                                    onClick={() => choose(date)}
+                                    onMouseEnter={() => range && setHovered(date)}
+                                    onFocus={() => {
+                                      if (!outside) setFocusDate(date);
+                                    }}
+                                    className={cn(
+                                      "relative inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-sm tabular-nums outline-none",
+                                      "transition-colors duration-(--duration-fast) ease-(--ease-smooth)",
+                                      "hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring",
+                                      outside && "text-muted-foreground/50",
+                                      isToday && !isSelected && "font-semibold text-primary",
+                                      off &&
+                                        "pointer-events-none text-muted-foreground/40 line-through",
+                                      isSelected &&
+                                        "text-primary-foreground hover:bg-transparent hover:text-primary-foreground",
+                                      isPreviewEnd && "ring-1 ring-ring ring-inset",
+                                    )}
+                                  >
+                                    {isSelected &&
+                                      (range ? (
+                                        <motion.span
+                                          aria-hidden="true"
+                                          initial={{ scale: 0.6, opacity: 0 }}
+                                          animate={{ scale: 1, opacity: 1 }}
+                                          transition={spring.bouncy}
+                                          className="absolute inset-0 rounded-md bg-primary"
+                                        />
+                                      ) : (
+                                        <motion.span
+                                          aria-hidden="true"
+                                          layoutId="calendar-selected"
+                                          transition={spring.snappy}
+                                          className="absolute inset-0 rounded-md bg-primary shadow-sm"
+                                        />
+                                      ))}
+                                    <span className="relative">
+                                      {formats.number.format(date.getDate())}
+                                    </span>
+                                    {isToday && (
+                                      <span
+                                        aria-hidden="true"
+                                        className={cn(
+                                          "absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full",
+                                          isSelected ? "bg-primary-foreground" : "bg-primary",
+                                        )}
+                                      />
+                                    )}
+                                  </button>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ))}
+                      </LayoutGroup>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

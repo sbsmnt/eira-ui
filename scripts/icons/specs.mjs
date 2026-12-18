@@ -3171,4 +3171,9 @@ export const icons = {
         "0,1:bounce y=-1.5; 2,3:bounce y=-1.5 delay=0.12; 4:trace delay=0.2 | The letters hop, then are underlined.",
     },
   ],
+  braces: [
+    "text development",
+    "json code object curly data",
+    { default: "0:nudge x=-1.5; 1:nudge x=1.5 | The braces spring apart to make room." },
+  ],
 };

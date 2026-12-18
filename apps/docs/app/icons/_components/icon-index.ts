@@ -51,6 +51,7 @@ import { Bot as BotIcon } from "@eira/ui/components/icons/bot";
 import { BotMessageSquare as BotMessageSquareIcon } from "@eira/ui/components/icons/bot-message-square";
 import { Box as BoxIcon } from "@eira/ui/components/icons/box";
 import { Boxes as BoxesIcon } from "@eira/ui/components/icons/boxes";
+import { Braces as BracesIcon } from "@eira/ui/components/icons/braces";
 import { Brain as BrainIcon } from "@eira/ui/components/icons/brain";
 import { BrainCircuit as BrainCircuitIcon } from "@eira/ui/components/icons/brain-circuit";
 import { Briefcase as BriefcaseIcon } from "@eira/ui/components/icons/briefcase";
@@ -4994,6 +4995,16 @@ export const iconIndex: IconIndexEntry[] = [
     tags: ["word", "match", "letters", "search"],
     animations: {
       default: "The letters hop, then are underlined.",
+      draw: "Draws its strokes, one part after another.",
+    },
+  },
+  {
+    name: "braces",
+    Icon: BracesIcon,
+    categories: ["text", "development"],
+    tags: ["json", "code", "object", "curly", "data"],
+    animations: {
+      default: "The braces spring apart to make room.",
       draw: "Draws its strokes, one part after another.",
     },
   },

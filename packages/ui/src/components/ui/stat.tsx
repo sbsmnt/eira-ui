@@ -1,10 +1,9 @@
 "use client";
 
-import { motion, useReducedMotionConfig } from "motion/react";
 import * as React from "react";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { Skeleton } from "@/components/ui/skeleton";
-import { duration, ease } from "@/lib/motion";
+import { Sparkline } from "@/components/ui/sparkline";
 import { cn } from "@/lib/utils";
 
 /**
@@ -67,78 +66,6 @@ function useSeen(ref: React.RefObject<Element | null>) {
     return () => observer.disconnect();
   }, [ref]);
   return seen;
-}
-
-function Sparkline({ data, good, seen }: { data: number[]; good: boolean | null; seen: boolean }) {
-  const reduced = Boolean(useReducedMotionConfig());
-  const gradient = React.useId();
-  const width = 120;
-  const height = 36;
-  const min = Math.min(...data);
-  const max = Math.max(...data);
-  const span = max - min || 1;
-  const points = data.map((point, at) => ({
-    x: data.length === 1 ? width : (at / (data.length - 1)) * width,
-    // A little room top and bottom, so the line and its dot aren't clipped.
-    y: 4 + (1 - (point - min) / span) * (height - 8),
-  }));
-  const line = points
-    .map((p, at) => `${at ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-    .join(" ");
-  const area = `${line} L${width} ${height} L0 ${height} Z`;
-  const last = points[points.length - 1];
-  const tone = good === null ? "text-primary" : good ? "text-emerald-500" : "text-destructive";
-  const draw = reduced ? { duration: 0 } : { duration: 1, ease: ease.smooth };
-
-  return (
-    <div className={cn("relative h-9 w-full", tone)}>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="size-full overflow-visible"
-      >
-        <defs>
-          <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="currentColor" stopOpacity="0.25" />
-            <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <motion.path
-          d={area}
-          fill={`url(#${gradient})`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: seen ? 1 : 0 }}
-          transition={reduced ? { duration: 0 } : { duration: duration.slow, delay: 0.5 }}
-        />
-        <motion.path
-          d={line}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: seen ? 1 : 0 }}
-          transition={draw}
-        />
-      </svg>
-      {/* The dot sits outside the stretched SVG, so it stays round at any width. */}
-      {last && (
-        <motion.span
-          aria-hidden="true"
-          className="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-current"
-          style={{ left: `${(last.x / width) * 100}%`, top: `${(last.y / height) * 100}%` }}
-          initial={{ scale: 0 }}
-          animate={{ scale: seen ? 1 : 0 }}
-          transition={
-            reduced ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 18, delay: 0.9 }
-          }
-        />
-      )}
-    </div>
-  );
 }
 
 function Stat({
@@ -244,7 +171,11 @@ function Stat({
 
       {data && data.length > 0 && (
         <Skeleton loading={loading} className="h-9 w-full">
-          <Sparkline data={data} good={good} seen={ready} />
+          <Sparkline
+            data={data}
+            tone={good === null ? "primary" : good ? "positive" : "negative"}
+            ready={ready}
+          />
         </Skeleton>
       )}
     </div>

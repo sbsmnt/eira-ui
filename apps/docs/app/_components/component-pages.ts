@@ -23,6 +23,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "accordion-showcase.tsx",
   },
   {
+    slug: "address-autocomplete",
+    title: "Address autocomplete",
+    description:
+      "A field that suggests addresses as you type, from any address service you plug in.",
+    showcase: "address-autocomplete-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "alert",
     title: "Alert",
     description:
@@ -189,6 +197,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "copy-button-showcase.tsx",
   },
   {
+    slug: "currency-input",
+    title: "Currency input",
+    description:
+      "A field for money that groups the thousands as you type and puts the symbol in the right place.",
+    showcase: "currency-input-showcase.tsx",
+  },
+  {
     slug: "data-table",
     title: "Data table",
     description: "Records to search, sort, filter, select and page through.",
@@ -197,7 +212,8 @@ export const componentPages: ComponentPage[] = [
   {
     slug: "date-picker",
     title: "Date picker",
-    description: "A field that opens a calendar to pick a date or a range of dates.",
+    description:
+      "A field that opens a calendar to pick a date or a range of dates, with presets if you like.",
     showcase: "date-picker-showcase.tsx",
   },
   {
@@ -342,6 +358,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "item-showcase.tsx",
   },
   {
+    slug: "json-viewer",
+    title: "JSON viewer",
+    description: "Data as a tree you can fold, search and copy from, such as an API response.",
+    showcase: "json-viewer-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "kanban",
     title: "Kanban",
     description: "A board of columns whose cards people drag along, from to do to done.",
@@ -393,7 +416,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A text field that puts the punctuation in for you: dates, card numbers, reference codes.",
     showcase: "masked-input-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "mention-input",
@@ -414,6 +436,12 @@ export const componentPages: ComponentPage[] = [
     description:
       "A card that grows into a dialog, its picture and title travelling into place, then plays back into the card when closed.",
     showcase: "morphing-dialog-showcase.tsx",
+  },
+  {
+    slug: "multi-select",
+    title: "Multi select",
+    description: "A searchable list to pick several options from, each shown as a chip.",
+    showcase: "multi-select-showcase.tsx",
   },
   {
     slug: "navigation-menu",
@@ -465,7 +493,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A phone number field with a country picker, formatted the way each country writes its numbers.",
     showcase: "phone-input-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "popover",
@@ -595,6 +622,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "sortable-list-showcase.tsx",
   },
   {
+    slug: "sparkline",
+    title: "Sparkline",
+    description: "A tiny chart without axes, for showing a trend in a card or a table cell.",
+    showcase: "sparkline-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "spinner",
     title: "Spinner",
     description: "Shows that something is loading when you can't say how long it will take.",
@@ -721,7 +755,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A list that scrolls smoothly through tens of thousands of rows, by drawing only the ones in view.",
     showcase: "virtual-list-showcase.tsx",
-    isNew: true,
   },
 ];
 

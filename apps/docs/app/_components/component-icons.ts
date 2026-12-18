@@ -4,18 +4,21 @@ import { AppWindowMac } from "@eira/ui/components/icons/app-window-mac";
 import { ArrowUpDown } from "@eira/ui/components/icons/arrow-up-down";
 import { Asterisk } from "@eira/ui/components/icons/asterisk";
 import { AtSign } from "@eira/ui/components/icons/at-sign";
+import { Banknote } from "@eira/ui/components/icons/banknote";
 import { Bell } from "@eira/ui/components/icons/bell";
 import { BellRing } from "@eira/ui/components/icons/bell-ring";
 import { Binary } from "@eira/ui/components/icons/binary";
 import { Bold } from "@eira/ui/components/icons/bold";
 import { BookOpenText } from "@eira/ui/components/icons/book-open-text";
 import { BotMessageSquare } from "@eira/ui/components/icons/bot-message-square";
+import { Braces } from "@eira/ui/components/icons/braces";
 import { Calendar } from "@eira/ui/components/icons/calendar";
 import { CalendarClock } from "@eira/ui/components/icons/calendar-clock";
 import { CalendarDays } from "@eira/ui/components/icons/calendar-days";
 import { ChartBarDecreasing } from "@eira/ui/components/icons/chart-bar-decreasing";
 import { ChartBarStacked } from "@eira/ui/components/icons/chart-bar-stacked";
 import { ChartColumn } from "@eira/ui/components/icons/chart-column";
+import { ChartSpline } from "@eira/ui/components/icons/chart-spline";
 import { ChevronsDownUp } from "@eira/ui/components/icons/chevrons-down-up";
 import { ChevronsRight } from "@eira/ui/components/icons/chevrons-right";
 import { ChevronsUpDown } from "@eira/ui/components/icons/chevrons-up-down";
@@ -50,10 +53,12 @@ import { LayoutDashboard } from "@eira/ui/components/icons/layout-dashboard";
 import { ListChecks } from "@eira/ui/components/icons/list-checks";
 import { ListFilter } from "@eira/ui/components/icons/list-filter";
 import { ListOrdered } from "@eira/ui/components/icons/list-ordered";
+import { ListTodo } from "@eira/ui/components/icons/list-todo";
 import { ListTree } from "@eira/ui/components/icons/list-tree";
 import { Loader } from "@eira/ui/components/icons/loader";
 import { LoaderCircle } from "@eira/ui/components/icons/loader-circle";
 import { Logs } from "@eira/ui/components/icons/logs";
+import { MapPin } from "@eira/ui/components/icons/map-pin";
 import { MessageSquare } from "@eira/ui/components/icons/message-square";
 import { MessageSquareText } from "@eira/ui/components/icons/message-square-text";
 import { MessagesSquare } from "@eira/ui/components/icons/messages-square";
@@ -111,6 +116,7 @@ import { Workflow } from "@eira/ui/components/icons/workflow";
  */
 export const componentIcons: Record<string, AnimatedIcon> = {
   accordion: ChevronsDownUp,
+  "address-autocomplete": MapPin,
   alert: TriangleAlert,
   "alert-dialog": OctagonAlert,
   "aspect-ratio": Ratio,
@@ -136,6 +142,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   confetti: PartyPopper,
   "context-menu": SquareMousePointer,
   "copy-button": Copy,
+  "currency-input": Banknote,
   "data-table": Sheet,
   "date-picker": CalendarDays,
   dialog: SquareStack,
@@ -159,6 +166,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   input: TextCursorInput,
   "input-group": RectangleHorizontal,
   item: Rows3,
+  "json-viewer": Braces,
   kanban: SquareKanban,
   kbd: Keyboard,
   knob: Disc3,
@@ -170,6 +178,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "mention-input": AtSign,
   menubar: AppWindow,
   "morphing-dialog": Expand,
+  "multi-select": ListTodo,
   "navigation-menu": PanelTop,
   "notification-center": Bell,
   "number-input": Hash,
@@ -197,6 +206,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   skeleton: LoaderCircle,
   slider: SlidersHorizontal,
   "sortable-list": ArrowUpDown,
+  sparkline: ChartSpline,
   spinner: Loader,
   stat: TrendingUp,
   "step-sequencer": Drum,

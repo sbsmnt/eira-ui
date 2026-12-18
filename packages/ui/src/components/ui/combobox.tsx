@@ -72,7 +72,8 @@ function textOf(option: ComboboxOption) {
   return text;
 }
 
-const defaultFilter = (option: ComboboxOption, query: string) =>
+/** A search of label and description that ignores case and accents. */
+const comboboxFilter = (option: ComboboxOption, query: string) =>
   textOf(option).includes(normalise(query.trim()));
 
 /** More matches than this, and only the options in view are drawn. */
@@ -100,7 +101,7 @@ function VirtualOptions({
   const { rows, before, after, measure, virtualizer } = useVirtualRows({
     count: options.length,
     getScrollElement: () =>
-      root.current?.closest<HTMLElement>("[data-slot=popover-content]") ?? null,
+      root.current?.closest<HTMLElement>("[data-slot=combobox-scroll]") ?? null,
     estimateSize: (index) => (options[index]?.description ? 50 : 32),
     getItemKey: (index) => options[index]?.value ?? index,
     // The list's own padding.
@@ -131,6 +132,132 @@ function VirtualOptions({
   );
 }
 
+type ComboboxListProps = {
+  id: string;
+  /** The options to list, already filtered. */
+  options: ComboboxOption[];
+  /** The option the keyboard or pointer is on. */
+  active: string | null;
+  onActiveChange: (value: string | null) => void;
+  isSelected: (value: string) => boolean;
+  isDisabled?: (option: ComboboxOption) => boolean;
+  onChoose: (value: string) => void;
+  emptyText?: React.ReactNode;
+  /** Whether several options can be chosen at once. */
+  multiple?: boolean;
+  /** Draws an option's label, for example with the matching letters marked. */
+  renderLabel?: (option: ComboboxOption) => React.ReactNode;
+};
+
+const comboboxOptionId = (listId: string, value: string) => `${listId}-${value}`;
+
+/** The list inside the popover, on its own for other inputs that pick from options. */
+function ComboboxList({
+  id,
+  options,
+  active,
+  onActiveChange,
+  isSelected,
+  isDisabled = (option) => option.disabled ?? false,
+  onChoose,
+  emptyText = "No results.",
+  multiple,
+  renderLabel = (option) => option.label,
+}: ComboboxListProps) {
+  const layoutId = React.useId();
+
+  // Keep the active option in view while moving with the keyboard.
+  React.useEffect(() => {
+    if (!active) return;
+    document.getElementById(comboboxOptionId(id, active))?.scrollIntoView({ block: "nearest" });
+  }, [active, id]);
+
+  const renderOption = (option: ComboboxOption, rowProps?: RowProps) => {
+    const off = isDisabled(option);
+    const isActive = option.value === active;
+    const chosen = isSelected(option.value);
+    return (
+      // biome-ignore lint/a11y/useKeyWithClickEvents: the input handles the keyboard for the whole list
+      <div
+        key={option.value}
+        {...rowProps}
+        id={comboboxOptionId(id, option.value)}
+        role="option"
+        // Focus stays in the input, which points here with aria-activedescendant.
+        tabIndex={-1}
+        aria-selected={chosen}
+        aria-disabled={off || undefined}
+        data-active={isActive || undefined}
+        onMouseDown={(event) => event.preventDefault()}
+        onMouseMove={() => {
+          if (!off && !isActive) onActiveChange(option.value);
+        }}
+        onClick={() => {
+          if (!off) onChoose(option.value);
+        }}
+        className={cn(
+          "relative flex cursor-pointer items-start gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm select-none",
+          "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+        )}
+      >
+        {isActive && (
+          <motion.span
+            layoutId="combobox-highlight"
+            aria-hidden="true"
+            transition={spring.snappy}
+            className="absolute inset-0 rounded-md bg-accent"
+          />
+        )}
+        <span className="relative grid gap-0.5">
+          <span>{renderLabel(option)}</span>
+          {option.description && (
+            <span className="text-xs text-muted-foreground">{option.description}</span>
+          )}
+        </span>
+        {chosen && (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="absolute top-2 right-2 size-4 text-primary"
+          >
+            <motion.path
+              d="M3.5 8.5 6.5 11.5 12.5 4.5"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.24, ease: "easeOut" }}
+            />
+          </svg>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div
+      role="listbox"
+      id={id}
+      aria-multiselectable={multiple || undefined}
+      onMouseLeave={() => onActiveChange(null)}
+    >
+      <LayoutGroup id={layoutId}>
+        {options.length > VIRTUAL_FROM ? (
+          <VirtualOptions options={options} active={active} renderOption={renderOption} />
+        ) : (
+          options.map((option) => renderOption(option))
+        )}
+      </LayoutGroup>
+      {options.length === 0 && (
+        <p className="px-2 py-6 text-center text-sm text-muted-foreground">{emptyText}</p>
+      )}
+    </div>
+  );
+}
+
 const sizes = {
   sm: "h-8 pl-2.5 pr-14 text-sm",
   md: "h-10 pl-3 pr-16 text-sm",
@@ -143,7 +270,7 @@ function Combobox({
   defaultValue = null,
   onValueChange,
   emptyText = "No results.",
-  filter = defaultFilter,
+  filter = comboboxFilter,
   size = "md",
   className,
   wrapperClassName,
@@ -166,7 +293,6 @@ function Combobox({
   const [active, setActive] = React.useState<string | null>(null);
 
   const listId = React.useId();
-  const layoutId = React.useId();
   const anchorRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -175,7 +301,7 @@ function Combobox({
     [options, query, filter],
   );
   const enabled = matches.filter((option) => !option.disabled);
-  const optionId = (optionValue: string) => `${listId}-${optionValue}`;
+  const optionId = (optionValue: string) => comboboxOptionId(listId, optionValue);
 
   function choose(next: string | null) {
     if (valueProp === undefined) setUncontrolled(next);
@@ -206,76 +332,6 @@ function Combobox({
         : (index + offset + enabled.length) % enabled.length;
     setActive(enabled[next]?.value ?? null);
   }
-
-  // Keep the active option in view while moving with the keyboard.
-  React.useEffect(() => {
-    if (!open || !active) return;
-    document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
-  }, [open, active, listId]);
-
-  const renderOption = (option: ComboboxOption, rowProps?: RowProps) => {
-    const isActive = option.value === active;
-    const isSelected = option.value === value;
-    return (
-      // biome-ignore lint/a11y/useKeyWithClickEvents: the input handles the keyboard for the whole list
-      <div
-        key={option.value}
-        {...rowProps}
-        id={optionId(option.value)}
-        role="option"
-        // Focus stays in the input, which points here with aria-activedescendant.
-        tabIndex={-1}
-        aria-selected={isSelected}
-        aria-disabled={option.disabled || undefined}
-        data-active={isActive || undefined}
-        onMouseDown={(event) => event.preventDefault()}
-        onMouseMove={() => {
-          if (!option.disabled && !isActive) setActive(option.value);
-        }}
-        onClick={() => {
-          if (!option.disabled) choose(option.value);
-        }}
-        className={cn(
-          "relative flex cursor-pointer items-start gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm select-none",
-          "aria-disabled:pointer-events-none aria-disabled:opacity-50",
-        )}
-      >
-        {isActive && (
-          <motion.span
-            layoutId="combobox-highlight"
-            aria-hidden="true"
-            transition={spring.snappy}
-            className="absolute inset-0 rounded-md bg-accent"
-          />
-        )}
-        <span className="relative grid gap-0.5">
-          <span>{option.label}</span>
-          {option.description && (
-            <span className="text-xs text-muted-foreground">{option.description}</span>
-          )}
-        </span>
-        {isSelected && (
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="absolute top-2 right-2 size-4 text-primary"
-          >
-            <motion.path
-              d="M3.5 8.5 6.5 11.5 12.5 4.5"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.24, ease: "easeOut" }}
-            />
-          </svg>
-        )}
-      </div>
-    );
-  };
 
   return (
     <Popover
@@ -436,23 +492,30 @@ function Combobox({
         onInteractOutside={(event) => {
           if (anchorRef.current?.contains(event.target as Node)) event.preventDefault();
         }}
-        className="max-h-72 w-(--radix-popover-trigger-width) min-w-48 overflow-y-auto p-1"
+        className="w-(--radix-popover-trigger-width) min-w-48 p-0"
       >
-        <div role="listbox" id={listId} onMouseLeave={() => setActive(null)}>
-          <LayoutGroup id={layoutId}>
-            {matches.length > VIRTUAL_FROM ? (
-              <VirtualOptions options={matches} active={active} renderOption={renderOption} />
-            ) : (
-              matches.map((option) => renderOption(option))
-            )}
-          </LayoutGroup>
-          {matches.length === 0 && (
-            <p className="px-2 py-6 text-center text-sm text-muted-foreground">{emptyText}</p>
-          )}
+        <div data-slot="combobox-scroll" className="max-h-72 overflow-y-auto p-1">
+          <ComboboxList
+            id={listId}
+            options={matches}
+            active={active}
+            onActiveChange={setActive}
+            isSelected={(optionValue) => optionValue === value}
+            onChoose={choose}
+            emptyText={emptyText}
+          />
         </div>
       </PopoverContent>
     </Popover>
   );
 }
 
-export { Combobox, type ComboboxOption, type ComboboxProps };
+export {
+  Combobox,
+  ComboboxList,
+  type ComboboxListProps,
+  type ComboboxOption,
+  type ComboboxProps,
+  comboboxFilter,
+  comboboxOptionId,
+};

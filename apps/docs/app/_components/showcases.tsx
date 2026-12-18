@@ -2,6 +2,7 @@
 
 import type { ComponentType } from "react";
 import { AccordionShowcase } from "~/app/_components/accordion-showcase";
+import { AddressAutocompleteShowcase } from "~/app/_components/address-autocomplete-showcase";
 import { AlertDialogShowcase } from "~/app/_components/alert-dialog-showcase";
 import { AlertShowcase } from "~/app/_components/alert-showcase";
 import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
@@ -27,6 +28,7 @@ import { CompareShowcase } from "~/app/_components/compare-showcase";
 import { ConfettiShowcase } from "~/app/_components/confetti-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
 import { CopyButtonShowcase } from "~/app/_components/copy-button-showcase";
+import { CurrencyInputShowcase } from "~/app/_components/currency-input-showcase";
 import { DataTableShowcase } from "~/app/_components/data-table-showcase";
 import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
 import { DialogShowcase } from "~/app/_components/dialog-showcase";
@@ -50,6 +52,7 @@ import { InlineEditShowcase } from "~/app/_components/inline-edit-showcase";
 import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
 import { ItemShowcase } from "~/app/_components/item-showcase";
+import { JsonViewerShowcase } from "~/app/_components/json-viewer-showcase";
 import { KanbanShowcase } from "~/app/_components/kanban-showcase";
 import { KbdShowcase } from "~/app/_components/kbd-showcase";
 import { KnobShowcase } from "~/app/_components/knob-showcase";
@@ -61,6 +64,7 @@ import { MaskedInputShowcase } from "~/app/_components/masked-input-showcase";
 import { MentionInputShowcase } from "~/app/_components/mention-input-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
 import { MorphingDialogShowcase } from "~/app/_components/morphing-dialog-showcase";
+import { MultiSelectShowcase } from "~/app/_components/multi-select-showcase";
 import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
 import { NotificationCenterShowcase } from "~/app/_components/notification-center-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
@@ -88,6 +92,7 @@ import { SignaturePadShowcase } from "~/app/_components/signature-pad-showcase";
 import { SkeletonShowcase } from "~/app/_components/skeleton-showcase";
 import { SliderShowcase } from "~/app/_components/slider-showcase";
 import { SortableListShowcase } from "~/app/_components/sortable-list-showcase";
+import { SparklineShowcase } from "~/app/_components/sparkline-showcase";
 import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
 import { StatShowcase } from "~/app/_components/stat-showcase";
 import { StepSequencerShowcase } from "~/app/_components/step-sequencer-showcase";
@@ -112,6 +117,7 @@ import { VirtualListShowcase } from "~/app/_components/virtual-list-showcase";
 /** Each component page's showcase, by slug. */
 const showcases: Record<string, ComponentType> = {
   accordion: AccordionShowcase,
+  "address-autocomplete": AddressAutocompleteShowcase,
   alert: AlertShowcase,
   "alert-dialog": AlertDialogShowcase,
   "aspect-ratio": AspectRatioShowcase,
@@ -136,6 +142,7 @@ const showcases: Record<string, ComponentType> = {
   compare: CompareShowcase,
   confetti: ConfettiShowcase,
   "context-menu": ContextMenuShowcase,
+  "currency-input": CurrencyInputShowcase,
   "data-table": DataTableShowcase,
   "date-picker": DatePickerShowcase,
   dialog: DialogShowcase,
@@ -162,6 +169,7 @@ const showcases: Record<string, ComponentType> = {
   input: InputShowcase,
   "input-group": InputGroupShowcase,
   item: ItemShowcase,
+  "json-viewer": JsonViewerShowcase,
   kanban: KanbanShowcase,
   kbd: KbdShowcase,
   knob: KnobShowcase,
@@ -173,6 +181,7 @@ const showcases: Record<string, ComponentType> = {
   "mention-input": MentionInputShowcase,
   menubar: MenubarShowcase,
   "morphing-dialog": MorphingDialogShowcase,
+  "multi-select": MultiSelectShowcase,
   "navigation-menu": NavigationMenuShowcase,
   "notification-center": NotificationCenterShowcase,
   "number-input": NumberInputShowcase,
@@ -198,6 +207,7 @@ const showcases: Record<string, ComponentType> = {
   skeleton: SkeletonShowcase,
   slider: SliderShowcase,
   "sortable-list": SortableListShowcase,
+  sparkline: SparklineShowcase,
   spinner: SpinnerShowcase,
   stat: StatShowcase,
   "step-sequencer": StepSequencerShowcase,

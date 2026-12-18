@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Calendar, type DateRange } from "./calendar";
-import { DatePicker, DateRangePicker } from "./date-picker";
+import { DatePicker, DateRangePicker, rangePresets } from "./date-picker";
 import { Field, FieldLabel } from "./field";
 import { OTPInput } from "./otp-input";
 import { Spinner } from "./spinner";
@@ -192,5 +192,89 @@ describe("DatePicker", () => {
       from: new Date(2026, 11, 14),
       to: new Date(2026, 11, 18),
     });
+  });
+});
+
+describe("Calendar with several months", () => {
+  it("shows them side by side and moves only when focus leaves them", async () => {
+    render(<Calendar months={2} defaultSelected={new Date(2026, 10, 30)} />);
+    expect(screen.getAllByRole("grid")).toHaveLength(2);
+    expect(screen.getByText("November 2026")).toBeInTheDocument();
+    expect(screen.getByText("December 2026")).toBeInTheDocument();
+    React.act(() => day("Monday, November 30, 2026").focus());
+    await userEvent.keyboard("{ArrowRight}");
+    expect(day("Tuesday, December 1, 2026")).toHaveFocus();
+    expect(screen.getByText("November 2026")).toBeInTheDocument();
+    await userEvent.keyboard("{PageDown}");
+    expect(day("Friday, January 1, 2027")).toHaveFocus();
+    expect(screen.getByText("January 2027")).toBeInTheDocument();
+  });
+
+  it("picks a range across two months", async () => {
+    const onSelect = vi.fn();
+    render(
+      <Calendar mode="range" months={2} defaultMonth={new Date(2026, 10, 1)} onSelect={onSelect} />,
+    );
+    await userEvent.click(day("Friday, November 27, 2026"));
+    await userEvent.click(day("Wednesday, December 2, 2026"));
+    expect(onSelect).toHaveBeenLastCalledWith({
+      from: new Date(2026, 10, 27),
+      to: new Date(2026, 11, 2),
+    });
+    expect(screen.getByText("November 2026")).toBeInTheDocument();
+  });
+
+  it("ends on maxDate's month", () => {
+    render(
+      <Calendar months={2} defaultMonth={new Date(2026, 11, 1)} maxDate={new Date(2026, 11, 18)} />,
+    );
+    expect(screen.getByText("November 2026")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next month" })).toBeDisabled();
+  });
+});
+
+describe("DateRangePicker presets", () => {
+  const today = new Date(2026, 2, 1);
+  const rangeOf = (label: string) => {
+    const range = rangePresets.find((preset) => preset.label === label)?.range;
+    return typeof range === "function" ? range(today) : range;
+  };
+
+  it("works ranges out from today, across month ends", () => {
+    expect(rangeOf("Yesterday")).toEqual({
+      from: new Date(2026, 1, 28),
+      to: new Date(2026, 1, 28),
+    });
+    expect(rangeOf("Last 7 days")).toEqual({ from: new Date(2026, 1, 23), to: today });
+    expect(rangeOf("Last month")).toEqual({
+      from: new Date(2026, 1, 1),
+      to: new Date(2026, 1, 28),
+    });
+  });
+
+  it("picks one in a click, trimmed to the limits, and marks it", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <DateRangePicker
+        aria-label="Period"
+        onValueChange={onValueChange}
+        calendarProps={{ minDate: new Date(2026, 0, 10), maxDate: new Date(2026, 11, 31) }}
+        presets={[
+          { label: "Q1", range: { from: new Date(2026, 0, 1), to: new Date(2026, 2, 31) } },
+          { label: "2020", range: { from: new Date(2020, 0, 1), to: new Date(2020, 11, 31) } },
+        ]}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Period" }));
+    expect(day("2020")).toBeDisabled();
+    await userEvent.click(day("Q1"));
+    expect(onValueChange).toHaveBeenCalledWith({
+      from: new Date(2026, 0, 10),
+      to: new Date(2026, 2, 31),
+    });
+    const trigger = screen.getByRole("button", { name: "Period" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(trigger);
+    expect(await screen.findByRole("button", { name: "Q1", pressed: true })).toBeInTheDocument();
   });
 });
