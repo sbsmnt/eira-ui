@@ -79,6 +79,7 @@ import { ModelSelectorShowcase } from "~/app/_components/model-selector-showcase
 import { MorphingDialogShowcase } from "~/app/_components/morphing-dialog-showcase";
 import { MultiSelectShowcase } from "~/app/_components/multi-select-showcase";
 import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showcase";
+import { NodeEditorShowcase } from "~/app/_components/node-editor-showcase";
 import { NotificationCenterShowcase } from "~/app/_components/notification-center-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
 import { NumberTickerShowcase } from "~/app/_components/number-ticker-showcase";
@@ -94,6 +95,7 @@ import { PricingTableShowcase } from "~/app/_components/pricing-table-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
 import { QRCodeShowcase } from "~/app/_components/qr-code-showcase";
+import { QueryBuilderShowcase } from "~/app/_components/query-builder-showcase";
 import { RadioGroupShowcase } from "~/app/_components/radio-group-showcase";
 import { RatingShowcase } from "~/app/_components/rating-showcase";
 import { ReactionsShowcase } from "~/app/_components/reactions-showcase";
@@ -117,6 +119,7 @@ import { SourceCardsShowcase } from "~/app/_components/source-cards-showcase";
 import { SparklineShowcase } from "~/app/_components/sparkline-showcase";
 import { SpeedDialShowcase } from "~/app/_components/speed-dial-showcase";
 import { SpinnerShowcase } from "~/app/_components/spinner-showcase";
+import { SpreadsheetShowcase } from "~/app/_components/spreadsheet-showcase";
 import { StatShowcase } from "~/app/_components/stat-showcase";
 import { StepSequencerShowcase } from "~/app/_components/step-sequencer-showcase";
 import { StepperShowcase } from "~/app/_components/stepper-showcase";
@@ -192,11 +195,13 @@ const showcases: Record<string, ComponentType> = {
   "grid-background": GridBackgroundShowcase,
   "image-cropper": ImageCropperShowcase,
   "magnetic-button": MagneticButtonShowcase,
+  "node-editor": NodeEditorShowcase,
   "onboarding-checklist": OnboardingChecklistShowcase,
   "page-header": PageHeaderShowcase,
   presence: PresenceShowcase,
   "pricing-table": PricingTableShowcase,
   "qr-code": QRCodeShowcase,
+  "query-builder": QueryBuilderShowcase,
   reactions: ReactionsShowcase,
   recap: RecapShowcase,
   form: FormShowcase,
@@ -258,6 +263,7 @@ const showcases: Record<string, ComponentType> = {
   sparkline: SparklineShowcase,
   "speed-dial": SpeedDialShowcase,
   spinner: SpinnerShowcase,
+  spreadsheet: SpreadsheetShowcase,
   stat: StatShowcase,
   "step-sequencer": StepSequencerShowcase,
   stepper: StepperShowcase,

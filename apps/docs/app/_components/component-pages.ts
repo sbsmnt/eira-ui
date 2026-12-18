@@ -207,7 +207,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "A conversation about one thing, with replies, mentions and reactions, that can be settled or pinned to a place.",
     showcase: "comment-thread-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "compare",
@@ -533,6 +532,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "navigation-menu-showcase.tsx",
   },
   {
+    slug: "node-editor",
+    title: "Node editor",
+    description:
+      "Boxes joined by lines on a canvas, for automations, pipelines and anything that flows from step to step.",
+    showcase: "node-editor-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "notification-center",
     title: "Notification center",
     description: "A bell with a rolling unread count that opens an inbox grouped by day.",
@@ -604,7 +611,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Who else is here: their avatars, their pointers, what they're working on and who's typing.",
     showcase: "presence-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "pricing-table",
@@ -632,6 +638,14 @@ export const componentPages: ComponentPage[] = [
     title: "QR code",
     description: "A QR code for a link or any text, made in the browser, in three styles.",
     showcase: "qr-code-showcase.tsx",
+  },
+  {
+    slug: "query-builder",
+    title: "Query builder",
+    description:
+      "Rules and groups of rules that add up to a question, for segments, reports and advanced searches.",
+    showcase: "query-builder-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "radio-group",
@@ -719,7 +733,6 @@ export const componentPages: ComponentPage[] = [
     title: "Share dialog",
     description: "Invite people by email, change what they can do and share a link.",
     showcase: "share-dialog-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "sheet",
@@ -783,6 +796,14 @@ export const componentPages: ComponentPage[] = [
     title: "Spinner",
     description: "Shows that something is loading when you can't say how long it will take.",
     showcase: "spinner-showcase.tsx",
+  },
+  {
+    slug: "spreadsheet",
+    title: "Spreadsheet",
+    description:
+      "A sheet of cells with formulas, copy and paste, undo and fill, for budgets, quotes and lists.",
+    showcase: "spreadsheet-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "stat",

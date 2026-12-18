@@ -2585,6 +2585,59 @@
       ]
     },
     {
+      "name": "query-builder",
+      "type": "registry:ui",
+      "title": "Query Builder",
+      "description": "Rules and nested groups of rules as plain data, with helpers to check records against them and read them out.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/dropdown-menu",
+        "@eira/input",
+        "@eira/select"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/query-builder.tsx",
+          "type": "registry:ui",
+          "target": "@ui/query-builder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "type": "registry:ui",
+      "title": "Spreadsheet",
+      "description": "A sheet of cells with formulas, ranges, copy and paste, undo, fill and resizable columns.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/spreadsheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/spreadsheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "node-editor",
+      "type": "registry:ui",
+      "title": "Node Editor",
+      "description": "A canvas of nodes joined by lines, to drag, connect, zoom and select, with a minimap and full keyboard use.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/node-editor.tsx",
+          "type": "registry:ui",
+          "target": "@ui/node-editor.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

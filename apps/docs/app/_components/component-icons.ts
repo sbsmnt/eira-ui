@@ -10,11 +10,13 @@ import { Banknote } from "@eira/ui/components/icons/banknote";
 import { Bell } from "@eira/ui/components/icons/bell";
 import { BellRing } from "@eira/ui/components/icons/bell-ring";
 import { Binary } from "@eira/ui/components/icons/binary";
+import { Blocks } from "@eira/ui/components/icons/blocks";
 import { Bold } from "@eira/ui/components/icons/bold";
 import { BookOpenText } from "@eira/ui/components/icons/book-open-text";
 import { BotMessageSquare } from "@eira/ui/components/icons/bot-message-square";
 import { Braces } from "@eira/ui/components/icons/braces";
 import { BrainCircuit } from "@eira/ui/components/icons/brain-circuit";
+import { Calculator } from "@eira/ui/components/icons/calculator";
 import { Calendar } from "@eira/ui/components/icons/calendar";
 import { CalendarClock } from "@eira/ui/components/icons/calendar-clock";
 import { CalendarDays } from "@eira/ui/components/icons/calendar-days";
@@ -133,6 +135,7 @@ import { TriangleAlert } from "@eira/ui/components/icons/triangle-alert";
 import { Type } from "@eira/ui/components/icons/type";
 import { Upload } from "@eira/ui/components/icons/upload";
 import { UsersRound } from "@eira/ui/components/icons/users-round";
+import { Waypoints } from "@eira/ui/components/icons/waypoints";
 import { WholeWord } from "@eira/ui/components/icons/whole-word";
 import { Workflow } from "@eira/ui/components/icons/workflow";
 
@@ -219,6 +222,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "morphing-dialog": Expand,
   "multi-select": ListTodo,
   "navigation-menu": PanelTop,
+  "node-editor": Waypoints,
   "notification-center": Bell,
   "number-input": Hash,
   "number-ticker": Binary,
@@ -234,6 +238,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   progress: Gauge,
   "prompt-input": SendHorizontal,
   "qr-code": QrCode,
+  "query-builder": Blocks,
   "radio-group": CircleDot,
   rating: Star,
   reactions: SmilePlus,
@@ -257,6 +262,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   sparkline: ChartSpline,
   "speed-dial": CirclePlus,
   spinner: Loader,
+  spreadsheet: Calculator,
   stat: TrendingUp,
   "step-sequencer": Drum,
   stepper: ListOrdered,
