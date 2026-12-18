@@ -2408,6 +2408,50 @@
       ]
     },
     {
+      "name": "pricing-table",
+      "type": "registry:ui",
+      "title": "Pricing Table",
+      "description": "Plans side by side with a monthly and yearly switch, prices that roll, and a table to compare every feature.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/number-ticker"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pricing-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pricing-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cart-drawer",
+      "type": "registry:ui",
+      "title": "Cart Drawer",
+      "description": "A shopping cart in a side panel, with quantities, undo, a rolling total and progress to free delivery.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/number-ticker",
+        "@eira/progress",
+        "@eira/sheet"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/cart-drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cart-drawer.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

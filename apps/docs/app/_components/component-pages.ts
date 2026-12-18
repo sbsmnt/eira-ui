@@ -136,6 +136,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "carousel-showcase.tsx",
   },
   {
+    slug: "cart-drawer",
+    title: "Cart drawer",
+    description: "A shopping cart in a side panel, with quantities, undo and a total that rolls.",
+    showcase: "cart-drawer-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "chart",
     title: "Chart",
     description:
@@ -538,7 +545,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "The title, description and actions of a page, with a slim bar that takes over as you scroll.",
     showcase: "page-header-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "pagination",
@@ -566,6 +572,14 @@ export const componentPages: ComponentPage[] = [
     description:
       "A floating panel for small, related controls, anchored to the button that opens it.",
     showcase: "popover-showcase.tsx",
+  },
+  {
+    slug: "pricing-table",
+    title: "Pricing table",
+    description:
+      "Plans side by side, with a monthly and yearly switch and a table to compare them.",
+    showcase: "pricing-table-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "progress",
@@ -660,7 +674,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Sections listed at the side, rows of controls, and a bar that slides up when there is something to save.",
     showcase: "settings-layout-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "sheet",
@@ -718,7 +731,6 @@ export const componentPages: ComponentPage[] = [
     title: "Speed dial",
     description: "A round button in the corner that opens into a few more, in a line or an arc.",
     showcase: "speed-dial-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "spinner",

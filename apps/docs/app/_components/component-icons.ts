@@ -5,6 +5,7 @@ import { ArrowUpDown } from "@eira/ui/components/icons/arrow-up-down";
 import { Asterisk } from "@eira/ui/components/icons/asterisk";
 import { AtSign } from "@eira/ui/components/icons/at-sign";
 import { AudioLines } from "@eira/ui/components/icons/audio-lines";
+import { BadgeDollarSign } from "@eira/ui/components/icons/badge-dollar-sign";
 import { Banknote } from "@eira/ui/components/icons/banknote";
 import { Bell } from "@eira/ui/components/icons/bell";
 import { BellRing } from "@eira/ui/components/icons/bell-ring";
@@ -97,6 +98,7 @@ import { SendHorizontal } from "@eira/ui/components/icons/send-horizontal";
 import { SeparatorHorizontal } from "@eira/ui/components/icons/separator-horizontal";
 import { Settings } from "@eira/ui/components/icons/settings";
 import { Sheet } from "@eira/ui/components/icons/sheet";
+import { ShoppingCart } from "@eira/ui/components/icons/shopping-cart";
 import { Signature } from "@eira/ui/components/icons/signature";
 import { SlidersHorizontal } from "@eira/ui/components/icons/sliders-horizontal";
 import { SlidersVertical } from "@eira/ui/components/icons/sliders-vertical";
@@ -150,6 +152,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   calendar: Calendar,
   card: CreditCard,
   carousel: GalleryHorizontal,
+  "cart-drawer": ShoppingCart,
   chart: ChartColumn,
   "chat-thread": BotMessageSquare,
   checkbox: SquareCheck,
@@ -215,6 +218,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "password-strength": KeyRound,
   "phone-input": Phone,
   popover: MessageSquare,
+  "pricing-table": BadgeDollarSign,
   progress: Gauge,
   "prompt-input": SendHorizontal,
   "qr-code": QrCode,

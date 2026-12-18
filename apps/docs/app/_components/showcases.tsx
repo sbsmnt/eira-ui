@@ -19,6 +19,7 @@ import { ButtonShowcase } from "~/app/_components/button-showcase";
 import { CalendarShowcase } from "~/app/_components/calendar-showcase";
 import { CardShowcase } from "~/app/_components/card-showcase";
 import { CarouselShowcase } from "~/app/_components/carousel-showcase";
+import { CartDrawerShowcase } from "~/app/_components/cart-drawer-showcase";
 import { ChartShowcase } from "~/app/_components/chart-showcase";
 import { ChatThreadShowcase } from "~/app/_components/chat-thread-showcase";
 import { CheckboxShowcase } from "~/app/_components/checkbox-showcase";
@@ -84,6 +85,7 @@ import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PasswordStrengthShowcase } from "~/app/_components/password-strength-showcase";
 import { PhoneInputShowcase } from "~/app/_components/phone-input-showcase";
 import { PopoverShowcase } from "~/app/_components/popover-showcase";
+import { PricingTableShowcase } from "~/app/_components/pricing-table-showcase";
 import { ProgressShowcase } from "~/app/_components/progress-showcase";
 import { PromptInputShowcase } from "~/app/_components/prompt-input-showcase";
 import { QRCodeShowcase } from "~/app/_components/qr-code-showcase";
@@ -151,6 +153,7 @@ const showcases: Record<string, ComponentType> = {
   calendar: CalendarShowcase,
   card: CardShowcase,
   carousel: CarouselShowcase,
+  "cart-drawer": CartDrawerShowcase,
   chart: ChartShowcase,
   "chat-thread": ChatThreadShowcase,
   checkbox: CheckboxShowcase,
@@ -180,6 +183,7 @@ const showcases: Record<string, ComponentType> = {
   "image-cropper": ImageCropperShowcase,
   "onboarding-checklist": OnboardingChecklistShowcase,
   "page-header": PageHeaderShowcase,
+  "pricing-table": PricingTableShowcase,
   "qr-code": QRCodeShowcase,
   reactions: ReactionsShowcase,
   recap: RecapShowcase,
