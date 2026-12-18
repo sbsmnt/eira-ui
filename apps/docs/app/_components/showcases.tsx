@@ -5,6 +5,7 @@ import { AccordionShowcase } from "~/app/_components/accordion-showcase";
 import { AddressAutocompleteShowcase } from "~/app/_components/address-autocomplete-showcase";
 import { AlertDialogShowcase } from "~/app/_components/alert-dialog-showcase";
 import { AlertShowcase } from "~/app/_components/alert-showcase";
+import { AnnouncementBannerShowcase } from "~/app/_components/announcement-banner-showcase";
 import { ArtifactPanelShowcase } from "~/app/_components/artifact-panel-showcase";
 import { AspectRatioShowcase } from "~/app/_components/aspect-ratio-showcase";
 import { AudioPlayerShowcase } from "~/app/_components/audio-player-showcase";
@@ -42,6 +43,7 @@ import { EmojiPickerShowcase } from "~/app/_components/emoji-picker-showcase";
 import { EmptyShowcase } from "~/app/_components/empty-showcase";
 import { EventCalendarShowcase } from "~/app/_components/event-calendar-showcase";
 import { FaderShowcase } from "~/app/_components/fader-showcase";
+import { FeedbackWidgetShowcase } from "~/app/_components/feedback-widget-showcase";
 import { FileUploadShowcase } from "~/app/_components/file-upload-showcase";
 import { FilterBarShowcase } from "~/app/_components/filter-bar-showcase";
 import { FormShowcase } from "~/app/_components/form-showcase";
@@ -75,6 +77,7 @@ import { NavigationMenuShowcase } from "~/app/_components/navigation-menu-showca
 import { NotificationCenterShowcase } from "~/app/_components/notification-center-showcase";
 import { NumberInputShowcase } from "~/app/_components/number-input-showcase";
 import { NumberTickerShowcase } from "~/app/_components/number-ticker-showcase";
+import { OnboardingChecklistShowcase } from "~/app/_components/onboarding-checklist-showcase";
 import { OTPInputShowcase } from "~/app/_components/otp-input-showcase";
 import { PaginationShowcase } from "~/app/_components/pagination-showcase";
 import { PasswordStrengthShowcase } from "~/app/_components/password-strength-showcase";
@@ -131,6 +134,7 @@ const showcases: Record<string, ComponentType> = {
   "address-autocomplete": AddressAutocompleteShowcase,
   alert: AlertShowcase,
   "alert-dialog": AlertDialogShowcase,
+  "announcement-banner": AnnouncementBannerShowcase,
   "artifact-panel": ArtifactPanelShowcase,
   "aspect-ratio": AspectRatioShowcase,
   "audio-player": AudioPlayerShowcase,
@@ -165,11 +169,13 @@ const showcases: Record<string, ComponentType> = {
   "dropdown-menu": DropdownMenuShowcase,
   empty: EmptyShowcase,
   "event-calendar": EventCalendarShowcase,
+  "feedback-widget": FeedbackWidgetShowcase,
   "file-upload": FileUploadShowcase,
   "filter-bar": FilterBarShowcase,
   "copy-button": CopyButtonShowcase,
   "emoji-picker": EmojiPickerShowcase,
   "image-cropper": ImageCropperShowcase,
+  "onboarding-checklist": OnboardingChecklistShowcase,
   "qr-code": QRCodeShowcase,
   reactions: ReactionsShowcase,
   recap: RecapShowcase,

@@ -43,6 +43,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "alert-dialog-showcase.tsx",
   },
   {
+    slug: "announcement-banner",
+    title: "Announcement banner",
+    description:
+      "News across the top of the page, with several messages, a countdown and a close button that remembers.",
+    showcase: "announcement-banner-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "artifact-panel",
     title: "Artifact panel",
     description:
@@ -61,7 +69,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Plays music, podcasts and voice messages, with the waveform as the bar you seek with.",
     showcase: "audio-player-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "avatar",
@@ -291,6 +298,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "fader-showcase.tsx",
   },
   {
+    slug: "feedback-widget",
+    title: "Feedback widget",
+    description: "One quick question with thumbs, faces or a score, then room to say why.",
+    showcase: "feedback-widget-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "file-upload",
     title: "File upload",
     description:
@@ -508,6 +522,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "number-ticker-showcase.tsx",
   },
   {
+    slug: "onboarding-checklist",
+    title: "Onboarding checklist",
+    description:
+      "The first steps in a new account, opening one after another, with confetti at the end.",
+    showcase: "onboarding-checklist-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "otp-input",
     title: "OTP input",
     description: "One-time codes and PINs, one character per box, with paste and SMS autofill.",
@@ -559,7 +581,6 @@ export const componentPages: ComponentPage[] = [
     title: "QR code",
     description: "A QR code for a link or any text, made in the browser, in three styles.",
     showcase: "qr-code-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "radio-group",
@@ -811,7 +832,6 @@ export const componentPages: ComponentPage[] = [
     title: "Video player",
     description: "A video with chapters, captions, speed, previews and keyboard shortcuts.",
     showcase: "video-player-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "virtual-list",

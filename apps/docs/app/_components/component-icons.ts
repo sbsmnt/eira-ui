@@ -65,6 +65,7 @@ import { Loader } from "@eira/ui/components/icons/loader";
 import { LoaderCircle } from "@eira/ui/components/icons/loader-circle";
 import { Logs } from "@eira/ui/components/icons/logs";
 import { MapPin } from "@eira/ui/components/icons/map-pin";
+import { Megaphone } from "@eira/ui/components/icons/megaphone";
 import { MessageSquare } from "@eira/ui/components/icons/message-square";
 import { MessageSquareText } from "@eira/ui/components/icons/message-square-text";
 import { MessagesSquare } from "@eira/ui/components/icons/messages-square";
@@ -87,6 +88,7 @@ import { Quote } from "@eira/ui/components/icons/quote";
 import { Ratio } from "@eira/ui/components/icons/ratio";
 import { RectangleEllipsis } from "@eira/ui/components/icons/rectangle-ellipsis";
 import { RectangleHorizontal } from "@eira/ui/components/icons/rectangle-horizontal";
+import { Rocket } from "@eira/ui/components/icons/rocket";
 import { Rows3 } from "@eira/ui/components/icons/rows-3";
 import { ScrollText } from "@eira/ui/components/icons/scroll-text";
 import { SendHorizontal } from "@eira/ui/components/icons/send-horizontal";
@@ -112,6 +114,7 @@ import { Tags } from "@eira/ui/components/icons/tags";
 import { TextCursorInput } from "@eira/ui/components/icons/text-cursor-input";
 import { TextInitial } from "@eira/ui/components/icons/text-initial";
 import { TextSearch } from "@eira/ui/components/icons/text-search";
+import { ThumbsUp } from "@eira/ui/components/icons/thumbs-up";
 import { Timer } from "@eira/ui/components/icons/timer";
 import { ToggleRight } from "@eira/ui/components/icons/toggle-right";
 import { TrendingUp } from "@eira/ui/components/icons/trending-up";
@@ -130,6 +133,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "address-autocomplete": MapPin,
   alert: TriangleAlert,
   "alert-dialog": OctagonAlert,
+  "announcement-banner": Megaphone,
   "artifact-panel": PanelRightOpen,
   "aspect-ratio": Ratio,
   "audio-player": AudioLines,
@@ -167,6 +171,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   empty: Inbox,
   "event-calendar": CalendarClock,
   fader: SlidersVertical,
+  "feedback-widget": ThumbsUp,
   "file-upload": Upload,
   "filter-bar": ListFilter,
   form: ClipboardCheck,
@@ -200,6 +205,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "notification-center": Bell,
   "number-input": Hash,
   "number-ticker": Binary,
+  "onboarding-checklist": Rocket,
   "otp-input": RectangleEllipsis,
   pagination: BookOpenText,
   "password-strength": KeyRound,

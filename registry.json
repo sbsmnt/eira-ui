@@ -2300,6 +2300,63 @@
       ]
     },
     {
+      "name": "announcement-banner",
+      "type": "registry:ui",
+      "title": "Announcement Banner",
+      "description": "News across the top of the page, with messages that take turns, a countdown and a memory of who closed it.",
+      "dependencies": ["class-variance-authority", "motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/announcement-banner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/announcement-banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feedback-widget",
+      "type": "registry:ui",
+      "title": "Feedback Widget",
+      "description": "Asks one question with thumbs, faces or a score from 0 to 10, then why, then says thank you.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/textarea"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/feedback-widget.tsx",
+          "type": "registry:ui",
+          "target": "@ui/feedback-widget.tsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist",
+      "type": "registry:ui",
+      "title": "Onboarding Checklist",
+      "description": "The first steps in a new account, with a ring that fills, steps that open one after another and confetti at the end.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/confetti",
+        "@eira/progress"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/onboarding-checklist.tsx",
+          "type": "registry:ui",
+          "target": "@ui/onboarding-checklist.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
