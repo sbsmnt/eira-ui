@@ -2,9 +2,9 @@
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "~/app/_components/theme-toggle";
+import { usePagePath } from "~/app/_lib/use-page-path";
 import { examples } from "./examples";
 
 /**
@@ -12,7 +12,7 @@ import { examples } from "./examples";
  * fill the rest of the screen. In the previews on the overview, which are frames, it's gone.
  */
 export function ExampleFrame({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const [framed, setFramed] = useState(false);
   const title = examples.find(({ slug }) => pathname.endsWith(slug))?.title;
 

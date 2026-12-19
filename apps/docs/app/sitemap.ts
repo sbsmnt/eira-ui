@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { componentPages } from "~/app/_components/component-pages";
-import { absolute, isPublic } from "~/app/_lib/site";
+import { absolute, isPublic, isStatic } from "~/app/_lib/site";
 import { examples } from "~/app/examples/_components/examples";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isPublic) return [];
@@ -13,5 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/examples",
     ...examples.map(({ slug }) => `/examples/${slug}`),
     ...componentPages.map(({ slug }) => `/components/${slug}`),
-  ].map((path) => ({ url: absolute(path) }));
+  ].map((path) => ({ url: absolute(isStatic ? `${path}/` : path) }));
 }

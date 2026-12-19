@@ -3,13 +3,19 @@ import type { Metadata } from "next";
 /**
  * Where the docs live, such as "https://eira.example". Set SITE_URL when building for the real
  * address, and everything that needs it follows: the install steps, llms.txt, the sitemap,
- * canonical links and share images. Until then, search engines are asked to stay away.
+ * canonical links and share images. Until then, search engines are asked not to list it.
  */
 export const siteUrl = process.env.SITE_URL?.trim().replace(/\/+$/, "") || null;
 
-/** Only the real site should be found, not a preview of it. */
+/** Set SITE_HIDDEN=1 to keep a working site out of search results, such as at a test address. */
+const isHidden = !["", "0", "false"].includes(process.env.SITE_HIDDEN?.trim().toLowerCase() ?? "");
+
+/** Only the real site should be found, not a preview of it or one that's being tested. */
 export const isPublic =
-  siteUrl !== null && (process.env.VERCEL_ENV ?? "production") === "production";
+  siteUrl !== null && !isHidden && (process.env.VERCEL_ENV ?? "production") === "production";
+
+/** Built as plain files, by `pnpm build:static`. Pages are folders then, so they end in a slash. */
+export const isStatic = process.env.STATIC_EXPORT === "1";
 
 /** The whole address of a path, or just the path while the site has no address. */
 export const absolute = (path: string) => `${siteUrl ?? ""}${path}`;

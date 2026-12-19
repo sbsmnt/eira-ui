@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "turbo run dev --filter=docs",
     "build": "pnpm registry:build && turbo run build",
+    "build:static": "node --experimental-strip-types scripts/build-static.mjs",
     "test": "pnpm registry:check && turbo run test",
     "typecheck": "turbo run typecheck",
     "lint": "biome check",

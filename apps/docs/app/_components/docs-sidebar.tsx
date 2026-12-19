@@ -28,9 +28,9 @@ import { cn } from "@eira/ui/lib/utils";
 import { AppWindow, ChevronRight, Menu, Palette } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { hrefFor, navGroups } from "~/app/_components/docs-nav";
+import { usePagePath } from "~/app/_lib/use-page-path";
 
 /** The sections of the home page that have their own entries. */
 const homeSections = ["introduction", "install"];
@@ -69,7 +69,7 @@ function useHomeSection(enabled: boolean) {
 
 /** The entry for the page you're on: a component page by its slug, or a home page section. */
 function useActiveEntry() {
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const home = useHomeSection(pathname === "/");
   if (pathname === "/") return home;
   if (pathname.startsWith("/components/")) return pathname.split("/")[2];

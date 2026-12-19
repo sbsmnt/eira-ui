@@ -2,9 +2,9 @@
 
 import { cn } from "@eira/ui/lib/utils";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { SiteSearch } from "~/app/_components/site-search";
 import { ThemeToggle } from "~/app/_components/theme-toggle";
+import { usePagePath } from "~/app/_lib/use-page-path";
 
 const links = [
   { href: "/", label: "Components" },
@@ -40,7 +40,7 @@ function Logo() {
 }
 
 export function SiteHeader({ wide = false }: { wide?: boolean }) {
-  const pathname = usePathname();
+  const pathname = usePagePath();
 
   return (
     <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur">

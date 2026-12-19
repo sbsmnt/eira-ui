@@ -78,6 +78,19 @@ Set `SITE_URL` (such as `https://eira.example`) when building the docs for real.
 `llms.txt`, sitemap, canonical links and share images all use it. Without it the site works, but
 tells search engines not to list it.
 
+For a test address, set `SITE_HIDDEN=1` as well. Everything works as usual, link previews and agents
+included, but search engines are asked not to list it. Remove it for the real address, and redirect
+the old one, as projects that installed from it have it in their `components.json`.
+
+### On simple web hosting
+
+```bash
+SITE_URL=https://eira.example SITE_HIDDEN=1 pnpm build:static
+```
+
+This builds the docs as plain files, so the server doesn't need Node. Unzip `dist/eira-docs.zip` into
+the folder the address points to, `.htaccess` included. Empty the folder first when updating.
+
 ## Theme playground
 
 `pnpm dev`, then open `/themes`. Tune brand hue, colourfulness, primary lightness, neutral

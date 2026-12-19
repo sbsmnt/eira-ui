@@ -12,9 +12,10 @@ import {
 import { Kbd, KbdGroup } from "@eira/ui/components/kbd";
 import { cn } from "@eira/ui/lib/utils";
 import { AppWindow, BookOpen, Bot, Download, Palette, Search, Shapes } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { components, hrefFor } from "~/app/_components/docs-nav";
+import { usePagePath } from "~/app/_lib/use-page-path";
 
 /**
  * Finds a component or page from anywhere on the site. The trigger looks like a search
@@ -30,7 +31,7 @@ export function SiteSearch({
 }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePagePath();
 
   const run = (action: () => void) => {
     setOpen(false);
