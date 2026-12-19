@@ -2698,6 +2698,59 @@
       ]
     },
     {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "Bento Grid",
+      "description": "Cards of different sizes that fit together, with a light that follows the pointer.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bento-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bento-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:ui",
+      "title": "Testimonials",
+      "description": "What people say, as a packed grid, scrolling rows, a moving wall or one large quote at a time.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/avatar",
+        "@eira/button",
+        "@eira/marquee",
+        "@eira/rating"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/testimonials.tsx",
+          "type": "registry:ui",
+          "target": "@ui/testimonials.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:ui",
+      "title": "Logo Cloud",
+      "description": "Logos in rows, in boxes, scrolling past or taking turns in a few places.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/marquee"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/logo-cloud.tsx",
+          "type": "registry:ui",
+          "target": "@ui/logo-cloud.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

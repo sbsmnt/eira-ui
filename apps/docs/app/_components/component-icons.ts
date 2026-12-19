@@ -16,6 +16,7 @@ import { BookOpenText } from "@eira/ui/components/icons/book-open-text";
 import { BotMessageSquare } from "@eira/ui/components/icons/bot-message-square";
 import { Braces } from "@eira/ui/components/icons/braces";
 import { BrainCircuit } from "@eira/ui/components/icons/brain-circuit";
+import { Building } from "@eira/ui/components/icons/building";
 import { Calculator } from "@eira/ui/components/icons/calculator";
 import { Calendar } from "@eira/ui/components/icons/calendar";
 import { CalendarClock } from "@eira/ui/components/icons/calendar-clock";
@@ -58,12 +59,14 @@ import { GitCommitVertical } from "@eira/ui/components/icons/git-commit-vertical
 import { Grid2x2 } from "@eira/ui/components/icons/grid-2x2";
 import { Grid3x3 } from "@eira/ui/components/icons/grid-3x3";
 import { Hash } from "@eira/ui/components/icons/hash";
+import { HeartHandshake } from "@eira/ui/components/icons/heart-handshake";
 import { IdCard } from "@eira/ui/components/icons/id-card";
 import { Images } from "@eira/ui/components/icons/images";
 import { Inbox } from "@eira/ui/components/icons/inbox";
 import { KeyRound } from "@eira/ui/components/icons/key-round";
 import { Keyboard } from "@eira/ui/components/icons/keyboard";
 import { LayoutDashboard } from "@eira/ui/components/icons/layout-dashboard";
+import { LayoutGrid } from "@eira/ui/components/icons/layout-grid";
 import { ListChecks } from "@eira/ui/components/icons/list-checks";
 import { ListFilter } from "@eira/ui/components/icons/list-filter";
 import { ListOrdered } from "@eira/ui/components/icons/list-ordered";
@@ -159,6 +162,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   avatar: CircleUser,
   badge: Tag,
   "bar-list": ChartBarDecreasing,
+  "bento-grid": LayoutGrid,
   breadcrumb: ChevronsRight,
   bubble: MessagesSquare,
   button: MousePointerClick,
@@ -217,6 +221,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   lightbox: Images,
   list: ListChecks,
   "log-viewer": SquareTerminal,
+  "logo-cloud": Building,
   "magnetic-button": Magnet,
   marquee: MoveHorizontal,
   "masked-input": Asterisk,
@@ -276,6 +281,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   table: Table2,
   tabs: FolderKanban,
   "tag-input": Tags,
+  testimonials: HeartHandshake,
   "text-effect": WholeWord,
   textarea: TextInitial,
   "time-picker": Clock,

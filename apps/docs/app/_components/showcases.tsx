@@ -13,6 +13,7 @@ import { AuroraBackgroundShowcase } from "~/app/_components/aurora-background-sh
 import { AvatarShowcase } from "~/app/_components/avatar-showcase";
 import { BadgeShowcase } from "~/app/_components/badge-showcase";
 import { BarListShowcase } from "~/app/_components/bar-list-showcase";
+import { BentoGridShowcase } from "~/app/_components/bento-grid-showcase";
 import { BreadcrumbShowcase } from "~/app/_components/breadcrumb-showcase";
 import { BubbleShowcase } from "~/app/_components/bubble-showcase";
 import { ButtonGroupShowcase } from "~/app/_components/button-group-showcase";
@@ -71,6 +72,7 @@ import { LabelShowcase } from "~/app/_components/label-showcase";
 import { LightboxShowcase } from "~/app/_components/lightbox-showcase";
 import { ListShowcase } from "~/app/_components/list-showcase";
 import { LogViewerShowcase } from "~/app/_components/log-viewer-showcase";
+import { LogoCloudShowcase } from "~/app/_components/logo-cloud-showcase";
 import { MagneticButtonShowcase } from "~/app/_components/magnetic-button-showcase";
 import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
 import { MaskedInputShowcase } from "~/app/_components/masked-input-showcase";
@@ -130,6 +132,7 @@ import { SwitchShowcase } from "~/app/_components/switch-showcase";
 import { TableShowcase } from "~/app/_components/table-showcase";
 import { TabsShowcase } from "~/app/_components/tabs-showcase";
 import { TagInputShowcase } from "~/app/_components/tag-input-showcase";
+import { TestimonialsShowcase } from "~/app/_components/testimonials-showcase";
 import { TextEffectShowcase } from "~/app/_components/text-effect-showcase";
 import { TextareaShowcase } from "~/app/_components/textarea-showcase";
 import { TimePickerShowcase } from "~/app/_components/time-picker-showcase";
@@ -207,6 +210,9 @@ const showcases: Record<string, ComponentType> = {
   "cookie-consent": CookieConsentShowcase,
   "plan-limits": PlanLimitsShowcase,
   "sign-in-form": SignInFormShowcase,
+  "bento-grid": BentoGridShowcase,
+  "logo-cloud": LogoCloudShowcase,
+  testimonials: TestimonialsShowcase,
   "query-builder": QueryBuilderShowcase,
   reactions: ReactionsShowcase,
   recap: RecapShowcase,

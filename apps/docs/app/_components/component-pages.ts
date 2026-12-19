@@ -95,6 +95,13 @@ export const componentPages: ComponentPage[] = [
     showcase: "bar-list-showcase.tsx",
   },
   {
+    slug: "bento-grid",
+    title: "Bento grid",
+    description: "Cards of different sizes that fit together, to show what something can do.",
+    showcase: "bento-grid-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "breadcrumb",
     title: "Breadcrumb",
     description:
@@ -234,7 +241,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Asks which cookies someone agrees to, remembers it, and holds back what needs them.",
     showcase: "cookie-consent-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "copy-button",
@@ -481,6 +487,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "log-viewer-showcase.tsx",
   },
   {
+    slug: "logo-cloud",
+    title: "Logo cloud",
+    description:
+      "The logos of who you work with, in rows, in boxes, scrolling past or taking turns.",
+    showcase: "logo-cloud-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "magnetic-button",
     title: "Magnetic button",
     description: "A button that leans towards the pointer as it comes near, and springs back.",
@@ -610,7 +624,6 @@ export const componentPages: ComponentPage[] = [
     title: "Plan limits",
     description: "What a plan allows and how much is left, with a word when something runs low.",
     showcase: "plan-limits-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "popover",
@@ -766,7 +779,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Signing in and signing up, with a password, a code by email, a passkey or another account.",
     showcase: "sign-in-form-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "signature-pad",
@@ -867,6 +879,13 @@ export const componentPages: ComponentPage[] = [
     title: "Tag input",
     description: "Turns what you type or paste into tags, for topics, labels or recipients.",
     showcase: "tag-input-showcase.tsx",
+  },
+  {
+    slug: "testimonials",
+    title: "Testimonials",
+    description: "What people say about you, packed together, scrolling past or one at a time.",
+    showcase: "testimonials-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "text-effect",
