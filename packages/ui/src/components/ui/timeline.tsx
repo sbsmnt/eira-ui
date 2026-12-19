@@ -51,7 +51,7 @@ function Timeline({
         className={cn(
           orientation === "vertical"
             ? "grid"
-            : "flex overflow-x-auto pb-2 [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent]",
+            : "flex overflow-x-auto pb-2 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]",
           className,
         )}
         {...props}
@@ -155,8 +155,8 @@ function TimelineItem({
         passed
           ? "bg-primary/60"
           : vertical
-            ? "bg-[linear-gradient(to_bottom,var(--color-border)_60%,transparent_0)] bg-[length:1px_6px]"
-            : "bg-[linear-gradient(to_right,var(--color-border)_60%,transparent_0)] bg-[length:6px_1px]",
+            ? "bg-[linear-gradient(to_bottom,var(--border)_60%,transparent_0)] bg-[length:1px_6px]"
+            : "bg-[linear-gradient(to_right,var(--border)_60%,transparent_0)] bg-[length:6px_1px]",
       )}
     />
   );

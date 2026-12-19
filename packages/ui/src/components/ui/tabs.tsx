@@ -86,7 +86,7 @@ const tabsListVariants = cva("group/tabs-list relative inline-flex w-fit max-w-f
       // An inset line rather than a border: the list scrolls sideways, which clips its border.
       // Pills don't scroll, so the highlight's shadow isn't clipped (it would look off-centre).
       underline:
-        "gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-border)] [scrollbar-width:none]",
+        "gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--border)] [scrollbar-width:none]",
       pills: "gap-1 rounded-lg bg-muted p-1",
     },
     size: {
@@ -145,7 +145,7 @@ function TabsTrigger({
           className={cn(
             "absolute",
             "group-data-[variant=underline]/tabs-list:inset-x-1 group-data-[variant=underline]/tabs-list:bottom-0 group-data-[variant=underline]/tabs-list:h-0.5 group-data-[variant=underline]/tabs-list:rounded-full group-data-[variant=underline]/tabs-list:bg-primary",
-            "group-data-[variant=pills]/tabs-list:inset-0 group-data-[variant=pills]/tabs-list:rounded-md group-data-[variant=pills]/tabs-list:bg-surface group-data-[variant=pills]/tabs-list:shadow-[0_0_0_1px_var(--color-border),0_1px_2px_rgb(0_0_0/0.05)] dark:group-data-[variant=pills]/tabs-list:bg-background",
+            "group-data-[variant=pills]/tabs-list:inset-0 group-data-[variant=pills]/tabs-list:rounded-md group-data-[variant=pills]/tabs-list:bg-surface group-data-[variant=pills]/tabs-list:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:group-data-[variant=pills]/tabs-list:bg-background",
           )}
         />
       )}

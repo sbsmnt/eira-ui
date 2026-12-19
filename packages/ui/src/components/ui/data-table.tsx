@@ -367,7 +367,7 @@ function DataTable<T>({
           <TableHeader
             className={cn(
               virtual &&
-                "sticky top-0 z-10 bg-surface shadow-[inset_0_-1px_0_var(--color-border)] [&_tr]:border-0",
+                "sticky top-0 z-10 bg-surface shadow-[inset_0_-1px_0_var(--border)] [&_tr]:border-0",
             )}
           >
             <TableRow>

@@ -114,7 +114,7 @@ function SourceMark({ source, className }: { source: Source; className?: string 
         "inline-flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-md text-[0.6875rem] font-semibold uppercase",
         source.icon
           ? "bg-muted text-muted-foreground"
-          : "bg-[color-mix(in_oklab,var(--mark)_18%,var(--color-surface))] text-[color-mix(in_oklab,var(--mark)_70%,var(--color-foreground))]",
+          : "bg-[color-mix(in_oklab,var(--mark)_18%,var(--surface))] text-[color-mix(in_oklab,var(--mark)_70%,var(--foreground))]",
         "[&_img]:size-full [&_img]:object-cover [&_svg]:size-3.5",
         className,
       )}

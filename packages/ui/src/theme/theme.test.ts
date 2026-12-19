@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   contrastRatio,
@@ -151,5 +151,25 @@ describe("hex conversion", () => {
       if (!color) throw new Error(hex);
       expect(oklchToHex(color), hex).toBe(hex);
     }
+  });
+});
+
+describe("nested themes", () => {
+  // --color-border and the rest are worked out on :root, so a .dark section on a light page would
+  // get the page's colours. Utilities such as border-border are fine: Tailwind inlines those.
+  it("reads the tokens themselves in plain CSS and arbitrary values", () => {
+    const tokens = Object.keys(generateTheme(defaultThemeConfig).dark);
+    const rooted = new RegExp(`var\\(--color-(${tokens.join("|")})\\)`);
+    const components = new URL("../components/ui/", import.meta.url);
+    const files = [
+      new URL("../styles/eira.css", import.meta.url),
+      ...readdirSync(components)
+        .filter((name) => name.endsWith(".tsx"))
+        .map((name) => new URL(name, components)),
+    ];
+    const offenders = files.filter((file) =>
+      rooted.test(readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")),
+    );
+    expect(offenders.map((file) => file.pathname.split("/").pop())).toEqual([]);
   });
 });

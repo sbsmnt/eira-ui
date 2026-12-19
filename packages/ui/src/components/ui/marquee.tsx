@@ -137,7 +137,7 @@ function Marquee({
           vertical ? "h-full overflow-hidden" : "overflow-hidden",
           // With reduced motion, the row is scrolled by hand instead.
           reduced && (vertical ? "overflow-y-auto" : "overflow-x-auto"),
-          reduced && "[scrollbar-color:var(--color-border)_transparent]",
+          reduced && "[scrollbar-color:var(--border)_transparent]",
         )}
         style={fade && !reduced ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
       >
