@@ -60,7 +60,9 @@ import { Grid2x2 } from "@eira/ui/components/icons/grid-2x2";
 import { Grid3x3 } from "@eira/ui/components/icons/grid-3x3";
 import { Hash } from "@eira/ui/components/icons/hash";
 import { HeartHandshake } from "@eira/ui/components/icons/heart-handshake";
+import { Hourglass } from "@eira/ui/components/icons/hourglass";
 import { IdCard } from "@eira/ui/components/icons/id-card";
+import { Image } from "@eira/ui/components/icons/image";
 import { Images } from "@eira/ui/components/icons/images";
 import { Inbox } from "@eira/ui/components/icons/inbox";
 import { KeyRound } from "@eira/ui/components/icons/key-round";
@@ -185,6 +187,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "context-menu": SquareMousePointer,
   "cookie-consent": Cookie,
   "copy-button": Copy,
+  countdown: Hourglass,
   "currency-input": Banknote,
   "data-table": Sheet,
   "date-picker": CalendarDays,
@@ -225,6 +228,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "magnetic-button": Magnet,
   marquee: MoveHorizontal,
   "masked-input": Asterisk,
+  "masonry-gallery": Image,
   "mention-input": AtSign,
   menubar: AppWindow,
   "model-selector": BrainCircuit,

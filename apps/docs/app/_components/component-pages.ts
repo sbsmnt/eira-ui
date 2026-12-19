@@ -99,7 +99,6 @@ export const componentPages: ComponentPage[] = [
     title: "Bento grid",
     description: "Cards of different sizes that fit together, to show what something can do.",
     showcase: "bento-grid-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "breadcrumb",
@@ -248,6 +247,14 @@ export const componentPages: ComponentPage[] = [
     description:
       "A button that copies text, its icon turning into a check, with a Copied bubble or rolling label, and a shake if copying fails.",
     showcase: "copy-button-showcase.tsx",
+  },
+  {
+    slug: "countdown",
+    title: "Countdown",
+    description:
+      "Counts down to a launch or an offer's end, with flip cards, rolling digits, rings or text.",
+    showcase: "countdown-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "currency-input",
@@ -492,7 +499,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "The logos of who you work with, in rows, in boxes, scrolling past or taking turns.",
     showcase: "logo-cloud-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "magnetic-button",
@@ -513,6 +519,13 @@ export const componentPages: ComponentPage[] = [
     description:
       "A text field that puts the punctuation in for you: dates, card numbers, reference codes.",
     showcase: "masked-input-showcase.tsx",
+  },
+  {
+    slug: "masonry-gallery",
+    title: "Masonry gallery",
+    description: "Photos of any shape, fitted together in columns or rows without cropping them.",
+    showcase: "masonry-gallery-showcase.tsx",
+    isNew: true,
   },
   {
     slug: "mention-input",
@@ -885,7 +898,6 @@ export const componentPages: ComponentPage[] = [
     title: "Testimonials",
     description: "What people say about you, packed together, scrolling past or one at a time.",
     showcase: "testimonials-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "text-effect",

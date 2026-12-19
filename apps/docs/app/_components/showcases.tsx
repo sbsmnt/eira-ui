@@ -36,6 +36,7 @@ import { ConfettiShowcase } from "~/app/_components/confetti-showcase";
 import { ContextMenuShowcase } from "~/app/_components/context-menu-showcase";
 import { CookieConsentShowcase } from "~/app/_components/cookie-consent-showcase";
 import { CopyButtonShowcase } from "~/app/_components/copy-button-showcase";
+import { CountdownShowcase } from "~/app/_components/countdown-showcase";
 import { CurrencyInputShowcase } from "~/app/_components/currency-input-showcase";
 import { DataTableShowcase } from "~/app/_components/data-table-showcase";
 import { DatePickerShowcase } from "~/app/_components/date-picker-showcase";
@@ -76,6 +77,7 @@ import { LogoCloudShowcase } from "~/app/_components/logo-cloud-showcase";
 import { MagneticButtonShowcase } from "~/app/_components/magnetic-button-showcase";
 import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
 import { MaskedInputShowcase } from "~/app/_components/masked-input-showcase";
+import { MasonryGalleryShowcase } from "~/app/_components/masonry-gallery-showcase";
 import { MentionInputShowcase } from "~/app/_components/mention-input-showcase";
 import { MenubarShowcase } from "~/app/_components/menubar-showcase";
 import { ModelSelectorShowcase } from "~/app/_components/model-selector-showcase";
@@ -213,6 +215,8 @@ const showcases: Record<string, ComponentType> = {
   "bento-grid": BentoGridShowcase,
   "logo-cloud": LogoCloudShowcase,
   testimonials: TestimonialsShowcase,
+  countdown: CountdownShowcase,
+  "masonry-gallery": MasonryGalleryShowcase,
   "query-builder": QueryBuilderShowcase,
   reactions: ReactionsShowcase,
   recap: RecapShowcase,

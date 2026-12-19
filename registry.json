@@ -2751,6 +2751,36 @@
       ]
     },
     {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "Counts down to a date with flip cards, rolling digits, rings or text, and a hook for your own.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/countdown.tsx",
+          "type": "registry:ui",
+          "target": "@ui/countdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "masonry-gallery",
+      "type": "registry:ui",
+      "title": "Masonry Gallery",
+      "description": "Photos of any shape fitted together in columns or rows, that glide when filtered and open in a viewer.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion", "@eira/lightbox"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/masonry-gallery.tsx",
+          "type": "registry:ui",
+          "target": "@ui/masonry-gallery.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

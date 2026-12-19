@@ -26,6 +26,13 @@ import { cn } from "@/lib/utils";
  * arrow buttons or the arrow keys to move between photos, and drag down, press Escape or the
  * close button to leave. Focus goes back to the thumbnail you were on. With reduced motion
  * the viewer fades instead.
+ *
+ * For a layout of your own, pass a function instead of relying on the grid. It's given the props
+ * for each photo's button:
+ *
+ *   <Lightbox label="Studio photos" images={images}>
+ *     {(thumb) => <button {...thumb(0)}><img src="/desk.jpg" alt="A tidy desk" /></button>}
+ *   </Lightbox>
  */
 
 type LightboxImage = {
@@ -38,6 +45,16 @@ type LightboxImage = {
   caption?: React.ReactNode;
 };
 
+/** What a photo's button needs to open the viewer. */
+type LightboxThumbProps = {
+  ref: (node: HTMLButtonElement | null) => void;
+  type: "button";
+  "aria-haspopup": "dialog";
+  onClick: () => void;
+  /** Set while its photo is in the viewer. Hide the picture then, as it has left the page. */
+  "data-viewing": true | undefined;
+};
+
 type LightboxProps = {
   images: LightboxImage[];
   /** Names the gallery for screen readers, and the viewer. */
@@ -46,11 +63,13 @@ type LightboxProps = {
   className?: string;
   /** Classes for each thumbnail, such as an aspect ratio. Default "aspect-square". */
   thumbnailClassName?: string;
+  /** Draws the thumbnails in place of the grid. */
+  children?: (thumb: (index: number) => LightboxThumbProps) => React.ReactNode;
 };
 
 const swipe = { distance: 80, velocity: 500 };
 
-function Lightbox({ images, label, className, thumbnailClassName }: LightboxProps) {
+function Lightbox({ images, label, className, thumbnailClassName, children }: LightboxProps) {
   const reduced = Boolean(useReducedMotionConfig());
   const [open, setOpen] = React.useState(false);
   const [index, setIndex] = React.useState(0);
@@ -145,44 +164,53 @@ function Lightbox({ images, label, className, thumbnailClassName }: LightboxProp
     }
   };
 
+  const thumb = (at: number): LightboxThumbProps => ({
+    ref: (node) => {
+      thumbs.current[at] = node;
+    },
+    type: "button",
+    "aria-haspopup": "dialog",
+    onClick: () => show(at),
+    "data-viewing": (open && at === index) || undefined,
+  });
+
   return (
     <>
-      <ul
-        aria-label={label}
-        data-slot="lightbox"
-        className={cn("grid grid-cols-3 gap-2", className)}
-      >
-        {images.map((image, at) => (
-          <li key={image.src}>
-            <button
-              ref={(node) => {
-                thumbs.current[at] = node;
-              }}
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => show(at)}
-              className={cn(
-                "group block w-full cursor-zoom-in overflow-hidden rounded-lg bg-muted outline-none",
-                "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                "aspect-square",
-                thumbnailClassName,
-              )}
-            >
-              {/* biome-ignore lint/performance/noImgElement: framework-agnostic; pass optimised URLs as thumbnail and src */}
-              <img
-                src={image.thumbnail ?? image.src}
-                alt={image.alt}
-                draggable={false}
+      {children ? (
+        children(thumb)
+      ) : (
+        <ul
+          aria-label={label}
+          data-slot="lightbox"
+          className={cn("grid grid-cols-3 gap-2", className)}
+        >
+          {images.map((image, at) => (
+            <li key={image.src}>
+              <button
+                {...thumb(at)}
                 className={cn(
-                  "size-full object-cover transition-transform duration-(--duration-slow) ease-(--ease-smooth) group-hover:scale-[1.04]",
-                  // The photo is in the viewer while it's open.
-                  open && at === index && "invisible",
+                  "group block w-full cursor-zoom-in overflow-hidden rounded-lg bg-muted outline-none",
+                  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  "aspect-square",
+                  thumbnailClassName,
                 )}
-              />
-            </button>
-          </li>
-        ))}
-      </ul>
+              >
+                {/* biome-ignore lint/performance/noImgElement: framework-agnostic; pass optimised URLs as thumbnail and src */}
+                <img
+                  src={image.thumbnail ?? image.src}
+                  alt={image.alt}
+                  draggable={false}
+                  className={cn(
+                    "size-full object-cover transition-transform duration-(--duration-slow) ease-(--ease-smooth) group-hover:scale-[1.04]",
+                    // The photo is in the viewer while it's open.
+                    open && at === index && "invisible",
+                  )}
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <DialogPrimitive.Root
         open={open}
@@ -349,5 +377,5 @@ function Icon({ d }: { d: string }) {
   );
 }
 
-export type { LightboxImage, LightboxProps };
+export type { LightboxImage, LightboxProps, LightboxThumbProps };
 export { Lightbox };
