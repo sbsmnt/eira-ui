@@ -291,6 +291,13 @@ function exportedNames(text: string) {
     .filter((part) => part && !part.startsWith("type "));
 }
 
+/** The names of everything a component exports, without its types. */
+export function getParts(name: string) {
+  const text = readFileSync(path.join(componentDir, `${name}.tsx`), "utf8");
+  const declared = [...text.matchAll(/^export (?:async )?(?:function|const) (\w+)/gm)];
+  return [...exportedNames(text), ...declared.flatMap((match) => match[1] ?? [])];
+}
+
 /**
  * The import for all of a component's parts, in the order given. Throws when the names
  * aren't exactly what the component exports, so its docs can't fall behind.

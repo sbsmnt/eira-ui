@@ -6,7 +6,15 @@ import { Hero } from "~/app/_components/hero";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { LegacyAnchors } from "~/app/_components/legacy-anchors";
 import { RichText } from "~/app/_components/rich-text";
+import { pageMetadata, registryConfig } from "~/app/_lib/site";
 import registry from "../../../../registry.json";
+
+export const metadata = pageMetadata({
+  title: "Eira — motion-first React components",
+  description:
+    "Eira is a React design system with motion built in, distributed as a shadcn-compatible registry.",
+  path: "/",
+});
 
 function Code({ children }: { children: string }) {
   return (
@@ -55,7 +63,7 @@ export default function Home() {
               1. In an app set up with the shadcn CLI, register the <code>@eira</code> namespace in{" "}
               <code>components.json</code>:
             </p>
-            <Code>{`"registries": {\n  "@eira": "https://<docs-url>/r/{name}.json"\n}`}</Code>
+            <Code>{registryConfig}</Code>
           </li>
           <li>
             <p className="text-muted-foreground">
@@ -74,6 +82,13 @@ export default function Home() {
             </Code>
           </li>
         </ol>
+        <p className="mt-6 max-w-3xl text-sm text-muted-foreground">
+          Building with a coding agent?{" "}
+          <Link href="/ai" className="text-foreground underline underline-offset-2">
+            Teach it Eira
+          </Link>{" "}
+          with one command.
+        </p>
       </Section>
 
       <Section

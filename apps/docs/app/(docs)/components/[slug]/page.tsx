@@ -7,11 +7,14 @@ import { componentPages, findComponentPage } from "~/app/_components/component-p
 import { componentParts } from "~/app/_components/component-parts";
 import { DemoCodeProvider } from "~/app/_components/demo";
 import { InstallCommand } from "~/app/_components/install-command";
+import { PageForAgents } from "~/app/_components/page-for-agents";
 import { PartsReference } from "~/app/_components/parts-reference";
 import { plainText, RichText } from "~/app/_components/rich-text";
 import { Showcase } from "~/app/_components/showcases";
 import { getDemoCode, getUsage } from "~/app/_lib/demo-source";
 import { getBuiltOn, getLibraries } from "~/app/_lib/dependencies";
+import { markdownPath } from "~/app/_lib/markdown";
+import { pageMetadata } from "~/app/_lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +28,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = findComponentPage((await params).slug);
   if (!page) return {};
-  return { title: `${page.title} — Eira`, description: plainText(page.description) };
+  return pageMetadata({
+    title: `${page.title} — Eira`,
+    description: plainText(page.description),
+    path: `/components/${page.slug}`,
+    image: `component-${page.slug}`,
+    markdown: markdownPath(page.slug),
+  });
 }
 
 function Heading({ id, children }: { id: string; children: React.ReactNode }) {
@@ -67,6 +76,9 @@ export default async function ComponentPage({ params }: Props) {
         <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
           <RichText>{page.description}</RichText>
         </p>
+        <div className="mt-5">
+          <PageForAgents path={markdownPath(slug)} />
+        </div>
       </header>
 
       {featured && (

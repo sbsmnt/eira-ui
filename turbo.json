@@ -3,6 +3,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "env": ["SITE_URL", "VERCEL_ENV"],
       "outputs": [".next/**", "!.next/cache/**", "out/**"]
     },
     "dev": {

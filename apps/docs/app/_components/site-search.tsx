@@ -11,7 +11,7 @@ import {
 } from "@eira/ui/components/command";
 import { Kbd, KbdGroup } from "@eira/ui/components/kbd";
 import { cn } from "@eira/ui/lib/utils";
-import { AppWindow, BookOpen, Download, Palette, Search, Shapes } from "lucide-react";
+import { AppWindow, BookOpen, Bot, Download, Palette, Search, Shapes } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { components, hrefFor } from "~/app/_components/docs-nav";
@@ -125,6 +125,12 @@ export function SiteSearch({
               onSelect={() => jump("install")}
             >
               <Download /> Install
+            </CommandItem>
+            <CommandItem
+              keywords={["agent", "claude", "cursor", "codex", "skill", "mcp", "llms.txt"]}
+              onSelect={() => jump("ai")}
+            >
+              <Bot /> Use with AI
             </CommandItem>
           </CommandGroup>
         </CommandList>

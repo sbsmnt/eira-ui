@@ -73,6 +73,7 @@ function useActiveEntry() {
   const home = useHomeSection(pathname === "/");
   if (pathname === "/") return home;
   if (pathname.startsWith("/components/")) return pathname.split("/")[2];
+  if (pathname === "/ai") return "ai";
   if (pathname === "/icons") return "icons";
   return undefined;
 }

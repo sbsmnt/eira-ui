@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import { SiteHeader } from "~/app/_components/site-header";
+import { pageMetadata } from "~/app/_lib/site";
 import { iconEntries } from "./_components/icon-data";
 import { IconExamples, IconProps } from "./_components/icon-examples";
 import { IconExplorer } from "./_components/icon-explorer";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Animated icons — Eira",
   description:
     "Search Eira's animated Lucide icons, try every animation and prop, and copy the code.",
-};
+  path: "/icons",
+  image: "icons",
+});
 
 function Section({
   id,

@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import { SiteHeader } from "~/app/_components/site-header";
+import { pageMetadata } from "~/app/_lib/site";
 import { ThemePlayground } from "./_components/theme-playground";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Theme playground — Eira",
   description:
     "Tune Eira's colour, shape and motion tokens, preview them on real components and export the CSS.",
-};
+  path: "/themes",
+  image: "themes",
+});
 
 export default function ThemesPage() {
   return (

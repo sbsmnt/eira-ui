@@ -1,0 +1,17 @@
+import type { MetadataRoute } from "next";
+import { componentPages } from "~/app/_components/component-pages";
+import { absolute, isPublic } from "~/app/_lib/site";
+import { examples } from "~/app/examples/_components/examples";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  if (!isPublic) return [];
+  return [
+    "",
+    "/ai",
+    "/icons",
+    "/themes",
+    "/examples",
+    ...examples.map(({ slug }) => `/examples/${slug}`),
+    ...componentPages.map(({ slug }) => `/components/${slug}`),
+  ].map((path) => ({ url: absolute(path) }));
+}

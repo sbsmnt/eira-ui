@@ -12,6 +12,7 @@ const links = [
   // Phones have no room for a fourth, and find it in the menu and the search instead.
   { href: "/examples", label: "Examples", wide: true },
   { href: "/themes", label: "Theme playground", short: "Themes" },
+  { href: "/ai", label: "Use with AI", widest: true },
 ] as const;
 
 /**
@@ -64,6 +65,7 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
                 className={cn(
                   "rounded-md px-2 py-1.5 whitespace-nowrap text-muted-foreground transition-colors sm:px-3 duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground aria-[current=page]:text-foreground aria-[current=page]:font-medium",
                   "wide" in link && "hidden sm:block",
+                  "widest" in link && "hidden lg:block",
                 )}
               >
                 {"short" in link ? (

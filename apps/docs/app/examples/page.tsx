@@ -1,17 +1,19 @@
 import { Badge } from "@eira/ui/components/badge";
 import { ArrowRight } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { componentPages } from "~/app/_components/component-pages";
 import { SiteHeader } from "~/app/_components/site-header";
+import { pageMetadata } from "~/app/_lib/site";
 import { ExamplePreview } from "./_components/example-preview";
 import { examples } from "./_components/examples";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Examples — Eira",
   description:
     "Full pages built from Eira's components: a dashboard, a landing page, an AI chat and a project workspace.",
-};
+  path: "/examples",
+  image: "examples",
+});
 
 const titleOf = (slug: string) => componentPages.find((page) => page.slug === slug)?.title ?? slug;
 

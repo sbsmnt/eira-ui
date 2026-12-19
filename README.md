@@ -51,6 +51,7 @@ packages/ui/          Component source (what the registry ships)
 apps/docs/            Docs and showcase site (Next.js)
   app/examples/         Full pages made with the components
   app/themes/           Theme playground
+skills/eira/          Skill for coding agents; ships as @eira/skill
 registry.json         shadcn registry definition → apps/docs/public/r/*.json
 scripts/build-theme.mjs  Generates the `theme` item in registry.json from eira.css
 ```
@@ -70,6 +71,12 @@ pnpm registry:build   # regenerates the theme item, writes apps/docs/public/r/*.
 pnpm registry:check   # fails if registry.json is out of date with eira.css
 pnpm build            # registry + docs production build
 ```
+
+## The site's address
+
+Set `SITE_URL` (such as `https://eira.example`) when building the docs for real. The install steps,
+`llms.txt`, sitemap, canonical links and share images all use it. Without it the site works, but
+tells search engines not to list it.
 
 ## Theme playground
 
@@ -120,6 +127,25 @@ Eira installs into any Tailwind v4 app that uses the shadcn CLI (`pnpm dlx shadc
 Step 2 is optional. Every component depends on `@eira/theme`, so installing one adds the
 tokens it needs (surface colours, motion) but **keeps the app's existing palette**. Without
 step 2, Eira components take on the app's own colours.
+
+## For coding agents
+
+`@eira/skill` teaches Claude Code and other agents to build with Eira: which component to choose,
+the rules for colour, motion and forms, and recipes for common screens.
+
+```bash
+pnpm dlx shadcn add @eira/skill
+```
+
+It lands in `.claude/skills/eira/`, and Claude Code picks it up by itself. For an agent that looks
+elsewhere, copy the folder there or point to its `SKILL.md`.
+
+The docs site explains this at `/ai`. It also serves `/llms.txt`, and any component's page as
+Markdown: add `.md` to its address.
+
+The source is in `skills/eira/`. `pnpm registry:build` regenerates its component list, and
+`pnpm registry:check` fails if that's out of date or the skill names a component, part or registry
+item that doesn't exist.
 
 ## Motion principles
 

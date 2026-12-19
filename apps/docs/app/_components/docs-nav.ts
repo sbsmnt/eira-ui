@@ -14,6 +14,7 @@ import {
   Bold,
   BookOpen,
   BookOpenText,
+  Bot,
   BotMessageSquare,
   Braces,
   BrainCircuit,
@@ -162,6 +163,7 @@ export type SectionLink = { id: string; label: string; icon: LucideIcon };
 export function hrefFor(id: string) {
   if (id === "introduction") return "/";
   if (id === "install") return "/#install";
+  if (id === "ai") return "/ai";
   if (id === "icons") return "/icons";
   return `/components/${id}`;
 }
@@ -330,6 +332,7 @@ export const navGroups: { label: string; items: SectionLink[] }[] = [
     items: [
       { id: "introduction", label: "Introduction", icon: BookOpen },
       { id: "install", label: "Install", icon: Download },
+      { id: "ai", label: "Use with AI", icon: Bot },
     ],
   },
   { label: "Components", items: components },
