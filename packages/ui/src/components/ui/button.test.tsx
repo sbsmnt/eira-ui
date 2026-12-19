@@ -91,6 +91,20 @@ describe("Button", () => {
     expect(link).toHaveClass(...buttonVariants({ variant: "secondary" }).split(" "));
   });
 
+  it("gives links no height or padding of their own, at any size", () => {
+    for (const size of ["sm", "md", "lg"] as const) {
+      const { unmount } = render(
+        <Button variant="link" size={size}>
+          Read more
+        </Button>,
+      );
+      const link = screen.getByRole("button");
+      expect(link).toHaveClass("h-auto", "px-0");
+      expect(link.className).not.toMatch(/(^| )(h-\d+|px-[1-9])/);
+      unmount();
+    }
+  });
+
   it("forwards refs to the underlying element", () => {
     const ref = createRef<HTMLButtonElement>();
     render(<Button ref={ref}>Ref</Button>);

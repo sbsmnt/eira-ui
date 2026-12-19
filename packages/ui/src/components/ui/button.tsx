@@ -32,7 +32,7 @@ const buttonVariants = cva(
         ghost: "text-foreground hover:bg-accent hover:text-accent-foreground",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 hover:shadow-md hover:shadow-destructive/25 focus-visible:ring-destructive",
-        link: "h-auto px-0 text-primary underline-offset-4 hover:underline active:scale-100",
+        link: "text-primary underline-offset-4 hover:underline active:scale-100",
       },
       size: {
         sm: "h-8 px-3 text-sm gap-1.5 [&_svg]:size-3.5",
@@ -41,6 +41,8 @@ const buttonVariants = cva(
         icon: "size-10 [&_svg]:size-4",
       },
     },
+    // A link takes no more room than its text. Here rather than above, as the size would win.
+    compoundVariants: [{ variant: "link", size: ["sm", "md", "lg"], className: "h-auto px-0" }],
     defaultVariants: {
       variant: "primary",
       size: "md",
