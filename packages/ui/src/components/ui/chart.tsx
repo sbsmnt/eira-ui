@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  *     visits: { label: "Visits", color: "var(--chart-1)" },
  *   } satisfies ChartConfig;
  *
- *   <ChartContainer config={config} className="h-64">
+ *   <ChartContainer config={config} className="aspect-auto h-64 w-full">
  *     <BarChart data={data}>
  *       <CartesianGrid vertical={false} />
  *       <XAxis dataKey="month" />

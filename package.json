@@ -16,8 +16,8 @@
     "lint:fix": "biome check --write",
     "format": "biome format --write",
     "icons:generate": "node scripts/icons/generate.mjs",
-    "registry:build": "node scripts/build-theme.mjs && biome format --write registry.json && shadcn build -o apps/docs/public/r",
-    "registry:check": "node scripts/build-theme.mjs --check && node scripts/icons/generate.mjs --check"
+    "registry:build": "node scripts/build-theme.mjs && node --experimental-strip-types scripts/build-skill.mjs && biome format --write registry.json && shadcn build -o apps/docs/public/r",
+    "registry:check": "node scripts/build-theme.mjs --check && node scripts/icons/generate.mjs --check && node --experimental-strip-types scripts/build-skill.mjs --check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",

@@ -935,7 +935,7 @@ export const componentPages: ComponentPage[] = [
   {
     slug: "timeline",
     title: "Timeline",
-    description: "Events in order: an activity feed, an order&apos;s journey, a release pipeline.",
+    description: "Events in order: an activity feed, an order's journey, a release pipeline.",
     showcase: "timeline-showcase.tsx",
   },
   {

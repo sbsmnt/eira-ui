@@ -312,6 +312,29 @@
       ]
     },
     {
+      "name": "skill",
+      "type": "registry:item",
+      "title": "Agent skill",
+      "description": "Teaches coding agents to build with Eira: which component to choose, the house rules and tested recipes.",
+      "files": [
+        {
+          "path": "skills/eira/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/eira/SKILL.md"
+        },
+        {
+          "path": "skills/eira/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/eira/references/components.md"
+        },
+        {
+          "path": "skills/eira/references/recipes.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/eira/references/recipes.md"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
