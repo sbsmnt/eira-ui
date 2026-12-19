@@ -80,6 +80,7 @@ import { LogIn } from "@eira/ui/components/icons/log-in";
 import { Logs } from "@eira/ui/components/icons/logs";
 import { Magnet } from "@eira/ui/components/icons/magnet";
 import { MapPin } from "@eira/ui/components/icons/map-pin";
+import { MapPinned } from "@eira/ui/components/icons/map-pinned";
 import { Megaphone } from "@eira/ui/components/icons/megaphone";
 import { MessageCircle } from "@eira/ui/components/icons/message-circle";
 import { MessageSquare } from "@eira/ui/components/icons/message-square";
@@ -132,6 +133,7 @@ import { Star } from "@eira/ui/components/icons/star";
 import { Table2 } from "@eira/ui/components/icons/table-2";
 import { Tag } from "@eira/ui/components/icons/tag";
 import { Tags } from "@eira/ui/components/icons/tags";
+import { Target } from "@eira/ui/components/icons/target";
 import { TextCursorInput } from "@eira/ui/components/icons/text-cursor-input";
 import { TextInitial } from "@eira/ui/components/icons/text-initial";
 import { TextSearch } from "@eira/ui/components/icons/text-search";
@@ -188,6 +190,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "cookie-consent": Cookie,
   "copy-button": Copy,
   countdown: Hourglass,
+  "image-hotspots": Target,
   "currency-input": Banknote,
   "data-table": Sheet,
   "date-picker": CalendarDays,
@@ -228,6 +231,7 @@ export const componentIcons: Record<string, AnimatedIcon> = {
   "magnetic-button": Magnet,
   marquee: MoveHorizontal,
   "masked-input": Asterisk,
+  map: MapPinned,
   "masonry-gallery": Image,
   "mention-input": AtSign,
   menubar: AppWindow,

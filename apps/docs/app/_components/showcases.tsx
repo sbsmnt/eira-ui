@@ -61,6 +61,7 @@ import { HeatmapShowcase } from "~/app/_components/heatmap-showcase";
 import { HoldButtonShowcase } from "~/app/_components/hold-button-showcase";
 import { HoverCardShowcase } from "~/app/_components/hover-card-showcase";
 import { ImageCropperShowcase } from "~/app/_components/image-cropper-showcase";
+import { ImageHotspotsShowcase } from "~/app/_components/image-hotspots-showcase";
 import { InlineEditShowcase } from "~/app/_components/inline-edit-showcase";
 import { InputGroupShowcase } from "~/app/_components/input-group-showcase";
 import { InputShowcase } from "~/app/_components/input-showcase";
@@ -75,6 +76,7 @@ import { ListShowcase } from "~/app/_components/list-showcase";
 import { LogViewerShowcase } from "~/app/_components/log-viewer-showcase";
 import { LogoCloudShowcase } from "~/app/_components/logo-cloud-showcase";
 import { MagneticButtonShowcase } from "~/app/_components/magnetic-button-showcase";
+import { MapShowcase } from "~/app/_components/map-showcase";
 import { MarqueeShowcase } from "~/app/_components/marquee-showcase";
 import { MaskedInputShowcase } from "~/app/_components/masked-input-showcase";
 import { MasonryGalleryShowcase } from "~/app/_components/masonry-gallery-showcase";
@@ -217,6 +219,8 @@ const showcases: Record<string, ComponentType> = {
   testimonials: TestimonialsShowcase,
   countdown: CountdownShowcase,
   "masonry-gallery": MasonryGalleryShowcase,
+  map: MapShowcase,
+  "image-hotspots": ImageHotspotsShowcase,
   "query-builder": QueryBuilderShowcase,
   reactions: ReactionsShowcase,
   recap: RecapShowcase,

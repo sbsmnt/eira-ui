@@ -254,7 +254,6 @@ export const componentPages: ComponentPage[] = [
     description:
       "Counts down to a launch or an offer's end, with flip cards, rolling digits, rings or text.",
     showcase: "countdown-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "currency-input",
@@ -410,6 +409,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "hover-card-showcase.tsx",
   },
   {
+    slug: "image-hotspots",
+    title: "Image hotspots",
+    description:
+      "A picture with spots to press, that can zoom in, lead a tour or let people place their own.",
+    showcase: "image-hotspots-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "inline-edit",
     title: "Inline edit",
     description: "Text people can rename where it sits: click it, type, press Enter.",
@@ -507,6 +514,14 @@ export const componentPages: ComponentPage[] = [
     showcase: "magnetic-button-showcase.tsx",
   },
   {
+    slug: "map",
+    title: "Map",
+    description:
+      "Pins, areas and routes on a map to drag, zoom and fly around, with or without streets.",
+    showcase: "map-showcase.tsx",
+    isNew: true,
+  },
+  {
     slug: "marquee",
     title: "Marquee",
     description:
@@ -525,7 +540,6 @@ export const componentPages: ComponentPage[] = [
     title: "Masonry gallery",
     description: "Photos of any shape, fitted together in columns or rows without cropping them.",
     showcase: "masonry-gallery-showcase.tsx",
-    isNew: true,
   },
   {
     slug: "mention-input",

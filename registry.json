@@ -2781,6 +2781,42 @@
       ]
     },
     {
+      "name": "map",
+      "type": "registry:ui",
+      "title": "Map",
+      "description": "A map to drag, zoom and fly around, with pins, areas and routes, and street tiles from any provider.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@eira/theme", "@eira/motion"],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/map.tsx",
+          "type": "registry:ui",
+          "target": "@ui/map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-hotspots",
+      "type": "registry:ui",
+      "title": "Image Hotspots",
+      "description": "A picture with spots to press, that can zoom in, lead a tour or let people place their own.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "@eira/theme",
+        "@eira/motion",
+        "@eira/button",
+        "@eira/popover"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-hotspots.tsx",
+          "type": "registry:ui",
+          "target": "@ui/image-hotspots.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
