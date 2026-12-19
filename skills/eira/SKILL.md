@@ -15,10 +15,12 @@ or in the files.
    under `registries`. If it doesn't, ask for the registry's address; don't guess one. See what's
    already in `components/ui/`.
 2. **Choose a component** with the tables below, or search
-   [references/components.md](references/components.md), which lists all of them with every part they
-   export. Before building anything by hand, check there: it probably exists.
+   [references/components.md](references/components.md), which says when to use each
+   one and lists every part it exports. It's long, so search it for a word or a `## name` rather than
+   reading it all. Before building anything by hand, check there: it probably exists.
 3. **Install what's missing:** `npx shadcn@latest add @eira/data-table @eira/stat`. What they depend
-   on comes along. Never retype a component from memory.
+   on comes along, except what only your own code imports: add `zod` for schemas and `lucide-react`
+   for icons if `package.json` lacks them. Never retype a component from memory.
 4. **Read the comment at the top of the installed file.** It has a working example and explains the
    behaviour. The props are documented in the same file.
 5. **Build**, starting from [references/recipes.md](references/recipes.md) if one fits: app setup,
@@ -125,6 +127,8 @@ or in the files.
 - Eira says `surface` where shadcn says `card` or `popover`.
 - There are no success or warning colours in the theme. Use what has them built in:
   `<Alert variant="success">`, `toast.success()`, `<Stat change={…}>`.
+- For a set of statuses, use `Badge` by how much each needs attention: `primary` for new, `soft` for
+  under way, `outline` for done, `destructive` for a problem. The word says which it is.
 - For charts, use `var(--chart-1)` to `var(--chart-5)` as they are. Don't wrap them in `hsl()`.
 - A chart keeps a 16:9 shape unless told otherwise. To fill its card, give `ChartContainer`
   `className="aspect-auto h-64 w-full"`.
@@ -145,7 +149,8 @@ or in the files.
 
 - `Button`: `variant` is `primary` (the default), `secondary`, `outline`, `ghost`, `destructive` or
   `link`, and `size` is `sm`, `md`, `lg` or `icon`. There's **no `variant="default"` or
-  `size="default"`**.
+  `size="default"`**. A few others, such as `Toggle` and `Item`,
+  do have a `default` variant.
 - `Badge`: `primary`, `secondary`, `soft`, `outline` or `destructive`, in `sm` or `md`.
 - `Alert`: `neutral`, `info`, `success`, `warning` or `destructive`.
 - Toasts come from `@/components/ui/toast`, not `sonner`.
@@ -160,6 +165,10 @@ or in the files.
   `required` and `disabled` for you, so don't pass `htmlFor`, `id` or `aria-*` yourself.
 - With a schema, use `form`: `useForm`, `Form`, `FormField` and `FormSubmit`. It works with Zod,
   Valibot or any Standard Schema library. Don't add react-hook-form.
+- Only text fields take `{...field}`. The others need `value` and `onValueChange`; see "A form with
+  other controls" in the recipes.
+- A short form, up to about six fields, goes in a `dialog`. Use a `sheet` if it's longer, or if people
+  need to see the page while they fill it in.
 - Say what's wrong and how to fix it: "Enter an email like ana@example.com", not "Invalid input".
 
 ### Icons
@@ -175,6 +184,8 @@ or in the files.
 
 - `DialogContent`, `SheetContent` and `DrawerContent` always need their title. Hide it with
   `className="sr-only"` if you must.
+- A dialog or sheet opened without its trigger, such as from a table row, doesn't know where to put
+  focus when it closes. Put it back in `onCloseAutoFocus`, as in the recipe.
 - For a link that looks like a button, use `<Button asChild><a href="…">…</a></Button>`.
   `loading` doesn't work together with `asChild`.
 - Keep anything people need to act on out of tooltips.
@@ -183,7 +194,9 @@ or in the files.
 
 - Nearly every component is a client component. In Next.js, render them from server components
   freely, but functions such as `onClick`, `columns` or `render` need a `"use client"` file.
-- Give dates and numbers a fixed locale, or the server's text won't match the browser's.
+- Give dates and numbers a fixed locale, or the server's text won't match the browser's. Pass the same
+  `locale` to `Stat`, which otherwise uses the computer's, and to `DatePicker`, `DateRangePicker` and
+  `CurrencyInput`, which otherwise use `en-US`.
 
 ## Changing a component
 
@@ -199,4 +212,5 @@ do, and say so, since installing it again would overwrite the change.
 - [ ] `<Toaster />` is there once if `toast()` is used, and `MotionConfig` wraps the app.
 - [ ] Every field has a label, every icon button has a name, every dialog has a title.
 - [ ] Loading, empty and error states are there, not just the full one.
-- [ ] It works in dark mode, at phone width and with the keyboard.
+- [ ] It works in dark mode, at phone width and with the keyboard. The columns that matter in a table
+      fit on a phone without scrolling sideways.

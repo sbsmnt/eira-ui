@@ -20,6 +20,9 @@ import { cn } from "@/lib/utils";
  *
  * When pressed, a fill pops in behind the content. In a single-choice group the fill slides
  * from the old choice to the new one; in a multiple-choice group each item pops on its own.
+ *
+ * Pressing the chosen item of a single-choice group clears it, and `onValueChange` gets "". To
+ * always keep one chosen, ignore that: `onValueChange={(next) => next && setValue(next)}`.
  */
 
 const toggleVariants = cva(

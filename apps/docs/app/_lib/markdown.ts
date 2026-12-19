@@ -1,3 +1,4 @@
+import { componentGuidance } from "~/app/_components/component-guidance";
 import { componentPages, findComponentPage } from "~/app/_components/component-pages";
 import { componentParts } from "~/app/_components/component-parts";
 import { examples } from "~/app/examples/_components/examples";
@@ -24,6 +25,7 @@ export const setupSteps = [
 export function componentMarkdown(slug: string): string | null {
   const page = findComponentPage(slug);
   if (!page) return null;
+  const guidance = componentGuidance[slug];
   const usage = getUsage(slug);
   const groups = componentParts[slug];
   const libraries = getLibraries(slug);
@@ -32,6 +34,18 @@ export function componentMarkdown(slug: string): string | null {
   const sections = [
     `# ${page.title}`,
     page.description,
+    ...(guidance
+      ? [
+          "## When to use it",
+          [
+            ...guidance.use.map((reason) => `- Use it ${reason}.`),
+            ...guidance.instead.map(
+              ([need, other]) =>
+                `- To ${need}, use [${findComponentPage(other)?.title}](${absolute(markdownPath(other))}) instead.`,
+            ),
+          ].join("\n"),
+        ]
+      : []),
     "## Install",
     code(`npx shadcn@latest add @eira/${slug}`, "bash"),
     `This needs the \`@eira\` registry in \`components.json\`. See ${absolute("/llms.txt")}.`,

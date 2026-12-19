@@ -58,7 +58,12 @@ import { cn } from "@/lib/utils";
  * Search matches any visible column's text. Sorting glides rows to their new places, rows
  * that stop matching fade out, and paging slides the rows in from the side you're heading.
  * Ticking rows raises a bar with the count and your actions. Pass `filter` for filters of
- * your own, such as a status picker in `toolbar`.
+ * your own, such as a status picker in `toolbar`. Keep it the same function between renders with
+ * `useCallback`, because a new one goes back to the first page.
+ *
+ * Search reads `value`, so give dates one that's text. Ticked rows stay ticked when a filter hides
+ * them. On a phone the table scrolls sideways; hide what matters least with a column's
+ * `className`, like "max-sm:hidden".
  *
  * For thousands of rows, give it a `maxHeight` in place of pages: the rows scroll under a
  * fixed header, and only the ones in view are drawn. Columns then share the width evenly, so
@@ -97,7 +102,10 @@ type DataTableProps<T> = Omit<React.ComponentProps<"div">, "children"> & {
   /** Show the search field. Defaults to true. */
   search?: boolean;
   searchPlaceholder?: string;
-  /** Your own filter, applied before search, e.g. from a status picker in `toolbar`. */
+  /**
+   * Your own filter, applied before search, e.g. from a status picker in `toolbar`. Wrap it in
+   * `useCallback`: a new function goes back to the first page.
+   */
   filter?: (row: T) => boolean;
   /** Extra controls beside the search field. */
   toolbar?: React.ReactNode;
@@ -113,7 +121,7 @@ type DataTableProps<T> = Omit<React.ComponentProps<"div">, "children"> & {
   /** Actions for the ticked rows, shown in a bar that rises while any are ticked. */
   selectionActions?: (rows: T[], clear: () => void) => React.ReactNode;
   onSelectionChange?: (ids: RowId[]) => void;
-  /** Shown when nothing matches. */
+  /** Shown when there are no rows, or none match. Replaces both built-in messages. */
   empty?: React.ReactNode;
   /** The table's accessible name. */
   label?: string;

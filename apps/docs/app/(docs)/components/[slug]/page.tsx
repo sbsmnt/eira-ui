@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { componentGuidance } from "~/app/_components/component-guidance";
 import { componentPages, findComponentPage } from "~/app/_components/component-pages";
 import { componentParts } from "~/app/_components/component-parts";
 import { DemoCodeProvider } from "~/app/_components/demo";
@@ -25,12 +26,19 @@ export function generateStaticParams() {
   return componentPages.map((page) => ({ slug: page.slug }));
 }
 
+/** The description, with what kind of thing it is where search results have room for it. */
+function searchDescription(description: string) {
+  const text = plainText(description);
+  const longer = `${text} A React component, installed with the shadcn CLI.`;
+  return longer.length <= 160 ? longer : text;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = findComponentPage((await params).slug);
   if (!page) return {};
   return pageMetadata({
-    title: `${page.title} — Eira`,
-    description: plainText(page.description),
+    title: `${componentGuidance[page.slug]?.title ?? page.title} — Eira`,
+    description: searchDescription(page.description),
     path: `/components/${page.slug}`,
     image: `component-${page.slug}`,
     markdown: markdownPath(page.slug),
@@ -50,6 +58,7 @@ export default async function ComponentPage({ params }: Props) {
   const page = findComponentPage(slug);
   if (!page) notFound();
 
+  const guidance = componentGuidance[slug];
   const usage = getUsage(slug);
   const libraries = getLibraries(slug);
   const builtOn = getBuiltOn(slug);
@@ -86,6 +95,34 @@ export default async function ComponentPage({ params }: Props) {
           <DemoCodeProvider code={code} only={featured}>
             <Showcase slug={slug} />
           </DemoCodeProvider>
+        </section>
+      )}
+
+      {guidance && (
+        <section aria-labelledby="when" className="grid max-w-3xl gap-4">
+          <Heading id="when">When to use it</Heading>
+          <ul className="grid list-disc gap-1.5 pl-5 marker:text-muted-foreground">
+            {guidance.use.map((reason) => (
+              <li key={reason}>Use it {reason}.</li>
+            ))}
+          </ul>
+          <div>
+            <h3 className="text-sm font-medium">Something else may suit better</h3>
+            <ul className="mt-2 grid gap-1.5 text-sm text-muted-foreground">
+              {guidance.instead.map(([need, other]) => (
+                <li key={need}>
+                  To {need}, use{" "}
+                  <Link
+                    href={`/components/${other}`}
+                    className="font-medium text-foreground underline underline-offset-2"
+                  >
+                    {findComponentPage(other)?.title}
+                  </Link>
+                  .
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 

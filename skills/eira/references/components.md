@@ -10,11 +10,21 @@ Props and a working example are in the comment at the top of each installed file
 
 Sections that open and close in place, for FAQs, settings and long details.
 
+- Use it for several sections people read one or two of.
+- Use it when the headings alone tell people where to look.
+- To show or hide a single section, use `collapsible` instead.
+- To switch between views of equal weight, use `tabs` instead.
+
 Parts: `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`
 
 ## address-autocomplete
 
 A field that suggests addresses as you type, from any address service you plug in.
+
+- Use it in checkouts and sign-ups, to save typing a whole address.
+- Use it with the address service you already have.
+- To pick from a list you hold yourself, use `combobox` instead.
+- To show a place, use `map` instead.
 
 Parts: `AddressAutocomplete`
 
@@ -22,11 +32,23 @@ Parts: `AddressAutocomplete`
 
 Messages that stay on the page until they're dealt with. For brief confirmations, use a toast.
 
+- Use it for a message that matters until it's dealt with.
+- Use it next to what it's about, such as above a form that failed.
+- To confirm something that just happened, use `toast` instead.
+- To tell everyone something, across the top, use `announcement-banner` instead.
+- To ask before doing something, use `alert-dialog` instead.
+
 Parts: `Alert`, `AlertActions`, `AlertDescription`, `AlertTitle`, `alertVariants`
 
 ## alert-dialog
 
 Asks for confirmation before something that can't easily be undone.
+
+- Use it before something hard to undo, such as deleting a project.
+- Use it when the question needs an answer before anything else.
+- To do a task in a window, use `dialog` instead.
+- To confirm without a question, use `hold-button` instead.
+- To offer undo afterwards, use `toast` instead.
 
 Parts: `AlertDialog`, `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogContent`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogMedia`, `AlertDialogTitle`, `AlertDialogTrigger`
 
@@ -34,11 +56,21 @@ Parts: `AlertDialog`, `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogCont
 
 News across the top of the page, with several messages, a countdown and a close button that remembers.
 
+- Use it for news that concerns every page, such as a sale or planned downtime.
+- Use it when people should be able to close it for good.
+- To say something about one part of a page, use `alert` instead.
+- To ask about cookies, use `cookie-consent` instead.
+
 Parts: `AnnouncementBanner`, `announcementBannerVariants`, `BannerCountdown`
 
 ## artifact-panel
 
 A place beside the chat for the pages, documents and code an AI makes, with every version kept.
+
+- Use it when an AI makes documents, pages or code worth keeping beside the chat.
+- Use it when people compare or go back to earlier versions.
+- To show a short piece of code in an answer, use `code-block` instead.
+- To split a page into panels you can resize, use `resizable` instead.
 
 Parts: `ArtifactCard`, `ArtifactFrame`, `ArtifactMain`, `ArtifactPanel`, `ArtifactWorkspace`
 
@@ -46,11 +78,20 @@ Parts: `ArtifactCard`, `ArtifactFrame`, `ArtifactMain`, `ArtifactPanel`, `Artifa
 
 Keeps media at a fixed shape as the width changes.
 
+- Use it to keep room for a picture, video or embed before it loads.
+- Use it when the width changes and the shape shouldn't.
+- To arrange photos of different shapes, use `masonry-gallery` instead.
+
 Parts: `AspectRatio`
 
 ## audio-player
 
 Plays music, podcasts and voice messages, with the waveform as the bar you seek with.
+
+- Use it for music, podcasts and voice messages.
+- Use it when people will want to jump to a moment.
+- To record someone's voice, use `voice-input` instead.
+- To play a video, use `video-player` instead.
 
 Parts: `AudioPlayer`, `getPeaks`
 
@@ -58,11 +99,20 @@ Parts: `AudioPlayer`, `getPeaks`
 
 Soft light that drifts slowly behind a hero or a section.
 
+- Use it behind one hero or section that should feel special.
+- Use it with little text on top, so it stays easy to read.
+- To have something calmer and more technical, use `grid-background` instead.
+
 Parts: `AuroraBackground`
 
 ## avatar
 
 A person's picture, with their initials while it loads or when there isn't one.
+
+- Use it next to a name, a comment or a message.
+- Use it in a group, to show who's involved.
+- To show who's here right now, use `presence` instead.
+- To let someone crop their picture, use `image-cropper` instead.
 
 Parts: `Avatar`, `AvatarFallback`, `AvatarGroup`, `AvatarImage`, `avatarVariants`
 
@@ -70,11 +120,22 @@ Parts: `Avatar`, `AvatarFallback`, `AvatarGroup`, `AvatarImage`, `avatarVariants
 
 Short labels for status, categories and counts.
 
+- Use it for a word or two of status, category or count.
+- Use it in tables, lists and headings, beside what it describes.
+- To let people add and remove labels, use `tag-input` instead.
+- To explain something in a sentence, use `alert` instead.
+
 Parts: `Badge`, `BadgeCount`, `badgeVariants`
 
 ## bar-list
 
 A ranked list of labelled bars for top products, sizes or sources, drawn to scale and re-sorting smoothly.
+
+- Use it to rank things by size, such as top pages or products.
+- Use it when the names matter as much as the numbers.
+- To show change over time, use `chart` instead.
+- To split a whole into shares, use `segmented-bar` instead.
+- To show people dropping off step by step, use `funnel` instead.
 
 Parts: `BarList`
 
@@ -82,11 +143,21 @@ Parts: `BarList`
 
 Cards of different sizes that fit together, to show what something can do.
 
+- Use it to show what a product does, with the best parts larger.
+- Use it on a landing page, for four to eight features.
+- To show photos, use `masonry-gallery` instead.
+- To hold ordinary content, use `card` instead.
+
 Parts: `BentoCard`, `BentoGrid`
 
 ## breadcrumb
 
 The path from the top of a site to the current page, so people know where they are and can step back up.
+
+- Use it on sites and apps more than two levels deep.
+- Use it when people arrive in the middle, such as from a search.
+- To show progress through steps, use `stepper` instead.
+- To go between sections side by side, use `tabs` instead.
 
 Parts: `Breadcrumb`, `BreadcrumbEllipsis`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbList`, `BreadcrumbPage`, `BreadcrumbSeparator`
 
@@ -94,11 +165,22 @@ Parts: `Breadcrumb`, `BreadcrumbEllipsis`, `BreadcrumbItem`, `BreadcrumbLink`, `
 
 Chat messages grouped by sender, with a typing indicator and replies that stream in.
 
+- Use it for messages between people.
+- Use it when you need a typing indicator and grouping by sender.
+- To show a conversation with an AI, use `chat-thread` instead.
+- To discuss one thing on a page, use `comment-thread` instead.
+
 Parts: `Bubble`, `BubbleActions`, `BubbleGroup`, `BubbleList`, `BubbleTyping`, `bubbleVariants`
 
 ## button
 
 Actions people can take, from saving a form to deleting a project.
+
+- Use it for anything that does something: save, send, delete.
+- Use it with one primary button in view, and quieter variants for the rest.
+- To turn something on or off, use `toggle` instead.
+- To join related buttons into one, use `button-group` instead.
+- To confirm by pressing and holding, use `hold-button` instead.
 
 Parts: `Button`, `buttonVariants`
 
@@ -106,11 +188,21 @@ Parts: `Button`, `buttonVariants`
 
 Joins related buttons into one control, like a split button or a toolbar segment.
 
+- Use it for a main action with a menu of variations.
+- Use it to join a few actions that belong together.
+- To choose one of several options, use `toggle` instead.
+- To fold many actions away, use `dropdown-menu` instead.
+
 Parts: `ButtonGroup`, `ButtonGroupSeparator`, `ButtonGroupText`, `buttonGroupVariants`
 
 ## calendar
 
 A month grid for picking a day or a range, in any language, with no date library.
+
+- Use it when the month should stay in view, such as for bookings.
+- Use it inside something of your own.
+- To pick a date in a form, use `date-picker` instead.
+- To show events, use `event-calendar` instead.
 
 Parts: `Calendar`
 
@@ -118,11 +210,22 @@ Parts: `Calendar`
 
 A surface that groups related content, with slots for a header, an action, content and a footer.
 
+- Use it to group content and actions that belong together.
+- Use it when there are several of them side by side.
+- To show one number with its trend, use `stat` instead.
+- To list rows with a picture, text and actions, use `item` instead.
+- To show off features of different sizes, use `bento-grid` instead.
+
 Parts: `Card`, `CardAction`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`
 
 ## carousel
 
 A row of slides you swipe, drag or step through.
+
+- Use it for a few slides of equal weight, such as product photos.
+- Use it when seeing only the first is fine, as many people will.
+- To open photos full screen, use `lightbox` instead.
+- To keep things moving by themselves, use `marquee` instead.
 
 Parts: `Carousel`, `CarouselContent`, `CarouselDots`, `CarouselItem`, `CarouselNext`, `CarouselPrevious`
 
@@ -130,11 +233,21 @@ Parts: `Carousel`, `CarouselContent`, `CarouselDots`, `CarouselItem`, `CarouselN
 
 A shopping cart in a side panel, with quantities, undo and a total that rolls.
 
+- Use it to show the cart without leaving the shop.
+- Use it when people change quantities before paying.
+- To show other details at the side, use `sheet` instead.
+
 Parts: `CartButton`, `CartDrawer`
 
 ## chart
 
 Bar, area, line and donut charts on Recharts, coloured by the theme's chart tokens.
+
+- Use it to compare values over time or between groups.
+- Use it when people will want to read exact values.
+- To show a trend in a small space, use `sparkline` instead.
+- To rank things by size, use `bar-list` instead.
+- To find patterns across two scales, such as day and hour, use `heatmap` instead.
 
 Parts: `ChartContainer`, `ChartLegend`, `ChartLegendContent`, `ChartStyle`, `ChartTooltip`, `ChartTooltipContent`, `useChart`, `useChartAnimation`
 
@@ -142,11 +255,23 @@ Parts: `ChartContainer`, `ChartLegend`, `ChartLegendContent`, `ChartStyle`, `Cha
 
 An AI conversation that follows the newest message, with Markdown answers streaming in word by word, citations and source cards, and copy, retry and edit.
 
+- Use it for a conversation with an AI model.
+- Use it when answers arrive bit by bit, with sources, copy and retry.
+- To show messages between people, use `bubble` instead.
+- To write the message, use `prompt-input` instead.
+- To show the steps an agent took, use `trace` instead.
+
 Parts: `ChatAction`, `ChatBranchPicker`, `ChatEditAction`, `ChatMarkdown`, `ChatMessage`, `ChatMessageActions`, `ChatMessageContent`, `ChatSources`, `ChatThread`, `parseBlocks`, `useChatThread`
 
 ## checkbox
 
 For choosing any number of options, or agreeing to something before submitting.
+
+- Use it to choose any number of a few options.
+- Use it to agree to something before submitting.
+- To turn something on at once, use `switch` instead.
+- To choose exactly one, use `radio-group` instead.
+- To choose several from a long list, use `multi-select` instead.
 
 Parts: `Checkbox`
 
@@ -154,11 +279,22 @@ Parts: `Checkbox`
 
 Highlighted code with a copy button, line numbers, marked lines and folding.
 
+- Use it to show code people will read or copy.
+- Use it with marked lines, to point at what matters.
+- To show what changed, use `diff-viewer` instead.
+- To explore data, use `json-viewer` instead.
+- To show a build's output, use `log-viewer` instead.
+
 Parts: `CodeBlock`, `CodeBlockCopyButton`, `useTokens`
 
 ## collapsible
 
 Shows and hides one section in place, such as a longer list or advanced settings.
+
+- Use it to tuck away one section, such as advanced settings.
+- Use it when most people won't need what's inside.
+- To fold several sections, use `accordion` instead.
+- To show a tree of items, use `tree-view` instead.
 
 Parts: `Collapsible`, `CollapsibleChevron`, `CollapsibleContent`, `CollapsibleTrigger`
 
@@ -166,11 +302,21 @@ Parts: `Collapsible`, `CollapsibleChevron`, `CollapsibleContent`, `CollapsibleTr
 
 Pick a colour by eye, by hex or from swatches, with optional opacity and an eyedropper.
 
+- Use it when people choose any colour they like.
+- Use it with swatches, to steer them to a palette.
+- To offer only a few fixed colours, use `radio-group` instead.
+
 Parts: `ColorPicker`, `ColorPickerPanel`
 
 ## combobox
 
 A select you can type into, for lists too long to scroll through. Built on Popover.
+
+- Use it to pick one from a list too long to scan.
+- Use it when people know the name of what they want.
+- To pick from a short, fixed list, use `select` instead.
+- To pick several, use `multi-select` instead.
+- To find any action or page, use `command` instead.
 
 Parts: `Combobox`, `ComboboxList`, `comboboxFilter`, `comboboxOptionId`
 
@@ -178,11 +324,21 @@ Parts: `Combobox`, `ComboboxList`, `comboboxFilter`, `comboboxOptionId`
 
 A searchable list of commands, inline or as a ⌘K palette. Good for jumping around an app and for actions that are hard to find.
 
+- Use it to reach any page or action from the keyboard.
+- Use it in apps people use every day.
+- To fill in a field from a list, use `combobox` instead.
+- To list the actions for one thing, use `dropdown-menu` instead.
+
 Parts: `Command`, `CommandDialog`, `CommandEmpty`, `CommandGroup`, `CommandInput`, `CommandItem`, `CommandList`, `CommandSeparator`, `CommandShortcut`
 
 ## comment-thread
 
 A conversation about one thing, with replies, mentions and reactions, that can be settled or pinned to a place.
+
+- Use it to discuss one thing, such as a task or a spot in a design.
+- Use it when a discussion can be settled.
+- To have an ongoing chat, use `bubble` instead.
+- To only react, use `reactions` instead.
 
 Parts: `CommentComposer`, `CommentPin`, `CommentThread`
 
@@ -190,11 +346,20 @@ Parts: `CommentComposer`, `CommentPin`, `CommentThread`
 
 Two versions of one thing with a handle that wipes between them, for edits, redesigns and before-and-afters.
 
+- Use it to show an edit, a redesign or a before and after.
+- Use it when both versions line up exactly.
+- To show changes in text, use `diff-viewer` instead.
+- To compare plans, use `pricing-table` instead.
+
 Parts: `Compare`
 
 ## confetti
 
 A burst of confetti for a moment worth celebrating, like finishing setup.
+
+- Use it for a real milestone, such as finishing setup.
+- Use it once, not every time something is saved.
+- To confirm something ordinary, use `toast` instead.
 
 Parts: `ConfettiButton`, `confetti`, `prefersReducedMotion`
 
@@ -202,11 +367,20 @@ Parts: `ConfettiButton`, `confetti`, `prefersReducedMotion`
 
 The same menu, opened at the pointer with a right-click or a long press. Use it for shortcuts to actions that also live somewhere visible.
 
+- Use it for quicker ways to actions that are also somewhere visible.
+- Use it on files, rows and canvases, where people try a right-click.
+- To open a menu from a button, use `dropdown-menu` instead.
+- To give an app File and Edit menus, use `menubar` instead.
+
 Parts: `ContextMenu`, `ContextMenuCheckboxItem`, `ContextMenuContent`, `ContextMenuGroup`, `ContextMenuItem`, `ContextMenuLabel`, `ContextMenuRadioGroup`, `ContextMenuRadioItem`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSub`, `ContextMenuSubContent`, `ContextMenuSubTrigger`, `ContextMenuTrigger`
 
 ## cookie-consent
 
 Asks which cookies someone agrees to, remembers it, and holds back what needs them.
+
+- Use it when you set cookies that need permission.
+- Use it when your own scripts check the answer before they start.
+- To share news, use `announcement-banner` instead.
 
 Parts: `ConsentGate`, `CookieConsent`, `useCookieConsent`
 
@@ -214,11 +388,21 @@ Parts: `ConsentGate`, `CookieConsent`, `useCookieConsent`
 
 A button that copies text, its icon turning into a check, with a Copied bubble or rolling label, and a shake if copying fails.
 
+- Use it next to anything people paste elsewhere: links, codes, commands.
+- Use it when they should see that it worked.
+- To show code with its own copy button, use `code-block` instead.
+- To invite people to something, use `share-dialog` instead.
+
 Parts: `CopyButton`, `useCopyToClipboard`
 
 ## countdown
 
 Counts down to a launch or an offer's end, with flip cards, rolling digits, rings or text.
+
+- Use it for a launch, an event or an offer with a real end.
+- Use it when something should happen as it ends.
+- To roll a number to a new value, use `number-ticker` instead.
+- To show progress, use `progress` instead.
 
 Parts: `Countdown`, `splitTime`, `useCountdown`
 
@@ -226,11 +410,21 @@ Parts: `Countdown`, `splitTime`, `useCountdown`
 
 A field for money that groups the thousands as you type and puts the symbol in the right place.
 
+- Use it for prices, budgets and payments.
+- Use it when the symbol and separators should follow the country.
+- To enter a quantity, use `number-input` instead.
+
 Parts: `CurrencyInput`
 
 ## data-table
 
 Records to search, sort, filter, select and page through.
+
+- Use it for records people search, sort, select or page through.
+- Use it with a fixed height, for thousands of rows.
+- To show a small, plain table, use `table` instead.
+- To edit cells and use formulas, use `spreadsheet` instead.
+- To scroll through a long list that isn't a table, use `virtual-list` instead.
 
 Parts: `DataTable`
 
@@ -238,11 +432,25 @@ Parts: `DataTable`
 
 A field that opens a calendar to pick a date or a range of dates, with presets if you like.
 
+- Use it for a date or a range in a form or a filter.
+- Use it with presets such as “Last 7 days”, for reports.
+- To keep the month in view, use `calendar` instead.
+- To pick a time, use `time-picker` instead.
+
 Parts: `DatePicker`, `DateRangePicker`, `rangePresets`
 
 ## dialog
 
 A modal window for a focused task or a decision. The rest of the page waits until it closes.
+
+- Use it for a short task that needs full attention, such as renaming.
+- Use it when people will be back where they were in a moment.
+- To confirm something hard to undo, use `alert-dialog` instead.
+- To show details or a longer form beside the page, use `sheet` instead.
+- To show a few controls by a button, use `popover` instead.
+- To show options from the bottom of a phone, use `drawer` instead.
+- To grow a card into its details, use `morphing-dialog` instead.
+- To rename something where it is, use `inline-edit` instead.
 
 Parts: `Dialog`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogFooter`, `DialogHeader`, `DialogTitle`, `DialogTrigger`
 
@@ -250,11 +458,21 @@ Parts: `Dialog`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogFoo
 
 What changed between two versions of a text, in one column or side by side.
 
+- Use it to show what changed between two versions of a text.
+- Use it to review an edit before accepting it.
+- To compare two pictures, use `compare` instead.
+- To show code as it is, use `code-block` instead.
+
 Parts: `DiffViewer`
 
 ## dock
 
 A bar of app or tool icons that swell as the pointer passes over them.
+
+- Use it for a handful of tools or apps people switch between.
+- Use it as a playful touch where there's room around it.
+- To hold an app's main navigation, use `sidebar` instead.
+- To open a few quick actions, use `speed-dial` instead.
 
 Parts: `Dock`, `DockItem`
 
@@ -262,11 +480,22 @@ Parts: `Dock`, `DockItem`
 
 A panel that slides in from an edge of the screen and closes with a drag, like a native sheet.
 
+- Use it for options or filters from the bottom of a phone.
+- Use it when dragging it away feels natural.
+- To show details at the side of a desktop page, use `sheet` instead.
+- To do a short, focused task, use `dialog` instead.
+
 Parts: `Drawer`, `DrawerBody`, `DrawerClose`, `DrawerContent`, `DrawerDescription`, `DrawerFooter`, `DrawerHeader`, `DrawerTitle`, `DrawerTrigger`
 
 ## dropdown-menu
 
 A menu of actions or options that opens from a button, with groups, shortcuts, submenus, checkboxes and radios.
+
+- Use it for a list of actions behind one button.
+- Use it when showing every action would be too much.
+- To choose a value in a form, use `select` instead.
+- To show controls or other content, use `popover` instead.
+- To open a menu with a right-click, use `context-menu` instead.
 
 Parts: `DropdownMenu`, `DropdownMenuCheckboxItem`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubContent`, `DropdownMenuSubTrigger`, `DropdownMenuTrigger`
 
@@ -274,11 +503,21 @@ Parts: `DropdownMenu`, `DropdownMenuCheckboxItem`, `DropdownMenuContent`, `Dropd
 
 Every emoji, searchable and by category, with recent picks and skin tones, for message boxes, statuses and the rich text editor.
 
+- Use it in message boxes, statuses and editors.
+- Use it when any emoji will do.
+- To react to a message with one click, use `reactions` instead.
+- To give a score, use `rating` instead.
+
 Parts: `applyTone`, `EmojiPicker`, `EmojiPickerPopover`, `insertText`
 
 ## empty
 
 What to show when there's nothing there yet.
+
+- Use it where a list, a search or an inbox has nothing in it yet.
+- Use it with one clear action to get started.
+- To hold the place of content that's loading, use `skeleton` instead.
+- To say that something failed, use `alert` instead.
 
 Parts: `Empty`, `EmptyContent`, `EmptyDescription`, `EmptyHeader`, `EmptyMedia`, `EmptyTitle`
 
@@ -286,17 +525,32 @@ Parts: `Empty`, `EmptyContent`, `EmptyDescription`, `EmptyHeader`, `EmptyMedia`,
 
 Month, week and day views of events you drag to a new time or day and stretch to a new length, with overlaps side by side.
 
+- Use it to see and plan events by month, week or day.
+- Use it when people move and stretch them by dragging.
+- To pick a date, use `date-picker` instead.
+- To plan tasks that depend on each other, use `gantt` instead.
+
 Parts: `EventCalendar`, `layoutColumns`
 
 ## fader
 
 A mixer-style vertical fader with a decibel scale and a level meter whose peak holds, then falls.
 
+- Use it for volume in a mixer or a sound app.
+- Use it when the level should show beside the control.
+- To pick a value in an ordinary form, use `slider` instead.
+- To save space with a round control, use `knob` instead.
+
 Parts: `Fader`
 
 ## feedback-widget
 
 One quick question with thumbs, faces or a score, then room to say why.
+
+- Use it to ask one quick question, such as “Was this helpful?”.
+- Use it when a short comment afterwards would help.
+- To only collect stars, use `rating` instead.
+- To ask many questions, use `form` instead.
 
 Parts: `FeedbackWidget`
 
@@ -310,11 +564,21 @@ Parts: `Field`, `FieldDescription`, `FieldError`, `FieldLabel`, `useField`, `use
 
 Drop files on a zone or browse for them, with type and size limits and a list that can show upload progress.
 
+- Use it when people send one or more files.
+- Use it with limits on type and size, explained before they choose.
+- To frame a picture after choosing it, use `image-cropper` instead.
+- To attach files to an AI chat, use `prompt-input` instead.
+
 Parts: `FileUpload`, `FileUploadDropzone`, `FileUploadList`, `formatBytes`
 
 ## filter-bar
 
 Filters as chips, like Status is Active or Price > 50, added from a list and edited in place.
+
+- Use it to filter a list by several properties at once.
+- Use it when people should see and change each filter in place.
+- To nest rules in groups, use `query-builder` instead.
+- To filter by one thing, use `select` instead.
 
 Parts: `FilterBar`, `matchesFilters`
 
@@ -322,11 +586,22 @@ Parts: `FilterBar`, `matchesFilters`
 
 Forms checked against a schema from Zod, Valibot or any Standard Schema library. No form library needed.
 
+- Use it for forms with rules to check, from Zod, Valibot or others.
+- Use it when the server can send back errors too.
+- To change settings and save them together, use `settings-layout` instead.
+- To sign people in, use `sign-in-form` instead.
+- To have a single field, use `input` instead.
+
 Parts: `Form`, `FormField`, `FormSubmit`, `useForm`
 
 ## funnel
 
 Stages that narrow as people drop off, from sent to bought, with the conversion between each.
+
+- Use it to show where people drop off between steps.
+- Use it for three to seven steps in a fixed order.
+- To rank things that aren't steps, use `bar-list` instead.
+- To show change over time, use `chart` instead.
 
 Parts: `Funnel`
 
@@ -334,11 +609,22 @@ Parts: `Funnel`
 
 A plan on a time line, with tasks to drag, stretch and join up.
 
+- Use it to plan work that takes days or weeks and overlaps.
+- Use it when some tasks wait for others.
+- To track work by status, use `kanban` instead.
+- To plan meetings and events, use `event-calendar` instead.
+- To show what already happened, use `timeline` instead.
+
 Parts: `Gantt`
 
 ## gauge
 
 A half-circle meter for a single reading against its range, like load or a score.
+
+- Use it for one reading in a known range, such as load or a score.
+- Use it when it matters whether it's low, fine or high.
+- To show how far a task has got, use `progress` instead.
+- To show a number with its trend, use `stat` instead.
 
 Parts: `Gauge`
 
@@ -346,11 +632,20 @@ Parts: `Gauge`
 
 A fine grid that lights up around the pointer, in lines, dots or crosses.
 
+- Use it behind a hero or an empty canvas.
+- Use it when you want texture without drawing attention.
+- To have soft, drifting colour, use `aurora-background` instead.
+
 Parts: `GridBackground`
 
 ## heatmap
 
 A grid of cells coloured by value, to find patterns such as the best time to send an email.
+
+- Use it to find patterns across two scales, such as day and hour.
+- Use it when the pattern matters more than exact numbers.
+- To compare a few values exactly, use `chart` instead.
+- To show parts of a whole in groups, use `treemap` instead.
 
 Parts: `Heatmap`
 
@@ -358,11 +653,21 @@ Parts: `Heatmap`
 
 A button you press and hold to confirm, for actions that are hard to undo.
 
+- Use it for something hard to undo that people do often.
+- Use it when a dialog each time would get in the way.
+- To explain what will happen first, use `alert-dialog` instead.
+- To do something harmless, use `button` instead.
+
 Parts: `HoldButton`
 
 ## hover-card
 
 A preview that opens while the pointer rests on a link, such as a profile behind an @mention.
+
+- Use it to preview what a link leads to, such as a profile.
+- Use it when nothing in it is essential, as phones can't hover.
+- To name an icon button, use `tooltip` instead.
+- To show controls to use, use `popover` instead.
 
 Parts: `HoverCard`, `HoverCardContent`, `HoverCardTrigger`
 
@@ -370,11 +675,21 @@ Parts: `HoverCard`, `HoverCardContent`, `HoverCardTrigger`
 
 Drag, scroll or pinch to frame a picture as a round avatar or any shape, then export the crop at the size you need.
 
+- Use it when a picture has to fit a shape, such as a round avatar.
+- Use it right after someone chooses a file.
+- To choose the file, use `file-upload` instead.
+- To show a picture in a fixed shape, use `aspect-ratio` instead.
+
 Parts: `cropImage`, `ImageCropper`
 
 ## image-hotspots
 
 A picture with spots to press, that can zoom in, lead a tour or let people place their own.
+
+- Use it to explain parts of a picture, such as a room or a product.
+- Use it when people should place the spots themselves.
+- To mark real places, use `map` instead.
+- To guide people through your app, use `tour` instead.
 
 Parts: `ImageHotspots`
 
@@ -382,11 +697,27 @@ Parts: `ImageHotspots`
 
 Text people can rename where it sits: click it, type, press Enter.
 
+- Use it for names and titles people change now and then.
+- Use it when opening a form would be too much.
+- To change several things at once, use `dialog` instead.
+- To always show a field, use `input` instead.
+
 Parts: `InlineEdit`
 
 ## input
 
 A text field, with its label, hint and error from a Field. `@eira/input` installs Field with it.
+
+- Use it for short text, such as a name or an email.
+- Use it always in a Field, which connects its label, hint and error.
+- To write more than a line, use `textarea` instead.
+- To add an icon, unit or button, use `input-group` instead.
+- To enter a number, use `number-input` instead.
+- To enter money, use `currency-input` instead.
+- To enter a date, use `date-picker` instead.
+- To enter a time, use `time-picker` instead.
+- To follow a fixed format, use `masked-input` instead.
+- To choose files, use `file-upload` instead.
 
 Parts: `Input`, `inputVariants`
 
@@ -394,11 +725,23 @@ Parts: `Input`, `inputVariants`
 
 A text field with prefixes, units, icons, buttons or a toolbar attached.
 
+- Use it to put an icon, a unit or a button in a field.
+- Use it for search boxes, web addresses and measurements.
+- To have just the field, use `input` instead.
+- To enter money, use `currency-input` instead.
+- To write to an AI, use `prompt-input` instead.
+
 Parts: `InputGroup`, `InputGroupAddon`, `InputGroupButton`, `InputGroupInput`, `InputGroupText`, `InputGroupTextarea`
 
 ## item
 
 A row of media, text and actions, the building block of settings and file lists.
+
+- Use it for rows with a picture, text and actions.
+- Use it in settings, file lists and lists of people.
+- To compare columns, use `table` instead.
+- To animate rows as they come and go, use `list` instead.
+- To hold more than a row, use `card` instead.
 
 Parts: `Item`, `ItemActions`, `ItemChevron`, `ItemContent`, `ItemDescription`, `ItemFooter`, `ItemGroup`, `ItemHeader`, `ItemMedia`, `ItemSeparator`, `ItemTitle`, `itemVariants`
 
@@ -406,11 +749,21 @@ Parts: `Item`, `ItemActions`, `ItemChevron`, `ItemContent`, `ItemDescription`, `
 
 Data as a tree you can fold, search and copy from, such as an API response.
 
+- Use it to explore an API response or an event.
+- Use it when people need to copy a value or its path.
+- To show JSON as plain code, use `code-block` instead.
+- To show files or categories, use `tree-view` instead.
+
 Parts: `JsonViewer`
 
 ## kanban
 
 A board of columns whose cards people drag along, from to do to done.
+
+- Use it to track work through stages, from to do to done.
+- Use it when people move cards as things change.
+- To plan work by date, use `gantt` instead.
+- To put a single list in order, use `sortable-list` instead.
 
 Parts: `Kanban`
 
@@ -418,11 +771,20 @@ Parts: `Kanban`
 
 Keyboard keys and shortcuts for menus, tooltips and help text.
 
+- Use it to teach a shortcut in help text, menus and tooltips.
+- Use it when the keys should light up as they're pressed.
+- To show code, use `code-block` instead.
+
 Parts: `Kbd`, `KbdGroup`, `kbdVariants`
 
 ## knob
 
 A rotary control you drag, scroll or key to turn, ready for a synth panel or a MIDI controller.
+
+- Use it for many settings in little space, as on a synth.
+- Use it when turning is how people expect it to work.
+- To pick a value in an ordinary form, use `slider` instead.
+- To set volume with a meter, use `fader` instead.
 
 Parts: `Knob`
 
@@ -430,11 +792,19 @@ Parts: `Knob`
 
 For a checkbox, switch or radio with its text beside it. Inside a Field, FieldLabel does the same job.
 
+- Use it beside a checkbox, a switch or a radio button.
+- To label a text field, with a hint and an error, use `input` instead.
+
 Parts: `Label`
 
 ## lightbox
 
 A grid of thumbnails that open into a full-screen viewer to browse through.
+
+- Use it for photos worth seeing large, such as a product's.
+- Use it when people go from one to the next.
+- To fit photos of many shapes together, use `masonry-gallery` instead.
+- To step through slides on the page, use `carousel` instead.
 
 Parts: `Lightbox`
 
@@ -442,11 +812,21 @@ Parts: `Lightbox`
 
 Lists whose items animate in, out and into new positions, so changes are easy to follow.
 
+- Use it when items are added, removed or reordered while people watch.
+- Use it for a live feed on a landing page.
+- To let people reorder by dragging, use `sortable-list` instead.
+- To draw thousands of rows, use `virtual-list` instead.
+
 Parts: `List`, `ListFeed`, `ListItem`
 
 ## log-viewer
 
 Live output from a build or a server, with its terminal colours, search and levels.
+
+- Use it for live output from a build or a server.
+- Use it when people look for the error in thousands of lines.
+- To show a few lines of code, use `code-block` instead.
+- To show what an AI agent did, use `trace` instead.
 
 Parts: `AnsiText`, `LogViewer`, `parseAnsi`
 
@@ -454,11 +834,20 @@ Parts: `AnsiText`, `LogViewer`, `parseAnsi`
 
 The logos of who you work with, in rows, in boxes, scrolling past or taking turns.
 
+- Use it to show who uses or supports you.
+- Use it near the top of a landing page.
+- To share what they say, use `testimonials` instead.
+- To scroll other content past, use `marquee` instead.
+
 Parts: `LogoCloud`
 
 ## magnetic-button
 
 A button that leans towards the pointer as it comes near, and springs back.
+
+- Use it for the one main action on a landing page.
+- Use it where there's empty space around it.
+- To do everyday things in an app, use `button` instead.
 
 Parts: `Magnetic`, `MagneticButton`
 
@@ -466,11 +855,21 @@ Parts: `Magnetic`, `MagneticButton`
 
 Pins, areas and routes on a map to drag, zoom and fly around, with or without streets.
 
+- Use it to show where things are, with or without streets.
+- Use it when you'd rather not add a map library.
+- To mark spots on a picture, use `image-hotspots` instead.
+- To only ask for an address, use `address-autocomplete` instead.
+
 Parts: `fitPlaces`, `groupPins`, `MapView`, `shapesFromGeoJSON`
 
 ## marquee
 
 Content that scrolls past on a loop, such as logos, quotes or a live feed, and slows to a stop when you reach for it.
+
+- Use it to show many small things that nobody has to read all of.
+- Use it for logos, quotes or a ticker.
+- To let people control what they see, use `carousel` instead.
+- To show logos in other ways too, use `logo-cloud` instead.
 
 Parts: `Marquee`
 
@@ -478,11 +877,22 @@ Parts: `Marquee`
 
 A text field that puts the punctuation in for you: dates, card numbers, reference codes.
 
+- Use it for codes with a fixed format.
+- Use it when the punctuation shouldn't be people's job.
+- To enter a phone number, use `phone-input` instead.
+- To enter a one-time code, use `otp-input` instead.
+- To pick a date from a calendar, use `date-picker` instead.
+
 Parts: `formatMask`, `MaskedInput`, `masks`
 
 ## masonry-gallery
 
 Photos of any shape, fitted together in columns or rows without cropping them.
+
+- Use it for photos of many shapes that shouldn't be cropped.
+- Use it when people filter them.
+- To show matching thumbnails, use `lightbox` instead.
+- To lay out features, use `bento-grid` instead.
 
 Parts: `arrangeColumns`, `arrangeRows`, `MasonryGallery`
 
@@ -490,11 +900,21 @@ Parts: `arrangeColumns`, `arrangeRows`, `MasonryGallery`
 
 A text field for comments and messages that suggests people after @ and tags after #.
 
+- Use it in comments and messages that should reach someone.
+- Use it when text stays plain apart from mentions and tags.
+- To format text, use `rich-text-editor` instead.
+- To add only labels, use `tag-input` instead.
+
 Parts: `findMentions`, `MentionInput`
 
 ## menubar
 
 A bar of menus, like an app's File, Edit and View.
+
+- Use it in editors and tools with many commands.
+- Use it when people know desktop apps and look for File and Edit.
+- To link to a site's pages, use `navigation-menu` instead.
+- To open one menu, use `dropdown-menu` instead.
 
 Parts: `Menubar`, `MenubarCheckboxItem`, `MenubarContent`, `MenubarGroup`, `MenubarItem`, `MenubarLabel`, `MenubarMenu`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarSeparator`, `MenubarShortcut`, `MenubarSub`, `MenubarSubContent`, `MenubarSubTrigger`, `MenubarTrigger`
 
@@ -502,11 +922,20 @@ Parts: `Menubar`, `MenubarCheckboxItem`, `MenubarContent`, `MenubarGroup`, `Menu
 
 A compact picker for the AI model that answers, with what each one costs and can do.
 
+- Use it when people choose which model answers.
+- Use it when price and abilities help them decide.
+- To choose from a plain list, use `select` instead.
+
 Parts: `ModelSelector`
 
 ## morphing-dialog
 
 A card that grows into a dialog, its picture and title travelling into place, then plays back into the card when closed.
+
+- Use it when a card opens into more of itself.
+- Use it for a few rich cards, such as projects or recipes.
+- To do a task, use `dialog` instead.
+- To only enlarge pictures, use `lightbox` instead.
 
 Parts: `MorphingDialog`, `MorphingDialogBody`, `MorphingDialogClose`, `MorphingDialogContent`, `MorphingDialogImage`, `MorphingDialogSubtitle`, `MorphingDialogTitle`, `MorphingDialogTrigger`
 
@@ -514,11 +943,22 @@ Parts: `MorphingDialog`, `MorphingDialogBody`, `MorphingDialogClose`, `MorphingD
 
 A searchable list to pick several options from, each shown as a chip.
 
+- Use it to pick several from a list too long to show.
+- Use it when the choices should stay visible.
+- To pick one, use `combobox` instead.
+- To pick from a few that all fit, use `checkbox` instead.
+- To let people make up their own, use `tag-input` instead.
+
 Parts: `MultiSelect`
 
 ## navigation-menu
 
 A site's top navigation, with panels of links that open on hover.
+
+- Use it at the top of a website with many pages.
+- Use it when groups of links need a few words of explanation.
+- To move around an app, use `sidebar` instead.
+- To run commands, use `menubar` instead.
 
 Parts: `NavigationMenu`, `NavigationMenuContent`, `NavigationMenuIndicator`, `NavigationMenuItem`, `NavigationMenuLink`, `NavigationMenuList`, `NavigationMenuTrigger`, `NavigationMenuViewport`, `navigationMenuTriggerStyle`
 
@@ -526,11 +966,21 @@ Parts: `NavigationMenu`, `NavigationMenuContent`, `NavigationMenuIndicator`, `Na
 
 Boxes joined by lines on a canvas, for automations, pipelines and anything that flows from step to step.
 
+- Use it when people build automations or pipelines.
+- Use it when things split, join or loop.
+- To show fixed steps in order, use `stepper` instead.
+- To write rules for a filter, use `query-builder` instead.
+
 Parts: `NodeEditor`
 
 ## notification-center
 
 A bell with a rolling unread count that opens an inbox grouped by day.
+
+- Use it for what happened while someone was away.
+- Use it when they come back to it later.
+- To say something just happened, use `toast` instead.
+- To show the history of one thing, use `timeline` instead.
 
 Parts: `NotificationCenter`, `NotificationList`
 
@@ -538,11 +988,22 @@ Parts: `NotificationCenter`, `NotificationList`
 
 For quantities, prices and measurements. Shows the number formatted for the locale, and plain digits while you edit.
 
+- Use it for quantities and measurements.
+- Use it when people nudge the value up and down.
+- To enter money, use `currency-input` instead.
+- To choose roughly, use `slider` instead.
+- To enter a code made of digits, use `otp-input` instead.
+
 Parts: `NumberInput`
 
 ## number-ticker
 
 A number whose digits roll to each new value, in any format or locale.
+
+- Use it when a number changes while people look at it.
+- Use it to bring one key figure to life.
+- To add a label and a trend, use `stat` instead.
+- To count down to a moment, use `countdown` instead.
 
 Parts: `NumberTicker`
 
@@ -550,11 +1011,21 @@ Parts: `NumberTicker`
 
 The first steps in a new account, opening one after another, with confetti at the end.
 
+- Use it for the first three to six things to do in a new account.
+- Use it when they can be done in any order, over days.
+- To point things out on the page, use `tour` instead.
+- To do steps in order, in one go, use `stepper` instead.
+
 Parts: `OnboardingChecklist`
 
 ## otp-input
 
 One-time codes and PINs, one character per box, with paste and SMS autofill.
+
+- Use it for a code sent by email or SMS, or a PIN.
+- Use it when people paste it or the phone fills it in.
+- To have the whole sign-in, use `sign-in-form` instead.
+- To enter a longer code, use `masked-input` instead.
 
 Parts: `OTPInput`
 
@@ -562,11 +1033,21 @@ Parts: `OTPInput`
 
 The title, description and actions of a page, with a slim bar that takes over as you scroll.
 
+- Use it at the top of every page in an app.
+- Use it when its actions should stay at hand while scrolling.
+- To title a part of a page, use `card` instead.
+- To only show where you are, use `breadcrumb` instead.
+
 Parts: `PageHeader`
 
 ## pagination
 
 Moves between pages of a long list, with the current page marked.
+
+- Use it for long lists people return to, such as search results.
+- Use it when a page's address should be shareable.
+- To page through a table, use `data-table` instead.
+- To scroll without pages, use `virtual-list` instead.
 
 Parts: `Pagination`, `PaginationContent`, `PaginationEllipsis`, `PaginationItem`, `PaginationLink`, `PaginationNext`, `PaginationPrevious`, `paginationRange`
 
@@ -574,11 +1055,20 @@ Parts: `Pagination`, `PaginationContent`, `PaginationEllipsis`, `PaginationItem`
 
 A password field with a meter and a checklist, so people can see how strong a password is as they type it.
 
+- Use it where people choose a new password.
+- Use it when there are rules to meet.
+- To have the whole sign-up, use `sign-in-form` instead.
+- To ask for a password they already have, use `input` instead.
+
 Parts: `passwordRules`, `PasswordInput`, `PasswordStrength`, `passwordStrength`
 
 ## phone-input
 
 A phone number field with a country picker, formatted the way each country writes its numbers.
+
+- Use it for phone numbers from more than one country.
+- To type other fixed formats, use `masked-input` instead.
+- To enter the code you text them, use `otp-input` instead.
 
 Parts: `isValidPhoneNumber`, `PhoneInput`
 
@@ -586,11 +1076,23 @@ Parts: `isValidPhoneNumber`, `PhoneInput`
 
 What a plan allows and how much is left, with a word when something runs low.
 
+- Use it to show how much of a plan is used.
+- Use it when people should know before they run out.
+- To compare plans, use `pricing-table` instead.
+- To show an AI model's memory, use `token-usage` instead.
+
 Parts: `LimitMeter`, `LimitNotice`, `LockedFeature`, `limitLevel`, `PlanLimits`
 
 ## popover
 
 A floating panel for small, related controls, anchored to the button that opens it.
+
+- Use it for a few controls that belong to a button.
+- Use it when people should still see the page.
+- To list actions, use `dropdown-menu` instead.
+- To name an icon button, use `tooltip` instead.
+- To preview a link, use `hover-card` instead.
+- To do a task with several steps, use `dialog` instead.
 
 Parts: `Popover`, `PopoverAnchor`, `PopoverClose`, `PopoverContent`, `PopoverTrigger`
 
@@ -598,11 +1100,20 @@ Parts: `Popover`, `PopoverAnchor`, `PopoverClose`, `PopoverContent`, `PopoverTri
 
 Who else is here: their avatars, their pointers, what they're working on and who's typing.
 
+- Use it when several people work on the same thing at once.
+- Use it to show where they are and who's typing.
+- To show who it belongs to, use `avatar` instead.
+- To invite people, use `share-dialog` instead.
+
 Parts: `PresenceArea`, `PresenceAvatars`, `PresenceFrame`, `presenceColor`, `TypingIndicator`
 
 ## pricing-table
 
 Plans side by side, with a monthly and yearly switch and a table to compare them.
+
+- Use it to help people choose between two to four plans.
+- Use it when details need a full comparison below.
+- To show how much of a plan is used, use `plan-limits` instead.
 
 Parts: `PricingComparison`, `PricingTable`
 
@@ -610,11 +1121,24 @@ Parts: `PricingComparison`, `PricingTable`
 
 How far a task has got, as a bar or a ring. For content that's loading, use Skeleton.
 
+- Use it when you know how far a task has got.
+- Use it for uploads, imports and goals.
+- To wait without knowing how long, use `spinner` instead.
+- To hold the place of content, use `skeleton` instead.
+- To show a reading in a range, use `gauge` instead.
+- To split a whole into shares, use `segmented-bar` instead.
+
 Parts: `Progress`, `ProgressCircle`, `progressVariants`
 
 ## prompt-input
 
 The message box of an AI chat, with attachments and a send button that becomes stop.
+
+- Use it to write to an AI model.
+- Use it when sending turns into stopping while it answers.
+- To show the conversation, use `chat-thread` instead.
+- To write to people, with mentions, use `mention-input` instead.
+- To speak instead, use `voice-input` instead.
 
 Parts: `PromptInput`, `PromptInputAttachment`, `PromptInputAttachments`, `PromptInputButton`, `PromptInputSubmit`, `PromptInputTextarea`, `PromptInputToolbar`
 
@@ -622,11 +1146,19 @@ Parts: `PromptInput`, `PromptInputAttachment`, `PromptInputAttachments`, `Prompt
 
 A QR code for a link or any text, made in the browser, in three styles.
 
+- Use it to move something from a screen to a phone.
+- Use it for tickets, sign-ins and print.
+- To share a link on the same device, use `copy-button` instead.
+
 Parts: `encodeQR`, `QRCode`, `saveQRCode`
 
 ## query-builder
 
 Rules and groups of rules that add up to a question, for segments, reports and advanced searches.
+
+- Use it for segments, reports and advanced searches.
+- Use it when people need both “and” and “or”.
+- To add a few simple filters, use `filter-bar` instead.
 
 Parts: `describeQuery`, `matchesQuery`, `QueryBuilder`
 
@@ -634,11 +1166,22 @@ Parts: `describeQuery`, `matchesQuery`, `QueryBuilder`
 
 For choosing exactly one of a few options that should all stay visible.
 
+- Use it to choose one of two to five options.
+- Use it when seeing them all helps people decide.
+- To choose from more options, use `select` instead.
+- To choose several, use `checkbox` instead.
+- To switch a view in a toolbar, use `toggle` instead.
+
 Parts: `RadioGroup`, `RadioGroupItem`
 
 ## rating
 
 Stars to give a score, or to show one. Halves, any icon, and a read-only display.
+
+- Use it to give a score, or show an average.
+- Use it for products, places and reviews.
+- To ask a question and why, use `feedback-widget` instead.
+- To react with an emoji, use `reactions` instead.
 
 Parts: `Rating`
 
@@ -646,11 +1189,21 @@ Parts: `Rating`
 
 Emoji reactions with rolling counts, like under a message: click to add yours with a pop, and hover to see who reacted.
 
+- Use it for a quick answer to a message or a post.
+- Use it when a count says enough.
+- To pick any emoji to type, use `emoji-picker` instead.
+- To give a score, use `rating` instead.
+
 Parts: `Reactions`, `toggleReaction`
 
 ## recap
 
 A year in review told as a story: bold slides that play themselves, with moving patterns, big numbers, rankings and a summary card.
+
+- Use it to tell someone the story of their year, month or project.
+- Use it for a moment people will want to share.
+- To step through ordinary slides, use `carousel` instead.
+- To show figures to work with, use `stat` instead.
 
 Parts: `Recap`, `RecapActions`, `RecapButton`, `RecapCard`, `RecapChart`, `RecapEyebrow`, `RecapHeadline`, `RecapNumber`, `RecapRanking`, `RecapSlide`, `RecapText`, `useRecap`
 
@@ -658,11 +1211,21 @@ Parts: `Recap`, `RecapActions`, `RecapButton`, `RecapCard`, `RecapChart`, `Recap
 
 Panels with handles between them that you drag to resize.
 
+- Use it in editors and tools where people arrange their space.
+- Use it for a list beside its details.
+- To open something now and then, use `sheet` instead.
+- To fold the navigation away, use `sidebar` instead.
+
 Parts: `ResizableHandle`, `ResizablePanel`, `ResizablePanelGroup`
 
 ## rich-text-editor
 
 A light editor that formats Markdown as you type, with a toolbar that floats over the selected text.
+
+- Use it for notes, posts and descriptions with formatting.
+- Use it when people like to type Markdown.
+- To write plain text, use `textarea` instead.
+- To mention people in plain text, use `mention-input` instead.
 
 Parts: `markdownToHtml`, `RichTextEditor`
 
@@ -670,11 +1233,20 @@ Parts: `markdownToHtml`, `RichTextEditor`
 
 A scrolling box with slim scrollbars that look the same everywhere, and soft fades at the edges.
 
+- Use it for a box that scrolls inside a page, such as a menu or a panel.
+- Use it when scrollbars should look the same everywhere.
+- To scroll through thousands of rows, use `virtual-list` instead.
+
 Parts: `ScrollArea`, `ScrollBar`
 
 ## scroll-reveal
 
 Brings content in as you scroll to it, one after another if you like.
+
+- Use it on landing pages and stories.
+- Use it for a few sections, not every paragraph.
+- To animate only a heading, use `text-effect` instead.
+- To animate a list as it changes, use `list` instead.
 
 Parts: `ScrollReveal`, `ScrollRevealGroup`
 
@@ -682,11 +1254,25 @@ Parts: `ScrollReveal`, `ScrollRevealGroup`
 
 One bar split into shares with a legend, such as orders by size.
 
+- Use it to split one total into two to six shares.
+- Use it where a donut chart would take too much room.
+- To show how far something has got, use `progress` instead.
+- To rank many things, use `bar-list` instead.
+- To show shares in groups, use `treemap` instead.
+
 Parts: `SegmentedBar`
 
 ## select
 
 For choosing one option from a short, fixed list. For long lists that people search, use Combobox.
+
+- Use it to choose one from a short, fixed list.
+- Use it when there's no room to show every option.
+- To search a long list, use `combobox` instead.
+- To show two to five options at once, use `radio-group` instead.
+- To choose several, use `multi-select` instead.
+- To list actions, use `dropdown-menu` instead.
+- To filter by several properties, use `filter-bar` instead.
 
 Parts: `Select`, `SelectContent`, `SelectGroup`, `SelectItem`, `SelectLabel`, `SelectSeparator`, `SelectTrigger`, `SelectValue`, `selectTriggerVariants`
 
@@ -694,11 +1280,20 @@ Parts: `Select`, `SelectContent`, `SelectGroup`, `SelectItem`, `SelectLabel`, `S
 
 A thin line between groups of content, across or down, with an optional label.
 
+- Use it between groups that space alone doesn't separate.
+- Use it with a label, such as “or” between ways to sign in.
+- To group content in a box, use `card` instead.
+
 Parts: `Separator`
 
 ## settings-layout
 
 Sections listed at the side, rows of controls, and a bar that slides up when there is something to save.
+
+- Use it for a page of settings in several sections.
+- Use it when changes are saved together.
+- To ask for something new, use `form` instead.
+- To change one thing, use `dialog` instead.
 
 Parts: `SettingsLayout`, `SettingsRow`, `SettingsSaveBar`, `SettingsSection`
 
@@ -706,11 +1301,22 @@ Parts: `SettingsLayout`, `SettingsRow`, `SettingsSaveBar`, `SettingsSection`
 
 Invite people by email, change what they can do and share a link.
 
+- Use it to invite people and choose what they can do.
+- Use it when a link can be shared too.
+- To only copy a link, use `copy-button` instead.
+- To show who's here, use `presence` instead.
+
 Parts: `ShareDialog`, `SharePanel`
 
 ## sheet
 
 A side panel for settings, details or navigation.
+
+- Use it for details or a longer form beside the page.
+- Use it for navigation on phones.
+- To do a short task, use `dialog` instead.
+- To open from the bottom of a phone, use `drawer` instead.
+- To keep both sides open, use `resizable` instead.
 
 Parts: `SheetBody`, `SheetClose`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle`, `SheetTrigger`, `Sheet`
 
@@ -718,11 +1324,21 @@ Parts: `SheetBody`, `SheetClose`, `SheetContent`, `SheetDescription`, `SheetFoot
 
 Navigation with groups, collapsible sections, badges and sub-menus. The highlight slides to the active item with a spring.
 
+- Use it for the main navigation of an app.
+- Use it when there are more than about five places to go.
+- To head a website, use `navigation-menu` instead.
+- To show details now and then, use `sheet` instead.
+
 Parts: `Sidebar`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupContent`, `SidebarGroupLabel`, `SidebarHeader`, `SidebarMenu`, `SidebarMenuBadge`, `SidebarMenuButton`, `SidebarMenuItem`, `SidebarMenuSub`, `SidebarProvider`, `SidebarTrigger`, `useSidebar`
 
 ## sign-in-form
 
 Signing in and signing up, with a password, a code by email, a passkey or another account.
+
+- Use it for passwords, email codes, passkeys or other accounts.
+- Use it when you have the server side and need the screen.
+- To build another kind of form, use `form` instead.
+- To ask only for a code, use `otp-input` instead.
 
 Parts: `SignInForm`
 
@@ -730,11 +1346,21 @@ Parts: `SignInForm`
 
 Sign by drawing or by typing a name, for forms and agreements.
 
+- Use it for agreements and deliveries.
+- Use it when people can draw or type their name.
+- To agree to something simple, use `checkbox` instead.
+
 Parts: `SignaturePad`
 
 ## skeleton
 
 Placeholders shaped like the content that's loading, so the page doesn't jump when it arrives.
+
+- Use it when you know the shape of what's loading.
+- Use it to stop the page jumping when it arrives.
+- To wait for something without a shape, use `spinner` instead.
+- To show how far it has got, use `progress` instead.
+- To say there's nothing, use `empty` instead.
 
 Parts: `Skeleton`
 
@@ -742,11 +1368,21 @@ Parts: `Skeleton`
 
 For picking a value, or a range, where the rough position matters more than the exact number.
 
+- Use it when roughly right is good enough, such as volume or price range.
+- Use it when seeing the result live helps.
+- To enter an exact number, use `number-input` instead.
+- To control sound, use `fader` instead.
+
 Parts: `Slider`
 
 ## sortable-list
 
 A list people put in their own order, by dragging or from the keyboard.
+
+- Use it when the order is people's to decide.
+- Use it for a single list that isn't very long.
+- To move things between columns, use `kanban` instead.
+- To animate changes people don't make, use `list` instead.
 
 Parts: `SortableList`
 
@@ -754,11 +1390,21 @@ Parts: `SortableList`
 
 Citations and cards that show where an AI's answer came from.
 
+- Use it to show where an AI's answer came from.
+- Use it when people should be able to check it.
+- To show the steps it took, use `trace` instead.
+- To preview an ordinary link, use `hover-card` instead.
+
 Parts: `SourceCards`, `SourceCitation`, `SourceStack`, `Sources`
 
 ## sparkline
 
 A tiny chart without axes, for showing a trend in a card or a table cell.
+
+- Use it for a trend in a card or a table cell.
+- Use it when the shape matters, not the exact values.
+- To read values off axes, use `chart` instead.
+- To have a number with it, use `stat` instead.
 
 Parts: `Sparkline`
 
@@ -766,11 +1412,22 @@ Parts: `Sparkline`
 
 A round button in the corner that opens into a few more, in a line or an arc.
 
+- Use it for two to five quick actions on a phone.
+- Use it when they should be there wherever people scroll.
+- To offer one action, use `button` instead.
+- To list many actions, use `dropdown-menu` instead.
+
 Parts: `SpeedDial`
 
 ## spinner
 
 Shows that something is loading when you can't say how long it will take.
+
+- Use it for a short wait you can't measure.
+- Use it when there's no shape to show in the meantime.
+- To show that a button is working, use `button` instead.
+- To hold the place of content, use `skeleton` instead.
+- To show how far it has got, use `progress` instead.
 
 Parts: `Spinner`, `spinnerVariants`
 
@@ -778,11 +1435,22 @@ Parts: `Spinner`, `spinnerVariants`
 
 A sheet of cells with formulas, copy and paste, undo and fill, for budgets, quotes and lists.
 
+- Use it for budgets, quotes and lists people edit cell by cell.
+- Use it when they paste from Excel or work with formulas.
+- To search and sort records, use `data-table` instead.
+- To only show figures, use `table` instead.
+
 Parts: `evaluateSheet`, `Spreadsheet`
 
 ## stat
 
 A dashboard number with its trend and a sparkline.
+
+- Use it for a dashboard's main numbers.
+- Use it when people ask “is that good?”, and the trend answers.
+- To see the whole history, use `chart` instead.
+- To show a reading in its range, use `gauge` instead.
+- To animate only the number, use `number-ticker` instead.
 
 Parts: `Stat`
 
@@ -790,11 +1458,22 @@ Parts: `Stat`
 
 A grid of steps per track with a sweeping playhead, for drum patterns, or schedules over a week.
 
+- Use it for drum patterns and other loops.
+- Use it for on and off times across a week.
+- To plan real events, use `event-calendar` instead.
+- To show steps to complete, use `stepper` instead.
+
 Parts: `emptyRow`, `StepSequencer`
 
 ## stepper
 
 Progress through a wizard or checkout, one numbered step at a time.
+
+- Use it for checkouts and setups with three to six steps.
+- Use it when the order matters.
+- To let people do them in any order, use `onboarding-checklist` instead.
+- To show what already happened, use `timeline` instead.
+- To show a percentage, use `progress` instead.
 
 Parts: `Stepper`, `StepperItem`
 
@@ -802,11 +1481,22 @@ Parts: `Stepper`, `StepperItem`
 
 For settings that apply as soon as they change, with no save button.
 
+- Use it for a setting that applies at once.
+- Use it when it's plainly on or off.
+- To choose before submitting a form, use `checkbox` instead.
+- To press a button that stays down, use `toggle` instead.
+
 Parts: `Switch`, `switchVariants`
 
 ## table
 
 Rows of data with sortable columns and row selection.
+
+- Use it for a small table people mostly read.
+- Use it when you want to lay out the cells yourself.
+- To search, filter and page through records, use `data-table` instead.
+- To edit cells, use `spreadsheet` instead.
+- To list rows that don't need columns, use `item` instead.
 
 Parts: `Table`, `TableBody`, `TableCaption`, `TableCell`, `TableFooter`, `TableHead`, `TableHeader`, `TableRow`, `useRowSelection`, `useTableSort`
 
@@ -814,11 +1504,22 @@ Parts: `Table`, `TableBody`, `TableCaption`, `TableCell`, `TableFooter`, `TableH
 
 Switch between views that share one place on the page.
 
+- Use it for two to six views of the same thing.
+- Use it when people look at one at a time.
+- To stack sections that can all be open, use `accordion` instead.
+- To change how one view looks, use `toggle` instead.
+- To follow steps in order, use `stepper` instead.
+
 Parts: `Tabs`, `TabsContent`, `TabsList`, `TabsTrigger`, `tabsListVariants`
 
 ## tag-input
 
 Turns what you type or paste into tags, for topics, labels or recipients.
+
+- Use it for labels, topics or email addresses people make up.
+- Use it when they paste several at once.
+- To choose only from a list, use `multi-select` instead.
+- To only show labels, use `badge` instead.
 
 Parts: `TagInput`
 
@@ -826,11 +1527,21 @@ Parts: `TagInput`
 
 What people say about you, packed together, scrolling past or one at a time.
 
+- Use it to share what customers say, with names and faces.
+- Use it near a price or a sign-up, to reassure.
+- To show only their logos, use `logo-cloud` instead.
+- To collect opinions, use `feedback-widget` instead.
+
 Parts: `TestimonialCard`, `Testimonials`
 
 ## text-effect
 
 Headings and lines that animate in: rising, typing or scrambling.
+
+- Use it for a headline or a single line.
+- Use it once on a page.
+- To bring in whole sections, use `scroll-reveal` instead.
+- To animate a number, use `number-ticker` instead.
 
 Parts: `TextEffect`
 
@@ -838,11 +1549,22 @@ Parts: `TextEffect`
 
 Multi-line text that can grow as you type. Like Input, it joins a Field and shakes when it turns invalid.
 
+- Use it for more than a line of plain text.
+- Use it in a Field, like an input.
+- To format text, use `rich-text-editor` instead.
+- To mention people, use `mention-input` instead.
+- To write to an AI, use `prompt-input` instead.
+
 Parts: `Textarea`
 
 ## time-picker
 
 A time of day, typed part by part or picked from a list.
+
+- Use it for a time of day, such as an appointment.
+- Use it when times go in steps, such as every 15 minutes.
+- To pick a day, use `date-picker` instead.
+- To plan on a calendar, use `event-calendar` instead.
 
 Parts: `TimePicker`
 
@@ -850,11 +1572,23 @@ Parts: `TimePicker`
 
 Events in order: an activity feed, an order's journey, a release pipeline.
 
+- Use it for what happened, in order.
+- Use it for an order's journey or an activity feed.
+- To guide people through steps, use `stepper` instead.
+- To plan what's to come, use `gantt` instead.
+- To show an AI agent's work, use `trace` instead.
+
 Parts: `Timeline`, `TimelineItem`
 
 ## toast
 
 Short messages about something that just happened. Add `<Toaster />` once near the root of the app, then call `toast()` from anywhere.
+
+- Use it to confirm something that just happened: saved, sent, failed.
+- Use it when nothing is lost if people miss it.
+- To keep a message until it's dealt with, use `alert` instead.
+- To keep messages to read later, use `notification-center` instead.
+- To ask for a decision, use `alert-dialog` instead.
 
 Parts: `Toaster`, `toast`, `useToasts`
 
@@ -862,11 +1596,22 @@ Parts: `Toaster`, `toast`, `useToasts`
 
 Buttons that stay pressed, alone or in groups where one or several can be on.
 
+- Use it for formatting and view buttons that stay pressed.
+- Use it in a group, to choose one of a few views.
+- To change a setting, use `switch` instead.
+- To choose in a form, use `radio-group` instead.
+- To change what's on the page, use `tabs` instead.
+
 Parts: `Toggle`, `ToggleGroup`, `ToggleGroupItem`, `toggleVariants`
 
 ## token-usage
 
 How full an AI model's context window is, and what filled it.
+
+- Use it when a conversation can fill a model's memory.
+- Use it to show what takes up the room.
+- To show limits of a plan, use `plan-limits` instead.
+- To show progress in general, use `progress` instead.
 
 Parts: `TokenUsage`
 
@@ -874,11 +1619,23 @@ Parts: `TokenUsage`
 
 Short labels on hover or keyboard focus, mostly for icon buttons. Keep anything someone needs to act on out of them.
 
+- Use it to name an icon button, with its shortcut.
+- Use it for a few words nobody has to read.
+- To hold something to press, use `popover` instead.
+- To preview a link, use `hover-card` instead.
+- To explain something in a form, use `input` instead.
+
 Parts: `Tooltip`, `TooltipContent`, `TooltipProvider`, `TooltipTrigger`
 
 ## tour
 
 A guided walk through a page, one spotlighted element at a time, for onboarding and new features.
+
+- Use it to show new people around, or a new feature.
+- Use it for three to five stops, and easy to leave.
+- To list what to do first, use `onboarding-checklist` instead.
+- To explain a picture, use `image-hotspots` instead.
+- To name one button, use `tooltip` instead.
 
 Parts: `Tour`
 
@@ -886,11 +1643,23 @@ Parts: `Tour`
 
 What an AI agent did on the way to its answer, step by step, as it happens.
 
+- Use it to show what an agent did, as it happens.
+- Use it when people want to check how it got there.
+- To show the answer itself, use `chat-thread` instead.
+- To show raw output, use `log-viewer` instead.
+- To show ordinary events, use `timeline` instead.
+
 Parts: `formatDuration`, `Trace`, `TraceStep`, `TraceStepContent`
 
 ## tree-view
 
 Nested items that open in place: files, categories, permissions. Full keyboard support and optional checkboxes.
+
+- Use it for files, categories and permissions inside one another.
+- Use it when people open only the part they need.
+- To explore data, use `json-viewer` instead.
+- To move around an app, use `sidebar` instead.
+- To fold one section, use `collapsible` instead.
 
 Parts: `TreeView`
 
@@ -898,11 +1667,21 @@ Parts: `TreeView`
 
 Nested tiles sized by value, such as revenue by category, that zoom into a category when chosen.
 
+- Use it to show many shares at once, in groups.
+- Use it when people zoom into a group.
+- To show a few shares, use `segmented-bar` instead.
+- To rank by size, use `bar-list` instead.
+
 Parts: `squarify`, `Treemap`
 
 ## video-player
 
 A video with chapters, captions, speed, previews and keyboard shortcuts.
+
+- Use it for talks, lessons and product videos.
+- Use it when people jump between chapters.
+- To play only sound, use `audio-player` instead.
+- To keep room for an embedded video, use `aspect-ratio` instead.
 
 Parts: `VideoPlayer`
 
@@ -910,10 +1689,20 @@ Parts: `VideoPlayer`
 
 A list that scrolls smoothly through tens of thousands of rows, by drawing only the ones in view.
 
+- Use it for thousands of rows in one scroll.
+- Use it when a page slows down because of its list.
+- To have columns, sorting and search, use `data-table` instead.
+- To animate a short list, use `list` instead.
+
 Parts: `useVirtualRows`, `VirtualList`
 
 ## voice-input
 
 A microphone button that opens into a live waveform and hands you the recording or its words.
+
+- Use it when speaking is easier than typing.
+- Use it for voice messages, or dictation with your own service.
+- To play a recording, use `audio-player` instead.
+- To type to an AI, use `prompt-input` instead.
 
 Parts: `VoiceInput`, `VoiceWaveform`

@@ -25,8 +25,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ```
 
 Installing a component adds the tokens it needs but keeps the app's own colours. For Eira's palette,
-run `npx shadcn@latest add @eira/theme`. It replaces the app's colours, so ask first.
-Dark mode is a `dark` class on `<html>`.
+run `npx shadcn@latest add @eira/theme`. It replaces the app's colours, so ask first, unless they're
+still the ones a new app starts with.
+
+Dark mode is a `dark` class on `<html>`, which the app has to set. To follow the system, install
+`next-themes` and wrap the app in `<ThemeProvider attribute="class">`, with `suppressHydrationWarning`
+on `<html>`. A new Next.js app also has a `@media (prefers-color-scheme: dark)` block in its CSS.
+Remove it, or the page goes dark while the components stay light.
 
 ## A form with a schema
 
@@ -76,6 +81,112 @@ export function NewProject({
         render={(field) => <Textarea {...field} />}
       />
       <FormSubmit form={form}>Create project</FormSubmit>
+    </Form>
+  );
+}
+```
+
+## A form with other controls
+
+Only text fields take `{...field}`. A number or a date starts as `null`, so the schema has to let
+that in and turn it away when it's sent. Leave `onBlur` off `DatePicker`: opening the calendar leaves
+the button, and the error would show too early.
+
+```tsx
+"use client";
+
+import { z } from "zod";
+import { Combobox } from "@/components/ui/combobox";
+import { CurrencyInput } from "@/components/ui/currency-input";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Form, FormField, FormSubmit, useForm } from "@/components/ui/form";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
+/** Starts empty, but has to be filled in. */
+function filledIn<T extends z.ZodType>(type: T, message: string) {
+  return type.nullable().transform((value, context) => {
+    if (value !== null) return value;
+    context.addIssue({ code: "custom", message });
+    return z.NEVER;
+  });
+}
+
+const schema = z.object({
+  customer: z.string().min(1, "Choose a customer."),
+  total: filledIn(z.number().positive("Enter a total above €0."), "Enter the total, like 48.50."),
+  due: filledIn(z.date(), "Pick the day it's due."),
+  method: z.enum(["courier", "post"]),
+});
+
+const empty: z.input<typeof schema> = { customer: "", total: null, due: null, method: "courier" };
+
+export function NewOrder({
+  customers,
+  create,
+}: {
+  customers: { value: string; label: string }[];
+  create: (order: z.output<typeof schema>) => Promise<void>;
+}) {
+  const form = useForm({ schema, defaultValues: empty, onSubmit: create });
+  return (
+    <Form form={form}>
+      <FormField
+        form={form}
+        name="customer"
+        label="Customer"
+        required
+        render={({ value, onChange, onBlur }) => (
+          <Combobox
+            options={customers}
+            value={value || null}
+            onValueChange={(next) => onChange(next ?? "")}
+            onBlur={onBlur}
+          />
+        )}
+      />
+      <FormField
+        form={form}
+        name="total"
+        label="Total"
+        required
+        render={({ value, onChange, onBlur }) => (
+          <CurrencyInput
+            currency="EUR"
+            locale="en-IE"
+            value={value}
+            onValueChange={(next) => onChange(next)}
+            onBlur={onBlur}
+          />
+        )}
+      />
+      <FormField
+        form={form}
+        name="due"
+        label="Due"
+        required
+        render={({ value, onChange }) => (
+          <DatePicker locale="en-IE" value={value} onValueChange={(next) => onChange(next)} />
+        )}
+      />
+      <FormField
+        form={form}
+        name="method"
+        label="Delivery"
+        render={({ value, onChange }) => (
+          <RadioGroup
+            value={value}
+            onValueChange={(next) => onChange(next === "post" ? "post" : "courier")}
+          >
+            <label className="flex items-center gap-2 text-sm">
+              <RadioGroupItem value="courier" /> Courier
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <RadioGroupItem value="post" /> Post
+            </label>
+          </RadioGroup>
+        )}
+      />
+      <FormSubmit form={form}>Save order</FormSubmit>
     </Form>
   );
 }
@@ -182,6 +293,121 @@ export function Details({ children }: { children: React.ReactNode }) {
         </SheetFooter>
       </SheetContent>
     </Sheet>
+  );
+}
+```
+
+## Records to filter and open
+
+`DataTable` has no row click, so make the first column a button. The sheet has no trigger here, so it
+has to be told where focus goes when it closes. To let an empty state clear the search, turn off the
+table's own with `search={false}` and do it in `filter`.
+
+```tsx
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle";
+
+type Order = { id: string; customer: string; date: string; sent: boolean; total: string };
+
+export function Orders({ orders }: { orders: Order[] }) {
+  const [status, setStatus] = useState("all");
+  const [open, setOpen] = useState(false);
+  // Kept after closing, so the sheet isn't empty while it slides out.
+  const [order, setOrder] = useState<Order>();
+  const opener = useRef<HTMLButtonElement>(null);
+
+  // A new function would go back to the first page, so it only changes with the status.
+  const filter = useCallback(
+    (row: Order) => status === "all" || row.sent === (status === "sent"),
+    [status],
+  );
+
+  const columns: DataTableColumn<Order>[] = [
+    {
+      id: "id",
+      header: "Order",
+      sortable: true,
+      cell: (row) => (
+        <Button
+          variant="link"
+          onClick={(event) => {
+            opener.current = event.currentTarget;
+            setOrder(row);
+            setOpen(true);
+          }}
+        >
+          {row.id}
+        </Button>
+      ),
+    },
+    { id: "customer", header: "Customer", sortable: true },
+    // Hidden on phones, so the total fits. The sheet has them.
+    { id: "date", header: "Date", sortable: true, className: "max-sm:hidden" },
+    {
+      id: "sent",
+      header: "Status",
+      className: "max-sm:hidden",
+      cell: ({ sent }) => (
+        <Badge variant={sent ? "outline" : "primary"}>{sent ? "Sent" : "New"}</Badge>
+      ),
+    },
+    { id: "total", header: "Total", align: "right" },
+  ];
+
+  return (
+    <>
+      <DataTable
+        data={orders}
+        columns={columns}
+        getRowId={({ id }) => id}
+        label="Orders"
+        noun={["order", "orders"]}
+        filter={filter}
+        toolbar={
+          <ToggleGroup
+            type="single"
+            size="sm"
+            aria-label="Status"
+            value={status}
+            // Pressing the chosen one again gives "".
+            onValueChange={(next) => setStatus(next || "all")}
+          >
+            <ToggleGroupItem value="all">All</ToggleGroupItem>
+            <ToggleGroupItem value="new">New</ToggleGroupItem>
+            <ToggleGroupItem value="sent">Sent</ToggleGroupItem>
+          </ToggleGroup>
+        }
+      />
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            opener.current?.focus();
+          }}
+        >
+          <SheetHeader>
+            <SheetTitle>Order {order?.id}</SheetTitle>
+            <SheetDescription>{order?.customer}</SheetDescription>
+          </SheetHeader>
+          <SheetBody>
+            {order?.date}, {order?.total}
+          </SheetBody>
+        </SheetContent>
+      </Sheet>
+    </>
   );
 }
 ```
