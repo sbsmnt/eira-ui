@@ -8,7 +8,7 @@ import { usePagePath } from "~/app/_lib/use-page-path";
 
 const links = [
   { href: "/", label: "Components" },
-  { href: "/icons", label: "Icons" },
+  { href: "/animated-icons", label: "Icons" },
   // Phones have no room for a fourth, and find it in the menu and the search instead.
   { href: "/examples", label: "Examples", wide: true },
   { href: "/themes", label: "Theme playground", short: "Themes" },
@@ -64,14 +64,16 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
                 aria-current={pathname === link.href ? "page" : undefined}
                 className={cn(
                   "rounded-md px-2 py-1.5 whitespace-nowrap text-muted-foreground transition-colors sm:px-3 duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground aria-[current=page]:text-foreground aria-[current=page]:font-medium",
-                  "wide" in link && "hidden sm:block",
+                  "wide" in link && "hidden md:block",
+                  // The narrowest phones have room for two.
+                  "short" in link && "max-[23rem]:hidden",
                   "widest" in link && "hidden lg:block",
                 )}
               >
                 {"short" in link ? (
                   <>
-                    <span className="sm:hidden">{link.short}</span>
-                    <span className="hidden sm:inline">{link.label}</span>
+                    <span className="md:hidden">{link.short}</span>
+                    <span className="hidden md:inline">{link.label}</span>
                   </>
                 ) : (
                   link.label
@@ -81,7 +83,7 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
           </nav>
         </div>
         <div className="flex items-center gap-1">
-          <SiteSearch className="sm:mr-1 md:w-56" />
+          <SiteSearch className="sm:mr-1 lg:w-56" />
           <a
             href="https://github.com/sbsmnt/eira-ui"
             target="_blank"

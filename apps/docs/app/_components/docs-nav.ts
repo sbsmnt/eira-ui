@@ -164,7 +164,7 @@ export function hrefFor(id: string) {
   if (id === "introduction") return "/";
   if (id === "install") return "/#install";
   if (id === "ai") return "/ai";
-  if (id === "icons") return "/icons";
+  if (id === "icons") return "/animated-icons";
   return `/components/${id}`;
 }
 

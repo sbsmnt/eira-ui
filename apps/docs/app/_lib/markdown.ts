@@ -141,7 +141,7 @@ ${examples
 
 ## Optional
 
-- [Animated icons](${absolute("/icons")}): Lucide icons whose parts move. Install one with \`@eira/icon-<lucide-name>\`.
+- [Animated icons](${absolute("/animated-icons")}): Lucide icons whose parts move. Install one with \`@eira/icon-<lucide-name>\`.
 - [Theme playground](${absolute("/themes")}): change the colours, corners and motion, and export the CSS.
 - [Use with AI](${absolute("/ai")}): set up an agent to build with Eira.
 `;

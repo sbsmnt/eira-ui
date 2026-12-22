@@ -252,7 +252,7 @@ export function IconExplorer() {
   const selectedMatch = matches.find((match) => match.entry.name === selected);
   const entry = iconEntries.find((icon) => icon.name === selected) ?? iconEntries[0];
 
-  // Open the icon named in the URL, e.g. /icons?icon=trash-2.
+  // Open the icon named in the URL, e.g. /animated-icons?icon=trash-2.
   useEffect(() => {
     const fromUrl = readIconFromUrl();
     if (fromUrl) setSelected(fromUrl);

@@ -66,11 +66,11 @@ export function SiteSearch({
         )}
       >
         <Search className="size-4 shrink-0" />
-        <span className="hidden flex-1 truncate text-left whitespace-nowrap md:inline">
+        <span className="hidden flex-1 truncate text-left whitespace-nowrap lg:inline">
           Search components…
         </span>
         {shortcut && (
-          <KbdGroup className="hidden md:inline-flex">
+          <KbdGroup className="hidden lg:inline-flex">
             <Kbd listen>⌘</Kbd>
             <Kbd listen>K</Kbd>
           </KbdGroup>
@@ -114,7 +114,7 @@ export function SiteSearch({
             </CommandItem>
             <CommandItem
               keywords={["lucide", "icon"]}
-              onSelect={() => run(() => router.push("/icons"))}
+              onSelect={() => run(() => router.push("/animated-icons"))}
             >
               <Shapes /> Animated icons
             </CommandItem>

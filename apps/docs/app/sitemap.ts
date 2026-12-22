@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "",
     "/ai",
-    "/icons",
+    "/animated-icons",
     "/themes",
     "/examples",
     ...examples.map(({ slug }) => `/examples/${slug}`),

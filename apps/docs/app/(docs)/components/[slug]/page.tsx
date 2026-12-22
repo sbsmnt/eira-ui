@@ -240,7 +240,7 @@ export default async function ComponentPage({ params }: Props) {
                   </Link>
                 ) : dependency.name.startsWith("icon-") ? (
                   <Link
-                    href="/icons"
+                    href="/animated-icons"
                     className="font-medium text-foreground underline-offset-2 hover:underline"
                   >
                     {dependency.title}

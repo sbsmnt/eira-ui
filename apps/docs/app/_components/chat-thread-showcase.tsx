@@ -302,7 +302,7 @@ The new tokens replace the old \`--brand-*\` variables. Most apps need **two cha
 
 1. Import \`eira.css\` once, at the root of your styles.
 2. Swap any hard-coded colours for tokens, like \`bg-surface\` or \`text-muted-foreground\`.
-3. *Optionally*, tune the hue in the [theme playground](/theme).
+3. *Optionally*, tune the hue in the [theme playground](/themes).
 
 \`\`\`css
 @import "tailwindcss";

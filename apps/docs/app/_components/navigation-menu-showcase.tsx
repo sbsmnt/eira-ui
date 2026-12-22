@@ -82,7 +82,7 @@ export function NavigationMenuShowcase() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem value="icons">
-            <NavigationMenuLink href="/icons" className={navigationMenuTriggerStyle}>
+            <NavigationMenuLink href="/animated-icons" className={navigationMenuTriggerStyle}>
               Icons
             </NavigationMenuLink>
           </NavigationMenuItem>

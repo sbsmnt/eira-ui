@@ -8,7 +8,8 @@ export const metadata = pageMetadata({
   title: "Animated icons — Eira",
   description:
     "Search Eira's animated Lucide icons, try every animation and prop, and copy the code.",
-  path: "/icons",
+  // Not /icons: Apache keeps that address for pictures of its own.
+  path: "/animated-icons",
   image: "icons",
 });
 
