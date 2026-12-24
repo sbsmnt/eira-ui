@@ -27,8 +27,8 @@ trace as it works.
 - **Yours to change.** Components ship as source through a
   [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). They land in your
   `components/ui/` folder, not in `node_modules`.
-- **Full example pages.** A dashboard, a landing page, an AI chat and a project workspace, to
-  see the components working together.
+- **Full example pages.** A dashboard, a landing page, an AI chat, a project workspace and
+  a playable drum machine, to see the components working together.
 - **A theme playground.** Tune hue, contrast, radius and spring feel against real components
   in light and dark mode, with WCAG contrast checks, then export the result.
 

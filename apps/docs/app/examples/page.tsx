@@ -10,7 +10,7 @@ import { examples } from "./_components/examples";
 export const metadata = pageMetadata({
   title: "Examples — Eira",
   description:
-    "Full pages built from Eira's components: a dashboard, a landing page, an AI chat and a project workspace.",
+    "Full pages built from Eira's components: a dashboard, a landing page, an AI chat, a project workspace and a drum machine.",
   path: "/examples",
   image: "examples",
 });
@@ -33,10 +33,14 @@ export default function ExamplesPage() {
           {examples.map(({ slug, title, description, components }) => (
             <li
               key={slug}
-              className="group relative rounded-xl border bg-surface text-surface-foreground transition-shadow duration-(--duration-base) focus-within:ring-2 focus-within:ring-ring hover:shadow-lg"
+              // One left over at the end takes the whole row, with its words beside it.
+              className="group relative rounded-xl border bg-surface text-surface-foreground transition-shadow duration-(--duration-base) focus-within:ring-2 focus-within:ring-ring hover:shadow-lg lg:last:odd:col-span-2 lg:last:odd:grid lg:last:odd:grid-cols-2 lg:last:odd:gap-x-8"
             >
-              <ExamplePreview slug={slug} />
-              <div className="grid gap-4 p-5">
+              <ExamplePreview
+                slug={slug}
+                className="lg:group-odd:group-last:rounded-tr-none lg:group-odd:group-last:rounded-l-xl lg:group-odd:group-last:border-r lg:group-odd:group-last:border-b-0"
+              />
+              <div className="grid content-center gap-4 p-5">
                 <div>
                   <h2 className="text-lg font-semibold">
                     {/* Covers the whole card, under the links to the components. */}

@@ -70,4 +70,20 @@ export const examples = [
       "toast",
     ],
   },
+  {
+    slug: "cubos",
+    title: "Drum machine",
+    description:
+      "An instrument with a look all its own, to show how far the same components can go. Press the letters.",
+    components: [
+      "step-sequencer",
+      "knob",
+      "fader",
+      "tabs",
+      "hold-button",
+      "text-effect",
+      "button",
+      "copy-button",
+    ],
+  },
 ] as const;

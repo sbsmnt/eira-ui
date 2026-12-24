@@ -1,0 +1,196 @@
+/*
+ * What Eira's tokens can't say: stepped corners, and sides that run down and to the right.
+ *
+ * Three variables colour every block, and a section sets them for what's inside it:
+ *   --face  the front      --ink  the text on it      --side  the side
+ */
+
+.page {
+  --cut: 6px;
+
+  font-family: var(--font-saira), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* Worked out on each block, so that one can cut its corners deeper with its own --cut. */
+.panel,
+.block,
+.kit {
+  --steps: polygon(
+    0 0,
+    calc(100% - 2 * var(--cut)) 0,
+    calc(100% - 2 * var(--cut)) var(--cut),
+    calc(100% - var(--cut)) var(--cut),
+    calc(100% - var(--cut)) calc(2 * var(--cut)),
+    100% calc(2 * var(--cut)),
+    100% 100%,
+    calc(2 * var(--cut)) 100%,
+    calc(2 * var(--cut)) calc(100% - var(--cut)),
+    var(--cut) calc(100% - var(--cut)),
+    var(--cut) calc(100% - 2 * var(--cut)),
+    0 calc(100% - 2 * var(--cut))
+  );
+}
+
+.page ::selection {
+  background: var(--face);
+  color: var(--ink);
+}
+
+.wide {
+  font-stretch: 120%;
+}
+
+/* Each shadow copies everything before it, so 1 + 2 + 3 pixels make one solid side of 6. */
+.deep {
+  filter: drop-shadow(1px 1px 0 var(--side)) drop-shadow(2px 2px 0 var(--side))
+    drop-shadow(4px 4px 0 var(--side)) drop-shadow(7px 7px 0 var(--side));
+}
+
+/* The shape is a layer behind the content, so it never clips a focus ring. */
+.panel {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--face);
+  clip-path: var(--steps);
+  transition: background-color var(--duration-slow) var(--ease-smooth);
+}
+
+/* A Button, or a HoldButton. Pressing it pushes it back into its own side. */
+.block.block {
+  isolation: isolate;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-stretch: 112%;
+  filter: drop-shadow(1px 1px 0 var(--side)) drop-shadow(2px 2px 0 var(--side))
+    drop-shadow(3px 3px 0 var(--side));
+  transition:
+    translate var(--duration-fast) var(--ease-smooth),
+    filter var(--duration-fast) var(--ease-smooth);
+}
+.block.block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--face);
+  clip-path: var(--steps);
+}
+.block.block:hover {
+  translate: -2px -2px;
+  filter: drop-shadow(1px 1px 0 var(--side)) drop-shadow(3px 3px 0 var(--side))
+    drop-shadow(4px 4px 0 var(--side));
+}
+.block.block:active {
+  scale: 1;
+  transform: none;
+  translate: 5px 5px;
+  filter: drop-shadow(1px 1px 0 var(--side)) drop-shadow(0 0 0 var(--side))
+    drop-shadow(0 0 0 var(--side));
+}
+.block.block:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+  outline-color: var(--focus);
+}
+
+/* A TabsTrigger that fills its row. The indicator that slides between them becomes a block. */
+.kit.kit {
+  height: auto;
+  justify-content: stretch;
+  padding: 0.7rem 1rem;
+  color: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.kit.kit:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.kit.kit[data-state="active"] {
+  color: var(--ink);
+  filter: drop-shadow(1px 1px 0 var(--side)) drop-shadow(2px 2px 0 var(--side))
+    drop-shadow(3px 3px 0 var(--side));
+}
+.kit.kit > span[aria-hidden] {
+  inset: 0;
+  background: var(--face);
+  box-shadow: none;
+  clip-path: var(--steps);
+}
+.kit.kit > span:last-child {
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.kit.kit:not([data-state="active"]):hover > span:last-child {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* The two blocks that hang from the top of the page. */
+.hangLeft {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 9px) calc(100% - 18px),
+    calc(100% - 9px) calc(100% - 9px),
+    calc(100% - 18px) calc(100% - 9px),
+    calc(100% - 18px) 100%,
+    0 100%
+  );
+}
+.hangRight {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    18px 100%,
+    18px calc(100% - 9px),
+    9px calc(100% - 9px),
+    9px calc(100% - 18px),
+    0 calc(100% - 18px)
+  );
+}
+
+.pad:focus-visible svg {
+  outline: 3px solid white;
+  outline-offset: 6px;
+}
+.pad:hover svg {
+  filter: brightness(1.06);
+}
+
+.stop {
+  transition: stop-color var(--duration-slow) var(--ease-smooth);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loose {
+    animation: drift 10s ease-in-out infinite alternate;
+  }
+}
+
+/* Along the line their sides run on, as if coming out of the page. */
+@keyframes drift {
+  from {
+    translate: -2.5rem -2.5rem;
+  }
+  to {
+    translate: 2.5rem 2.5rem;
+  }
+}

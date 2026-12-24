@@ -1,12 +1,13 @@
 "use client";
 
+import { cn } from "@eira/ui/lib/utils";
 import { useEffect, useRef, useState } from "react";
 
 /** The width the page is drawn at before it's scaled down to fit. */
 const PAGE_WIDTH = 1280;
 
 /** The real page, small. It can't be clicked or tabbed into; the link around it opens it. */
-export function ExamplePreview({ slug }: { slug: string }) {
+export function ExamplePreview({ slug, className }: { slug: string; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
 
@@ -23,7 +24,10 @@ export function ExamplePreview({ slug }: { slug: string }) {
       ref={box}
       inert
       aria-hidden="true"
-      className="relative aspect-16/10 overflow-hidden rounded-t-xl border-b bg-background"
+      className={cn(
+        "relative aspect-16/10 overflow-hidden rounded-t-xl border-b bg-background",
+        className,
+      )}
     >
       {scale > 0 && (
         <iframe
