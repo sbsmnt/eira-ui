@@ -38,7 +38,7 @@ const marks = [
   ["*italic*", "Italic"],
   ["~~gone~~", "Strikethrough"],
   ["`code`", "Code"],
-  ["[Eira](https://eira.example)", "Link"],
+  ["[Eira](https://eira-ui.com)", "Link"],
   ["``` and Enter", "Block of code"],
   ["--- and Enter", "Line across"],
 ] as const;

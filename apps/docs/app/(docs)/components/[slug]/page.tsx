@@ -14,8 +14,10 @@ import { plainText, RichText } from "~/app/_components/rich-text";
 import { Showcase } from "~/app/_components/showcases";
 import { getDemoCode, getUsage } from "~/app/_lib/demo-source";
 import { getBuiltOn, getLibraries } from "~/app/_lib/dependencies";
+import { componentChanged } from "~/app/_lib/last-changed";
 import { markdownPath } from "~/app/_lib/markdown";
-import { pageMetadata } from "~/app/_lib/site";
+import { absolute, pageMetadata } from "~/app/_lib/site";
+import { breadcrumbs, eira, pageUrl, StructuredData, website } from "~/app/_lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -75,6 +77,22 @@ export default async function ComponentPage({ params }: Props) {
 
   return (
     <article className="grid grid-cols-[minmax(0,1fr)] gap-12">
+      <StructuredData
+        things={[
+          {
+            "@type": "TechArticle",
+            headline: plainText(guidance?.title ?? page.title),
+            description: plainText(page.description),
+            url: pageUrl(`/components/${slug}`),
+            image: absolute(`/og/component-${slug}.png`),
+            dateModified: componentChanged(slug, page.showcase),
+            inLanguage: "en",
+            about: eira,
+            isPartOf: website,
+          },
+          breadcrumbs({ name: page.title, path: `/components/${slug}` }),
+        ]}
+      />
       <header>
         <p className="text-sm text-muted-foreground">
           <Link href="/#components" className="hover:text-foreground">

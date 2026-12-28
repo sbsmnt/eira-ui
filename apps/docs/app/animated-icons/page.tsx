@@ -1,5 +1,6 @@
 import { SiteHeader } from "~/app/_components/site-header";
 import { pageMetadata } from "~/app/_lib/site";
+import { breadcrumbs, StructuredData } from "~/app/_lib/structured-data";
 import { iconEntries } from "./_components/icon-data";
 import { IconExamples, IconProps } from "./_components/icon-examples";
 import { IconExplorer } from "./_components/icon-explorer";
@@ -38,6 +39,7 @@ function Section({
 export default function IconsPage() {
   return (
     <div className="min-h-dvh">
+      <StructuredData things={[breadcrumbs({ name: "Animated icons", path: "/animated-icons" })]} />
       <SiteHeader wide />
       <main className="mx-auto grid max-w-384 gap-16 px-6 py-10">
         <div className="grid gap-8">

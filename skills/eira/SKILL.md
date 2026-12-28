@@ -12,8 +12,8 @@ or in the files.
 ## How to work
 
 1. **Look at the project.** `components.json` gives the import aliases and should list `@eira`
-   under `registries`. If it doesn't, ask for the registry's address; don't guess one. See what's
-   already in `components/ui/`.
+   under `registries`. If it doesn't, add
+   `"@eira": "https://eira-ui.com/r/{name}.json"`. See what's already in `components/ui/`.
 2. **Choose a component** with the tables below, or search
    [references/components.md](references/components.md), which says when to use each
    one and lists every part it exports. It's long, so search it for a word or a `## name` rather than

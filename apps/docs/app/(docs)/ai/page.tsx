@@ -2,6 +2,7 @@ import { CodeBlock } from "@eira/ui/components/code-block";
 import Link from "next/link";
 import { InstallCommand } from "~/app/_components/install-command";
 import { pageMetadata, registryConfig, siteUrl } from "~/app/_lib/site";
+import { breadcrumbs, StructuredData } from "~/app/_lib/structured-data";
 import { McpCommand } from "./mcp-command";
 
 export const metadata = pageMetadata({
@@ -48,6 +49,7 @@ function Step({
 export default function AiPage() {
   return (
     <article className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-12">
+      <StructuredData things={[breadcrumbs({ name: "Use with AI", path: "/ai" })]} />
       <header>
         <h1 className="text-4xl font-semibold tracking-tight">Use with AI</h1>
         <p className="mt-3 text-lg text-muted-foreground">

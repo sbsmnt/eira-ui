@@ -88,6 +88,7 @@ import {
   MapPinned,
   Megaphone,
   MessageCircle,
+  MessageCircleQuestionMark,
   MessageSquare,
   MessageSquareText,
   MessagesSquare,
@@ -164,6 +165,7 @@ export function hrefFor(id: string) {
   if (id === "introduction") return "/";
   if (id === "install") return "/#install";
   if (id === "ai") return "/ai";
+  if (id === "faq") return "/faq";
   if (id === "icons") return "/animated-icons";
   return `/components/${id}`;
 }
@@ -333,6 +335,7 @@ export const navGroups: { label: string; items: SectionLink[] }[] = [
       { id: "introduction", label: "Introduction", icon: BookOpen },
       { id: "install", label: "Install", icon: Download },
       { id: "ai", label: "Use with AI", icon: Bot },
+      { id: "faq", label: "Common questions", icon: MessageCircleQuestionMark },
     ],
   },
   { label: "Components", items: components },

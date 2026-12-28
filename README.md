@@ -12,6 +12,10 @@
   A motion-first design system you install with the shadcn CLI and own outright.
 </p>
 
+<p align="center">
+  <a href="https://eira-ui.com/">eira-ui.com</a>
+</p>
+
 ---
 
 Eira is 152 components and 454 animated icons built on Radix primitives, Tailwind CSS v4 and
@@ -74,8 +78,8 @@ pnpm build            # registry + docs production build
 
 ## The site's address
 
-Set `SITE_URL` (such as `https://eira.example`) when building the docs for real. The install steps,
-`llms.txt`, sitemap, canonical links and share images all use it. Without it the site works, but
+The docs live at https://eira-ui.com. Set `SITE_URL` to that when building them for real. The install
+steps, `llms.txt`, sitemap, canonical links and share images all use it. Without it the site works, but
 tells search engines not to list it.
 
 For a test address, set `SITE_HIDDEN=1` as well. Everything works as usual, link previews and agents
@@ -85,7 +89,7 @@ the old one, as projects that installed from it have it in their `components.jso
 ### On simple web hosting
 
 ```bash
-SITE_URL=https://eira.example SITE_HIDDEN=1 pnpm build:static
+SITE_URL=https://eira-ui.com pnpm build:static
 ```
 
 This builds the docs as plain files, so the server doesn't need Node. Unzip `dist/eira-docs.zip` into
@@ -112,7 +116,7 @@ Eira installs into any Tailwind v4 app that uses the shadcn CLI (`pnpm dlx shadc
    ```json
    {
      "registries": {
-       "@eira": "https://<docs-url>/r/{name}.json"
+       "@eira": "https://eira-ui.com/r/{name}.json"
      }
    }
    ```

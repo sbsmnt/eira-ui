@@ -1,5 +1,6 @@
 import { SiteHeader } from "~/app/_components/site-header";
 import { pageMetadata } from "~/app/_lib/site";
+import { breadcrumbs, StructuredData } from "~/app/_lib/structured-data";
 import { ThemePlayground } from "./_components/theme-playground";
 
 export const metadata = pageMetadata({
@@ -13,6 +14,7 @@ export const metadata = pageMetadata({
 export default function ThemesPage() {
   return (
     <div className="min-h-dvh">
+      <StructuredData things={[breadcrumbs({ name: "Theme playground", path: "/themes" })]} />
       <SiteHeader wide />
       <div className="mx-auto max-w-384 px-6 pt-10">
         <h1 className="text-3xl font-semibold tracking-tight">Theme playground</h1>

@@ -74,6 +74,7 @@ function useActiveEntry() {
   if (pathname === "/") return home;
   if (pathname.startsWith("/components/")) return pathname.split("/")[2];
   if (pathname === "/ai") return "ai";
+  if (pathname === "/faq") return "faq";
   if (pathname === "/animated-icons") return "icons";
   return undefined;
 }

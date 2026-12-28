@@ -4,6 +4,7 @@ import Link from "next/link";
 import { componentPages } from "~/app/_components/component-pages";
 import { SiteHeader } from "~/app/_components/site-header";
 import { pageMetadata } from "~/app/_lib/site";
+import { breadcrumbs, StructuredData } from "~/app/_lib/structured-data";
 import { ExamplePreview } from "./_components/example-preview";
 import { examples } from "./_components/examples";
 
@@ -20,6 +21,7 @@ const titleOf = (slug: string) => componentPages.find((page) => page.slug === sl
 export default function ExamplesPage() {
   return (
     <div className="min-h-dvh">
+      <StructuredData things={[breadcrumbs({ name: "Examples", path: "/examples" })]} />
       <SiteHeader wide />
       <main className="mx-auto grid max-w-384 gap-10 px-6 py-10">
         <div>

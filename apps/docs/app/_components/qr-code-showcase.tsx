@@ -56,7 +56,7 @@ export function QRCodeShowcase() {
           {variants.map((variant) => (
             <QRCode
               key={variant}
-              value="https://eira.example"
+              value="https://eira-ui.com"
               variant={variant}
               className="size-40"
             />

@@ -13,6 +13,7 @@ const pictures = new Map([
   ["themes", { title: "Theme playground", text: "Colour, corners and motion, tuned live" }],
   ["examples", { title: "Examples", text: "Full pages made with Eira's components" }],
   ["ai", { title: "Use with AI", text: "Teach your coding agent to build with Eira" }],
+  ["faq", { title: "Common questions", text: "What Eira is, needs and costs" }],
   // The built-in font has no ⌘, and the build would go and download one that does.
   ...componentPages.map(
     ({ slug, title, description }) =>

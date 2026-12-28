@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 /**
- * Where the docs live, such as "https://eira.example". Set SITE_URL when building for the real
+ * Where the docs live, such as "https://eira-ui.com". Set SITE_URL when building for the real
  * address, and everything that needs it follows: the install steps, llms.txt, the sitemap,
  * canonical links and share images. Until then, search engines are asked not to list it.
  */
@@ -23,6 +23,11 @@ export const absolute = (path: string) => `${siteUrl ?? ""}${path}`;
 /** What goes in components.json. The {name} is filled in by the shadcn CLI. */
 export const registryUrl = `${siteUrl ?? "https://<docs-url>"}/r/{name}.json`;
 export const registryConfig = `"registries": {\n  "@eira": "${registryUrl}"\n}`;
+
+/** The home page's own, and what a page without one falls back to. */
+export const siteTitle = "Eira — React design system for shadcn, with motion";
+export const siteDescription =
+  "A free React design system with motion built in: accessible components and animated icons for Tailwind CSS, installed as source with the shadcn CLI.";
 
 /** A page's title and description, for search results and for links shared elsewhere. */
 export function pageMetadata({

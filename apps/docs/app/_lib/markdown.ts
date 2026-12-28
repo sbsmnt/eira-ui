@@ -4,6 +4,7 @@ import { componentParts } from "~/app/_components/component-parts";
 import { examples } from "~/app/examples/_components/examples";
 import { getDemoCode, getParts, getUsage } from "./demo-source";
 import { getBuiltOn, getLibraries } from "./dependencies";
+import { questions } from "./questions";
 import { absolute, registryConfig } from "./site";
 
 /** The docs as plain text, for agents: the same sources as the pages, without the page. */
@@ -139,10 +140,15 @@ ${examples
   )
   .join("\n")}
 
+## Common questions
+
+${questions.map(({ question, answer }) => `### ${question}\n\n${answer}`).join("\n\n")}
+
 ## Optional
 
 - [Animated icons](${absolute("/animated-icons")}): Lucide icons whose parts move. Install one with \`@eira/icon-<lucide-name>\`.
 - [Theme playground](${absolute("/themes")}): change the colours, corners and motion, and export the CSS.
 - [Use with AI](${absolute("/ai")}): set up an agent to build with Eira.
+- [Common questions](${absolute("/faq")}): the answers above, as a page.
 `;
 }

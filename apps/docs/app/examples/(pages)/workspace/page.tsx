@@ -1,4 +1,5 @@
 import { pageMetadata } from "~/app/_lib/site";
+import { breadcrumbs, StructuredData } from "~/app/_lib/structured-data";
 import { WorkspaceLoader } from "./loader";
 
 export const metadata = pageMetadata({
@@ -9,5 +10,17 @@ export const metadata = pageMetadata({
 });
 
 export default function WorkspacePage() {
-  return <WorkspaceLoader />;
+  return (
+    <>
+      <StructuredData
+        things={[
+          breadcrumbs(
+            { name: "Examples", path: "/examples" },
+            { name: "Project workspace", path: "/examples/workspace" },
+          ),
+        ]}
+      />
+      <WorkspaceLoader />
+    </>
+  );
 }

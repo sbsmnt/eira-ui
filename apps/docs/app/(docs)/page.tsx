@@ -6,13 +6,13 @@ import { Hero } from "~/app/_components/hero";
 import { IconsShowcase } from "~/app/_components/icons-showcase";
 import { LegacyAnchors } from "~/app/_components/legacy-anchors";
 import { RichText } from "~/app/_components/rich-text";
-import { pageMetadata, registryConfig } from "~/app/_lib/site";
-import registry from "../../../../registry.json";
+import { componentCount, iconCount } from "~/app/_lib/questions";
+import { pageMetadata, registryConfig, siteDescription, siteTitle } from "~/app/_lib/site";
+import { StructuredData, siteThings } from "~/app/_lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "Eira — motion-first React components",
-  description:
-    "Eira is a React design system with motion built in, distributed as a shadcn-compatible registry.",
+  title: siteTitle,
+  description: siteDescription,
   path: "/",
 });
 
@@ -23,12 +23,6 @@ function Code({ children }: { children: string }) {
     </pre>
   );
 }
-
-// Counted from the registry, so the introduction stays right as components are added.
-// The animated-icon core is support code for the icons, not a component of its own.
-const uiItems = registry.items.filter((item) => item.type === "registry:ui");
-const iconCount = uiItems.filter((item) => item.name.startsWith("icon-")).length;
-const componentCount = uiItems.length - iconCount - 1;
 
 function Section({
   id,
@@ -54,6 +48,7 @@ export default function Home() {
   return (
     <>
       <LegacyAnchors />
+      <StructuredData things={siteThings(siteDescription)} />
       <Hero componentCount={componentCount} iconCount={iconCount} />
 
       <Section id="install" title="Install">
@@ -87,7 +82,11 @@ export default function Home() {
           <Link href="/ai" className="text-foreground underline underline-offset-2">
             Teach it Eira
           </Link>{" "}
-          with one command.
+          with one command. Wondering how it fits with shadcn/ui, or what it costs? See the{" "}
+          <Link href="/faq" className="text-foreground underline underline-offset-2">
+            common questions
+          </Link>
+          .
         </p>
       </Section>
 
