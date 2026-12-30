@@ -73,6 +73,7 @@ pnpm typecheck
 pnpm lint             # Biome
 pnpm registry:build   # regenerates the theme item, writes apps/docs/public/r/*.json
 pnpm registry:check   # fails if registry.json is out of date with eira.css
+pnpm test:install     # installs it all into new apps with the shadcn CLI (run registry:build first)
 pnpm build            # registry + docs production build
 ```
 
@@ -140,6 +141,10 @@ Eira installs into any Tailwind v4 app that uses the shadcn CLI (`pnpm dlx shadc
 
    Animated icons are `icon-<name>` (for example `icon-bell`, `icon-trash-2`; each
    installs the `animated-icon` core into `components/ui/` and itself into `components/ui/icons/`).
+
+It works in projects set up with Radix or with Base UI, which is the CLI's default. Eira's own components
+always use Radix. In what the CLI installs, `asChild` is written as `{...{ asChild: true }}`, which stops
+the CLI from rewriting it for Base UI (see `scripts/protect-as-child.mjs`).
 
 Step 2 is optional. Every component depends on `@eira/theme`, so installing one adds the
 tokens it needs (surface colours, motion) but **keeps the app's existing palette**. Without

@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The shadcn CLI changes without us, so installing is also checked every Monday.
+  schedule:
+    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
@@ -20,6 +23,7 @@ env:
 jobs:
   check:
     name: ${{ matrix.task }}
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -39,3 +43,25 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm ${{ matrix.task }}
+
+  install:
+    name: install (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # What a new project is set up with, and one set up with Radix.
+        project: [default, radix]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm registry:build
+      - run: pnpm test:install ${{ matrix.project }}

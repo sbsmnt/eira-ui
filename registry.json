@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "eira",
-  "homepage": "https://github.com/sbsmnt/eira-ui",
+  "homepage": "https://eira-ui.com",
   "items": [
     {
       "name": "theme",
